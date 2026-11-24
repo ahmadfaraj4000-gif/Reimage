@@ -230,7 +230,7 @@ function card(business, options = {}) {
   const primary = categoryMap.get(business.categories[0]);
   const isBeyond = business.regionRank === 4;
   const featured = options.featured;
-  const directWebsite = ['blue-hills-cafe', 'action-audio', 'tuff-cuts', 'comma-vintage', 'bethaney-brenner-dmd'].includes(business.slug);
+  const directWebsite = ['munroes-tire-service', 'blue-hills-cafe', 'action-audio', 'tuff-cuts', 'comma-vintage', 'bethaney-brenner-dmd'].includes(business.slug);
   const officialLink = business.slug === 'action-audio' ? business.ctaUrl : business.website;
   const cardHref = directWebsite ? officialLink : profileUrl(business.slug);
   const cardLabel = directWebsite ? `Visit ${business.name} website` : `View ${business.name} profile`;

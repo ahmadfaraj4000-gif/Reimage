@@ -133,12 +133,15 @@ for (const field of ['website', 'ctaUrl', 'secondaryCtaUrl']) {
   }
 }
 
-// Keep Blue Hills Cafe's custom domain when older CMS records still use GitHub Pages.
-const blueHills = snapshot.businesses.find((business) => business.slug === 'blue-hills-cafe');
-const repositoryBlueHills = repositoryCatalog.businesses.find((business) => business.slug === 'blue-hills-cafe');
-for (const field of ['website', 'ctaUrl']) {
-  if (blueHills && repositoryBlueHills?.[field] && /^https?:\/\/reimage-demo\.github\.io\/blue-hills-cafe\/?$/i.test(blueHills[field] || '')) {
-    blueHills[field] = repositoryBlueHills[field];
+// Replace retired demo links from older CMS records with the catalog's live URLs.
+for (const slug of ['blue-hills-cafe', 'munroes-tire-service']) {
+  const published = snapshot.businesses.find((business) => business.slug === slug);
+  const catalog = repositoryCatalog.businesses.find((business) => business.slug === slug);
+  for (const field of ['website', 'ctaUrl']) {
+    const oldLink = published?.[field]?.toLowerCase().replace(/^https?:\/\//, '').replace(/\/$/, '');
+    if (oldLink === `reimage-demo.github.io/${slug}` && catalog?.[field]) {
+      published[field] = catalog[field];
+    }
   }
 }
 

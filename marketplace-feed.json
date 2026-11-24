@@ -321,7 +321,7 @@
     {
       "name": "Munroe’s Tire Service LLC",
       "profile": "https://reimagebs.com/marketplace/businesses/munroes-tire-service/",
-      "officialWebsite": "https://reimage-demo.github.io/munroes-tire-service/",
+      "officialWebsite": "https://munroestireservices.com/",
       "category": [
         "Automobile services"
       ],
@@ -334,7 +334,7 @@
       "description": "New and used tires, flat tire repairs, mounting and balancing on Main Street in Hartford.",
       "primaryAction": {
         "label": "View tire services & prices",
-        "url": "https://reimage-demo.github.io/munroes-tire-service/"
+        "url": "https://munroestireservices.com/"
       },
       "informationLastVerified": "2026-11-18"
     },
