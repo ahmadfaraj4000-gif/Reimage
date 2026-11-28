@@ -1,11 +1,12 @@
 export type OrderEvent = {
-  event: 'purchase'|'approval'|'completion'; order_id: string; offer: string; title: string; amount_paid: number;
+  event: 'purchase'|'approval'|'completion'; order_id: string; offer: string; title: string; amount_paid: number; contract_ends_at?: string;
 };
 const discoverPage = 'https://reimagebs.com/marketplace.html';
 const escape = (s: string) => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
 
 export function render(order: OrderEvent) {
   const discover = order.offer === 'discover' || order.offer.startsWith('discover-');
+  const marketing = ['growth-foundation','full-scale'].includes(order.offer);
   const product = ['time-station','business-cards','qr-stand','qr-landing'].includes(order.offer);
   const status = 'https://login.reimagebs.com/?order='+encodeURIComponent(order.order_id);
   const amount = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(order.amount_paid/100);
@@ -14,6 +15,7 @@ export function render(order: OrderEvent) {
     heading = discover ? 'Submission received' : 'Payment received';
     message = 'We received your '+amount+' payment for '+order.title+'. ';
     message += discover ? 'We’ll review your submission and publish your approved listing within 24 hours.' :
+      marketing ? (order.contract_ends_at ? 'Your six-month contract ends on '+new Intl.DateTimeFormat('en-US',{dateStyle:'long',timeZone:'America/New_York'}).format(new Date(order.contract_ends_at))+'. Billing stops then. To continue, start a new contract.' : 'View your purchase in your client portal.') :
       product ? 'You can view your order in your client portal.' : 'Your project is pending approval. We’ll email you when it’s approved.';
   } else if (order.event === 'approval') {
     heading = discover ? 'Listing approved' : 'Project approved';
@@ -23,7 +25,7 @@ export function render(order: OrderEvent) {
     heading = discover ? 'Your listing is live' : 'Project complete';
     message = discover ? 'Your '+order.title+' listing is now live on Discover.' : 'Your '+order.title+' project is complete. You can review the final update in your client portal.';
   }
-  const label = discover ? 'View Discover' : product ? 'View your order' : 'Check your project status';
+  const label = discover ? 'View Discover' : marketing || product ? 'View your order' : 'Check your project status';
   const link = discover ? discoverPage : status;
   return {
     subject: heading+' · '+order.title,

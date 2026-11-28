@@ -14,6 +14,11 @@ Deno.serve(async req => {
     if(!row)break;
     let delivered=false, result='network';
     try {
+      if (row.offer==='growth-foundation' || row.offer==='full-scale') {
+        const {data,error}=await db.from('store_orders').select('contract_ends_at').eq('id',row.order_id).single();
+        if(error) throw error;
+        row.contract_ends_at=data.contract_ends_at;
+      }
       const response=await fetch('https://api.brevo.com/v3/smtp/email',{method:'POST',signal:AbortSignal.timeout(8000),
         headers:{'api-key':key,'content-type':'application/json'},
         body:JSON.stringify({sender:{name:'RE IMAGE Business Solutions',email:sender},to:[{email:row.email}],

@@ -12,6 +12,7 @@ export const agencyPages = {
     faqTitle: 'Website package questions',
     faqs: [
       ['What does a business website cost?', 'Foundation is $999 to set up and $49.99 per month. Business Hub is $1,899 plus $129 per month. Operations is $2,699 plus $159 per month. Enterprise pricing depends on the project.'],
+      ['Where can I see your Connecticut website development work?', 'Munroe’s Tire & Automotive shows how a tire service works before a customer visits. RentMeCT gives renters access to their rental status and signed agreements. The portfolio includes screenshots of the customer and staff views.'],
       ['Which website includes a customer portal?', 'Operations adds a customer portal. At RentMeCT, renters can check their rental status and access signed agreements. Business Hub includes an admin portal for staff, while Foundation sends contact form inquiries to your inbox.'],
       ['Does a website package include local promotion?', 'Every system includes featured placement on Discover while your system contract is active. Foundation also includes search engine and AI search optimization.']
     ]
@@ -23,6 +24,7 @@ export const agencyPages = {
     faqTitle: 'Weekly marketing questions',
     faqs: [
       ['How much content do you produce each week?', 'Growth Foundation includes one filming visit, two scripted videos, and three images or flyers for $399 per week. Full Scale includes two filming visits, three scripted videos, and four picture posts for $699 per week.'],
+      ['How long is the marketing contract?', 'Growth Foundation and Full Scale each run for six months from purchase and are billed weekly. Billing stops at the end of the term. Continuing requires a new contract.'],
       ['Where do you publish, and who pays for boosting?', 'We publish organic posts on Instagram, TikTok, and Facebook. If you choose to boost a post or run ads, you pay the platform separately for that ad spend.'],
       ['How does the website work with the marketing?', 'Growth Foundation includes a Business Hub website. Full Scale includes an Operations website with a customer portal. For example, a Car Craft reel can show drivers how to request an estimate, then send them to the form that delivers the request to staff.']
     ]
@@ -53,7 +55,8 @@ export const agencyPages = {
 export function agencyGuide(siteUrl) {
   const pages = Object.entries(agencyPages).filter(([file]) => file !== 'index.html');
   return pages.map(([file, page]) => `- [${page.title.split(' | ')[0]}](${siteUrl}/${file}): ${page.description}`).concat(
-    `- [Client portfolio](${siteUrl}/our-work.html): See Connecticut website and business system projects.`,
+    `- [Client portfolio](${siteUrl}/our-work.html): See Connecticut website projects, restaurant menu screens, and examples of filmed social content.`,
+    `- [Growth Foundation](${siteUrl}/growth-foundation.html) and [Full Scale](${siteUrl}/full-scale-system.html): Weekly filming and social media plans with six-month contracts.`,
     `- [Start a project](${siteUrl}/start-with-us.html): Contact RE IMAGE about a website or marketing project.`
   ).join('\n');
 }

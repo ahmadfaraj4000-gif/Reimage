@@ -31,6 +31,7 @@ async function loadCheckout() {
   back.textContent = isDiscover ? '← Discover plans' : isMarketing ? '← Marketing' : isProduct ? '← Products' : '← Systems';
   get('summary').textContent = recurring ? 'Renews at '+money(recurring)+' per '+interval+(isDiscover ? '.' : ' plus applicable tax.') : 'One-time purchase.';
   if (['foundation','business-hub','operations'].includes(sku)) get('summary').textContent += ' Includes featured placement on Discover while your system contract is active.';
+  if (isMarketing) get('summary').textContent = 'Six-month contract, billed weekly. Billing ends six months after purchase. To continue, start a new contract. Applicable tax is added at checkout.';
   function item(label, cents) {
     const row = document.createElement('div');
     const term = document.createElement('dt');

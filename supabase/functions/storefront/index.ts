@@ -80,12 +80,20 @@ async function webhook(event:Stripe.Event) {
   const offer=offers[sku];
   checked(await db.from("store_orders").upsert({
     checkout_id:session.id,subscription_id:session.subscription || null,stripe_customer:session.customer || null,
+    created_at:new Date(event.created*1000).toISOString(),contact_phone:session.customer_details?.phone || null,
+    marketing_term:offer.weekly && meta.marketing_term==="six-month-v1" &&
+      session.custom_fields?.some(field=>field.key==="contract" && field.dropdown?.value==="accepted") ? meta.marketing_term : null,
     email,buyer_name:session.custom_fields?.find(f=>f.key==="buyer")?.text?.value || session.customer_details?.name || email,
     title:offer.title,offer:sku,stages:offer.stages,amount_paid:session.amount_total,
     listing_url:meta.website || null,listing_description:meta.description || null,business_location:meta.location || null,
     business_name:meta.business || null,category_id:meta.category || null,shipping:session.collected_information?.shipping_details || null
   },{onConflict:"checkout_id",ignoreDuplicates:true}));
-  const order=checked(await db.from("store_orders").select("id,email,buyer_name,title").eq("checkout_id",session.id).single());
+  const order=checked(await db.from("store_orders").select("id,email,buyer_name,title,contract_ends_at").eq("checkout_id",session.id).single());
+  if(order.contract_ends_at && typeof session.subscription==="string"){
+    await new Stripe(env("STOREFRONT_STRIPE_KEY")).subscriptions.update(session.subscription,{
+      cancel_at:Math.floor(Date.parse(order.contract_ends_at)/1000)
+    },{idempotencyKey:"contract-end-"+session.id});
+  }
   const deliveries=await Promise.allSettled([deliver(order,"push"),deliver(order,"email")]);
   if(deliveries.some(d=>d.status==="rejected")) throw new Error("Order saved; notification pending");
 }
@@ -124,6 +132,7 @@ Deno.serve(async req=>{
     const offer=offers[sku], key=env("STOREFRONT_STRIPE_KEY");
     if(!/^(sk|rk)_live_/.test(key)) return json({error:"Checkout is unavailable. Please try again shortly."},503);
     const metadata:Record<string,string>={source:"reimage-storefront",offer:sku};
+    if (offer.weekly) metadata.marketing_term = "six-month-v1";
     if(sku.startsWith("discover")) {
       if(!/^[\da-f-]{36}$/i.test(body.category||"") || !String(body.business||"").trim() || String(body.business).length>160) return json({error:"Choose a category and enter your business name."},400);
       metadata.category=body.category; metadata.business=String(body.business).trim();
@@ -149,7 +158,10 @@ Deno.serve(async req=>{
       line_items:prices[sku as keyof typeof prices].map(price=>({price,quantity:1})),
       ...(offer.ship?{shipping_address_collection:{allowed_countries:["US"]}}:{}),
       automatic_tax:{enabled:!sku.startsWith("discover")},billing_address_collection:"required",
-      custom_fields:[{key:"buyer",label:{type:"custom",custom:"Your full name"},type:"text",optional:false}],
+      custom_fields:[{key:"buyer",label:{type:"custom",custom:"Your full name"},type:"text",optional:false},
+        ...(offer.weekly ? [{key:"contract",label:{type:"custom" as const,custom:"Six-month marketing contract"},type:"dropdown" as const,
+          dropdown:{options:[{label:"I agree to the six-month term",value:"accepted"}]},optional:false}] : [])],
+      ...(offer.weekly ? {custom_text:{submit:{message:"Six-month contract, billed weekly. Billing stops six months from purchase. Continuing requires a new contract."}}} : {}),
       expires_at:Math.floor(Date.now()/1000)+1860,
       success_url:site+"/checkout.html?paid=1",cancel_url:site+"/checkout.html?offer="+encodeURIComponent(sku)
     },{idempotencyKey:metadata.reservation||crypto.randomUUID()});
