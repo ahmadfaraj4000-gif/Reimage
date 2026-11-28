@@ -40,3 +40,14 @@
 .profile-faq-source { white-space: nowrap; font-size: .88rem; }
 .profile-faq-topic > div { padding-inline-start: clamp(12px, 3vw, 28px); }
 body .profile-faq-topic[open] details:not([open]) > summary::after { transform: rotate(45deg); }
+
+.profile-hours ul { list-style: none; margin: 0; padding: 0; }
+.profile-hours li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding: 3px 0; }
+.profile-hours li span, .profile-hours p { font-weight: 400; }
+.profile-hours p { margin: 4px 0; }
+.profile-hours dd > a { display: inline-block; margin-top: 6px; text-decoration: underline; }
+.profile-review { margin: 0 0 30px; border-inline-start: 3px solid #cf9c32; padding: 2px 0 2px 16px; }
+.profile-review-label, .profile-review figcaption { font-size: .875rem; color: #43546a; }
+.profile-review-label span { color: #946918; letter-spacing: .06em; margin-right: 5px; }
+.profile-review blockquote { margin: 9px 0; color: #142b42; font-size: 1rem; line-height: 1.6; }
+.profile-review a { text-decoration: underline; text-underline-offset: 3px; }
