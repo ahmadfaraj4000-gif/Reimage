@@ -24,7 +24,7 @@ const pages = {
   },
   'marketing.html': {
     title: 'Weekly Marketing Packages | RE IMAGE',
-    description: 'Compare weekly content production, website support, and lead follow-up in the Growth Foundation and Full Scale System marketing packages.',
+    description: 'Compare weekly filming visits, scripted reels, social posts, and the Business Hub or Operations website included in your subscription.',
     type: 'Service', serviceType: 'Weekly marketing and content production'
   },
   'website-development.html': {
@@ -49,13 +49,13 @@ const pages = {
   },
   'growth-foundation.html': {
     title: 'Small Business Growth Foundation | Hartford, CT | RE IMAGE',
-    description: 'A professional website, clear positioning, cleaner lead intake, and funding guidance for Hartford-area businesses preparing to grow.',
+    description: 'One weekly filming visit, two scripted videos, three image or flyer posts, and a Business Hub website for $399 per week.',
     type: 'Service', serviceType: 'Small business growth foundation package'
   },
   'full-scale-system.html': {
-    title: 'Full-Scale Business System Development | RE IMAGE',
-    description: 'Connected websites, portals, payments, automation, lead capture, and internal workflows built as one full-scale business system.',
-    type: 'Service', serviceType: 'Full-scale business operating system development'
+    title: 'Full Scale Weekly Marketing Package | RE IMAGE',
+    description: 'Two weekly filming visits, three scripted videos, four picture posts, and an Operations website with a customer portal for $699 per week.',
+    type: 'Service', serviceType: 'Weekly marketing with an Operations website'
   },
   'social-media-management.html': {
     title: 'Social Media Management in Hartford, CT | RE IMAGE',

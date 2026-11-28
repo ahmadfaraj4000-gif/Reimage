@@ -109,7 +109,7 @@
       downPayment: "$999 one-time setup",
       monthly: "$49.99/month",
       pages: "custom customer-facing website",
-      includes: "lead and contact capture, responsive mobile design, service galleries and forms, search foundation, managed hosting, and support",
+      includes: "an inquiry form that emails your inbox, responsive mobile design, service galleries, SEO, AI search optimization, featured Discover placement during your contract, managed hosting, and support",
       bestFor: "businesses that need a professional online presence and want to be found online."
     },
     businessHub: {
@@ -117,7 +117,7 @@
       downPayment: "$1,899 one-time setup",
       monthly: "$129/month",
       pages: "public-facing business system",
-      includes: "everything in Foundation, a secure internal admin portal, online ordering or booking, payment integration, inventory or availability, and content and service management",
+      includes: "everything in Foundation, a secure internal admin portal, online ordering or booking, payment integration, automatic email integration, new lead notifications, inventory or availability, and content and service management",
       bestFor: "businesses that accept online payments, reservations, bookings, or customer submissions."
     },
     operations: {

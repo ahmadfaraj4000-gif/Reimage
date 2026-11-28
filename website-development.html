@@ -73,7 +73,7 @@
               <div class="bundle-summary">
                 <span class="bundle-eyebrow">Foundation</span>
                 <h3>Your professional business home base.</h3>
-                <p>A polished public-facing website for businesses that need a credible online presence, a clear marketing foundation, lead capture, and dependable support.</p>
+                <p>Customers can find your services through search and Discover, then send an inquiry straight to your inbox.</p>
                 <div class="bundle-price"><strong>$999</strong><span>one-time setup</span></div>
                 <div class="bundle-monthly">$49.99<span>/month</span></div>
                 <a class="bundle-primary" href="/checkout.html?offer=foundation">Buy Foundation</a>
@@ -83,10 +83,11 @@
                 <ul>
                   <li class="is-included">Featured on Discover while your system contract is active</li>
                   <li class="is-included">Professional public-facing website</li>
-                  <li class="is-included">Lead and contact capture</li>
+                  <li class="is-included">Contact form emails your inbox</li>
                   <li class="is-included">Responsive mobile experience</li>
                   <li class="is-included">Service galleries and forms</li>
-                  <li class="is-included">Search and marketing foundation</li>
+                  <li class="is-included">Search engine optimization (SEO)</li>
+                  <li class="is-included">AI search optimization</li>
                   <li class="is-included">Managed hosting and support</li>
                   <li class="is-unavailable">Internal admin portal</li>
                   <li class="is-unavailable">Online ordering or booking</li>
@@ -115,7 +116,9 @@
                   <li class="is-included">Featured on Discover while your system contract is active</li>
                   <li class="is-included">Everything in Foundation</li>
                   <li class="is-included">Public ordering, booking, or inquiry flows</li>
-                  <li class="is-included">Stripe and payment functions as needed</li>
+                  <li class="is-included">Online payment integration</li>
+                  <li class="is-included">Automatic email integration</li>
+                  <li class="is-included">New lead notifications</li>
                   <li class="is-included">Secure internal admin portal</li>
                   <li class="is-included">Staff-managed content, menus, or services</li>
                   <li class="is-included">Orders, requests, inventory, or availability</li>
@@ -134,8 +137,8 @@
             <article class="bundle-panel" id="bundle-operations" role="tabpanel" aria-labelledby="bundle-tab-operations" hidden>
               <div class="bundle-summary">
                 <span class="bundle-eyebrow">Operations</span>
-                <h3>POS system, card reader, Stripe integration, and online ordering—all in one.</h3>
-                <p>Everything in Business Hub, plus a connected POS system, card reader connectivity, and Stripe integration for online and in-person payments. Manage online ordering and ongoing workflows through secure customer and admin portals.</p>
+                <h3>A customer portal for orders, updates, and documents.</h3>
+                <p>Customers sign in to check their status, see past orders, and access documents. Your team manages the work in its admin portal, with Stripe payments and POS support for online and in-person orders.</p>
                 <div class="bundle-price"><strong>$2,699</strong><span>one-time setup</span></div>
                 <div class="bundle-monthly">$159<span>/month</span></div>
                 <a class="bundle-primary" href="/checkout.html?offer=operations">Buy Operations</a>
@@ -264,44 +267,8 @@
     const yr = document.getElementById('yr');
     if (yr) yr.textContent = new Date().getFullYear();
 
-    const bundleSelector = document.querySelector('[data-bundle-selector]');
-    if (bundleSelector) {
-      const bundleTabs = Array.from(bundleSelector.querySelectorAll('[role="tab"]'));
-      const bundlePanels = Array.from(bundleSelector.querySelectorAll('[role="tabpanel"]'));
-
-      function selectBundle(index, moveFocus = false) {
-        bundleTabs.forEach((tab, tabIndex) => {
-          const selected = tabIndex === index;
-          tab.setAttribute('aria-selected', String(selected));
-          tab.tabIndex = selected ? 0 : -1;
-          if (selected && moveFocus) tab.focus();
-        });
-        bundlePanels.forEach((panel, panelIndex) => {
-          panel.hidden = panelIndex !== index;
-        });
-      }
-
-      bundleTabs.forEach((tab, index) => {
-        tab.addEventListener('click', () => selectBundle(index));
-        tab.addEventListener('keydown', (event) => {
-          let nextIndex = index;
-          if (event.key === 'ArrowRight') nextIndex = (index + 1) % bundleTabs.length;
-          else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + bundleTabs.length) % bundleTabs.length;
-          else if (event.key === 'Home') nextIndex = 0;
-          else if (event.key === 'End') nextIndex = bundleTabs.length - 1;
-          else return;
-          event.preventDefault();
-          selectBundle(nextIndex, true);
-        });
-      });
-
-      bundleSelector.querySelectorAll('[data-next-bundle]').forEach((button) => {
-        button.addEventListener('click', () => {
-          selectBundle(Number(button.dataset.nextBundle), true);
-        });
-      });
-    }
   </script>
+  <script src="/bundle-selector.js" defer></script>
   <script>
     (function(){
       const dropdown = document.querySelector('.services-dropdown');

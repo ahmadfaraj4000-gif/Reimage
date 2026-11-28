@@ -1,5 +1,5 @@
 body.marketing-page .marketing-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-body.marketing-page .bundle-panel{display:flex;flex-direction:column;gap:24px;min-height:0;padding:clamp(24px,3.5vw,44px)}
+body.discover-plans-page .bundle-panel{display:flex;flex-direction:column;gap:24px;min-height:0;padding:clamp(24px,3.5vw,44px)}
 .marketing-page .bundle-summary h2{margin:0 0 12px;font-size:clamp(1.5rem,3vw,2.25rem)}
 .marketing-page .plan-actions{margin-top:auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .marketing-page .plan-actions a:last-child{color:var(--site-blue)}
@@ -8,3 +8,12 @@ body.marketing-page .bundle-panel{display:flex;flex-direction:column;gap:24px;mi
 body.discover-plans-page .discover-options{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
 .discover-plans-page .plan-actions a.bundle-primary{color:white}
 .discover-plans-page .renewal-note{margin-top:24px;color:var(--site-muted)}
+
+body.marketing-page .bundle-tabs {grid-template-columns:repeat(2,minmax(0,1fr));max-width:540px}
+.marketing-example {max-width:1060px;margin:clamp(40px,7vw,88px) auto 0}
+.marketing-example p {max-width:65ch;margin:12px 0 24px}
+.marketing-example figure {margin:0;min-width:0}
+.marketing-example .screens {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.marketing-example img {display:block;width:100%;height:auto;border:1px solid #dfe5ec;border-radius:16px}
+.marketing-example figcaption {margin:.6rem 0 1rem;color:#48596d}
+@media(max-width:700px){.marketing-example .screens{grid-template-columns:1fr}}
