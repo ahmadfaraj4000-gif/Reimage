@@ -6197,3 +6197,10 @@ body:not(#reimage-systems-lock).systems-page .systems-catalog .bundle-selector {
     font-size: 1.5rem !important;
   }
 }
+
+.system-example {grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:center;gap:clamp(20px,4vw,48px);border-top:1px solid #dfe5ec;padding-top:28px}
+.system-example h4 {font-size:clamp(1.3rem,2vw,1.75rem);color:#071426}
+.system-example p {margin:10px 0 16px;color:#48596d}
+.system-example a {color:#076fd9}
+.system-example img {width:100%;height:auto;display:block;border:1px solid #dfe5ec;border-radius:16px}
+@media(max-width:760px){.system-example{grid-template-columns:1fr}}
