@@ -6210,3 +6210,5 @@ body.discover-plans-page .bundle-summary h2 {font-size:clamp(1.75rem,3.5vw,3rem)
 body.discover-plans-page .bundle-panel {min-height:0}
 body.discover-plans-page .renewal-note {margin:24px auto 0;max-width:1080px;color:#48596d}
 .discover-plans-page .plan-sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+body.discover-plans-page .bundle-price + .bundle-primary { margin-block-start: clamp(24px, 2.5vw, 36px); }
