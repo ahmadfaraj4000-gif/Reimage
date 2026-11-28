@@ -155,6 +155,8 @@ Deno.serve(async req=>{
     const session=await new Stripe(key).checkout.sessions.create({
       mode:recurring?"subscription":"payment",payment_method_types:["card"],metadata,
       ...(recurring?{subscription_data:{metadata}}:{}),
+      ...(["foundation","business-hub","operations"].includes(sku) && Date.now() < Date.parse("2026-12-01T00:00:00-05:00")
+        ? {allow_promotion_codes:true} : {}),
       line_items:prices[sku as keyof typeof prices].map(price=>({price,quantity:1})),
       ...(offer.ship?{shipping_address_collection:{allowed_countries:["US"]}}:{}),
       automatic_tax:{enabled:!sku.startsWith("discover")},billing_address_collection:"required",
