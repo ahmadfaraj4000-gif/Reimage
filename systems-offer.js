@@ -30,12 +30,20 @@
     });
   }
   if (slot) {
-    slot.innerHTML = `<aside class="bf-banner" aria-label="Black Friday offer">${copyControl}</aside>`;
+    slot.innerHTML = `<aside class="bf-banner" aria-label="Black Friday offer">
+      <span class="bf-strip-message"><strong>Save 20% on system setup</strong> <span>Use at checkout through Cyber Monday, Nov 30.</span></span>
+      ${copyControl}</aside>`;
     enableCopy(slot);
     const nav = document.getElementById('navbar');
-    const syncNavHeight = () => slot.style.setProperty('--bf-nav-height', nav.getBoundingClientRect().height + 'px');
+    const syncNavHeight = () => {
+      const height = nav.getBoundingClientRect().height;
+      slot.style.setProperty('--bf-nav-height', height + 'px');
+      document.documentElement.style.setProperty('--bf-header-space', (height + slot.offsetHeight) + 'px');
+    };
     syncNavHeight();
-    new ResizeObserver(syncNavHeight).observe(nav);
+    const observer = new ResizeObserver(syncNavHeight);
+    observer.observe(nav);
+    observer.observe(slot);
   }
   let seen = false;
   for (const store of ['localStorage','sessionStorage']) {

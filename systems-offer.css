@@ -5,9 +5,19 @@
 }
 #systems-offer-slot {position:sticky;top:var(--bf-nav-height,56px);z-index:1000}
 #systems-offer-slot:empty {display:none}
-.bf-banner {display:flex;align-items:center;justify-content:center;border:0;border-bottom:1px solid #d2deea;border-radius:0;padding:0 12px}
-.bf-banner .bf-copy {background:transparent;border:0}
-html:has(.bf-banner) {scroll-padding-top:calc(56px + 44px)}
+.bf-banner {display:flex;align-items:center;justify-content:center;gap:16px;background:#075db3;color:white;border:0;border-radius:0;padding:3px 12px}
+.bf-strip-message {font-size:.875rem;line-height:1.35;color:white}
+.bf-strip-message strong {color:inherit;font-weight:700}
+.bf-banner .bf-copy {background:transparent;border:1px dashed #c3def9;color:white;white-space:nowrap}
+.bf-banner .bf-copy-label {color:white}
+.bf-banner .bf-copy:focus-visible {outline:2px solid white;outline-offset:1px}
+@media (max-width:680px) {
+  .bf-banner {gap:10px;padding:5px 10px}
+  .bf-strip-message strong,.bf-strip-message span {display:block}
+  .bf-strip-message span {font-size:.8rem}
+  .bf-banner .bf-copy {flex-direction:column;gap:2px;padding:4px 7px;font-size:.8rem}
+}
+html:has(.bf-banner) {scroll-padding-top:var(--bf-header-space,110px)}
 html:has(.bf-banner) #system-packages {scroll-margin-top:.5rem}
 .bf-logo {display:block;width:40px;height:40px;object-fit:contain}
 .bf-message strong {display:block;font-size:1.06rem;font-weight:650;line-height:1.25;color:#0d2137}
