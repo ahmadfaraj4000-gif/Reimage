@@ -12,7 +12,7 @@ export const agencyPages = {
     faqTitle: 'Website package questions',
     faqs: [
       ['What does a business website cost?', 'Foundation is $999 to set up and $49.99 per month. Business Hub is $1,899 plus $129 per month. Operations is $2,699 plus $159 per month. Enterprise pricing depends on the project.'],
-      ['Where can I see your Connecticut website development work?', 'Munroe’s Tire & Automotive shows how a tire service works before a customer visits. RentMeCT gives renters access to their rental status and signed agreements. The portfolio includes screenshots of the customer and staff views.'],
+      ['Where can I see your Connecticut website development work?', 'At Munroe’s Tire Service in Hartford, drivers can check repair and mounting services, get directions, and call the shop with their tire size. RentMeCT gives renters access to their rental status and signed agreements. The portfolio includes screenshots of the customer and staff views.'],
       ['Which website includes a customer portal?', 'Operations adds a customer portal. At RentMeCT, renters can check their rental status and access signed agreements. Business Hub includes an admin portal for staff, while Foundation sends contact form inquiries to your inbox.'],
       ['Does a website package include local promotion?', 'Every system includes featured placement on Discover while your system contract is active. Foundation also includes search engine and AI search optimization.']
     ]
