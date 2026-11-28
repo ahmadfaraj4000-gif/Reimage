@@ -1547,7 +1547,8 @@ body.gallery-open {
 					const imageCard = image.closest(".shot-card");
 					const imageCaption = imageCard ? imageCard.querySelector(".shot-caption") : null;
 					return {
-						src: image.currentSrc || image.src,
+						src: image.src,
+						preview: image.currentSrc || image.src,
 						alt: image.alt || "Project screenshot",
 						caption: imageCaption ? imageCaption.textContent.trim() : image.alt
 					};
@@ -1561,7 +1562,7 @@ body.gallery-open {
 					button.type = "button";
 					button.setAttribute("aria-label", `View ${item.caption || `screenshot ${index + 1}`}`);
 					const image = document.createElement("img");
-					image.src = item.src;
+					image.src = item.preview;
 					image.alt = "";
 					button.appendChild(image);
 					button.addEventListener("click", () => showImage(index));
