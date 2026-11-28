@@ -5438,8 +5438,8 @@ body.public-unified .bundle-tabs {
 	border: 1px solid #dfe5ec;
 	border-radius: 999px;
 	padding: 5px;
-	background: rgba(232, 237, 243, .78);
-	box-shadow: inset 0 1px 2px rgba(7, 20, 38, .05);
+	background: #f2f4f7;
+	box-shadow: none;
 }
 
 body.public-unified .bundle-tabs button {
@@ -5469,7 +5469,7 @@ body.public-unified .bundle-tabs button small {
 body.public-unified .bundle-tabs button[aria-selected="true"] {
 	background: #fff;
 	color: #071426;
-	box-shadow: 0 4px 14px rgba(7, 20, 38, .1);
+	box-shadow: inset 0 0 0 1px #ccd6e1;
 }
 
 body.public-unified .bundle-tabs button:focus-visible {
@@ -5489,10 +5489,8 @@ body.public-unified .bundle-panel {
 	border: 1px solid #dfe5ec;
 	border-radius: 32px;
 	padding: clamp(38px, 5vw, 64px);
-	background:
-		radial-gradient(circle at 8% 4%, rgba(8, 119, 232, .07), transparent 24rem),
-		#fff;
-	box-shadow: 0 28px 75px rgba(7, 20, 38, .1);
+	background: #fff;
+	box-shadow: none;
 	animation: bundlePanelIn .34s cubic-bezier(.2, .7, .2, 1) both;
 }
 
@@ -5521,11 +5519,11 @@ body.public-unified .bundle-eyebrow {
 	text-transform: uppercase;
 }
 
-body.public-unified .bundle-selector .bundle-summary h3 {
-	max-width: 11ch !important;
+body.public-unified .bundle-selector .bundle-summary :is(h2, h3) {
+	max-width: 100% !important;
 	margin: 0 0 18px !important;
 	color: #071426 !important;
-	font: 760 clamp(2.55rem, 4vw, 4rem)/.96 var(--site-font-apple) !important;
+	font: 600 clamp(1.375rem, 2vw, 1.75rem)/1.2 var(--site-font-apple) !important;
 	letter-spacing: -.065em !important;
 	text-transform: none !important;
 }
@@ -5546,7 +5544,7 @@ body.public-unified .bundle-price {
 
 body.public-unified .bundle-price strong {
 	color: #071426;
-	font: 780 clamp(3.25rem, 5vw, 4.9rem)/.9 var(--site-font-apple);
+	font: 650 clamp(1.625rem, 2.4vw, 2rem)/1.15 var(--site-font-apple);
 	letter-spacing: -.08em;
 }
 
@@ -5556,7 +5554,7 @@ body.public-unified .bundle-price strong {
 }
 
 body.public-unified .bundle-price-custom strong {
-	font-size: clamp(2rem, 4vw, 3.5rem);
+	font-size: clamp(1.375rem, 2vw, 1.75rem);
 	line-height: 1.05;
 	letter-spacing: -.05em;
 }
@@ -5600,13 +5598,13 @@ body.public-unified .bundle-primary {
 	color: #fff !important;
 	font: 720 .84rem/1 var(--site-font-apple);
 	text-decoration: none;
-	box-shadow: 0 14px 30px rgba(8, 119, 232, .22);
+	box-shadow: none;
 	transition: transform .2s ease, box-shadow .2s ease;
 }
 
 body.public-unified .bundle-primary:hover {
 	transform: translateY(-1px);
-	box-shadow: 0 17px 36px rgba(8, 119, 232, .28);
+	box-shadow: none;
 }
 
 body.public-unified .bundle-capabilities {
@@ -5615,7 +5613,7 @@ body.public-unified .bundle-capabilities {
 	flex-direction: column;
 }
 
-body.public-unified .bundle-selector .bundle-capabilities h4 {
+body.public-unified .bundle-selector .bundle-capabilities :is(h3, h4) {
 	margin: 2px 0 20px !important;
 	color: #071426 !important;
 	font: 730 1.05rem/1.2 var(--site-font-apple) !important;
@@ -5840,7 +5838,7 @@ body:not(#reimage-hero-size-lock) :is(
 	.work-hero .hero-title,
 	.commerce-hero h1
 ) {
-	font-size: clamp(2.5rem, 3.15vw, 3.4rem) !important;
+	font-size: clamp(1.625rem, 2.6vw, 2.25rem) !important;
 	letter-spacing: .012em !important;
 	line-height: 1.04 !important;
 	word-spacing: .08em !important;
@@ -6132,10 +6130,10 @@ body:not(#reimage-systems-lock).systems-page .systems-catalog .section-head {
 }
 
 body:not(#reimage-systems-lock).systems-page .systems-catalog .section-head h1 {
-	max-width: 16ch !important;
+	max-width: 30ch !important;
 	margin: 0 auto 18px !important;
 	color: var(--site-ink) !important;
-	font-size: clamp(2.5rem, 3.15vw, 3.4rem) !important;
+	font-size: clamp(1.625rem, 2.6vw, 2.25rem) !important;
 	font-weight: 760 !important;
 	letter-spacing: .012em !important;
 	line-height: 1.04 !important;
@@ -6206,7 +6204,6 @@ body:not(#reimage-systems-lock).systems-page .systems-catalog .bundle-selector {
 @media(max-width:760px){.system-example{grid-template-columns:1fr}}
 
 body.discover-plans-page .bundle-tabs {grid-template-columns:repeat(3,minmax(0,1fr));max-width:620px}
-body.discover-plans-page .bundle-summary h2 {font-size:clamp(1.75rem,3.5vw,3rem)!important;line-height:1.12!important}
 body.discover-plans-page .bundle-panel {min-height:0}
 body.discover-plans-page .renewal-note {margin:24px auto 0;max-width:1080px;color:#48596d}
 .discover-plans-page .plan-sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
