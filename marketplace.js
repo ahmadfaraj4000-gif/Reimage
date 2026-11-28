@@ -10,8 +10,9 @@
   });
 
   const metricsEndpoint = document.querySelector('meta[name="marketplace-events-endpoint"]')?.content;
+  const measurementAllowed = () => window.reimagePrivacy?.analyticsAllowed() === true;
   const sendMetric = (business, category, event) => {
-    if (!metricsEndpoint || !business) return;
+    if (!measurementAllowed() || !metricsEndpoint || !business) return;
     fetch(metricsEndpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -21,7 +22,20 @@
   };
 
   const profile = document.querySelector('[data-profile-business]');
-  if (profile) sendMetric(profile.dataset.profileBusiness, profile.dataset.profileCategory, 'profile_view');
+  let countedProfile = false;
+  let observer;
+  function syncMeasurement() {
+    if (!measurementAllowed()) {
+      observer?.disconnect();
+      return;
+    }
+    if (profile && !countedProfile) {
+      sendMetric(profile.dataset.profileBusiness, profile.dataset.profileCategory, 'profile_view');
+      countedProfile = true;
+    }
+    document.querySelectorAll('.business-card--featured').forEach(card => observer?.observe(card));
+  }
+
 
   document.querySelectorAll('a.button[href^="http"]').forEach((link) => {
     link.addEventListener('click', () => {
@@ -31,9 +45,9 @@
   });
 
   if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
+    observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
+        if (!measurementAllowed() || !entry.isIntersecting) return;
         const card = entry.target;
         const key = `marketplace-feature:${card.dataset.primaryCategory}:${card.dataset.slug}`;
         try {
@@ -47,8 +61,11 @@
         observer.unobserve(card);
       });
     }, { threshold: .5 });
-    document.querySelectorAll('.business-card--featured').forEach((card) => observer.observe(card));
+
   }
+
+  window.addEventListener('reimage:consent', syncMeasurement);
+  syncMeasurement();
 
   const searchInput = document.getElementById('marketSearch');
   const searchForm = document.getElementById('marketSearchForm');

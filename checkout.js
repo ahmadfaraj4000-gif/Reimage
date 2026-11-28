@@ -5,6 +5,15 @@ const get = id => document.getElementById(id);
 const form = document.querySelector('form');
 const money = cents => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(cents/100);
 
+function marketingEndDate(purchase) {
+  const parts = new Intl.DateTimeFormat('en-US', {timeZone:'America/New_York', year:'numeric', month:'numeric', day:'numeric'}).formatToParts(purchase);
+  const date = Object.fromEntries(parts.map(part => [part.type, Number(part.value)]));
+  const month = date.month - 1 + 6;
+  const lastDay = new Date(Date.UTC(date.year, month + 1, 0)).getUTCDate();
+  const end = new Date(Date.UTC(date.year, month, Math.min(date.day, lastDay)));
+  return new Intl.DateTimeFormat('en-US', {dateStyle:'long', timeZone:'UTC'}).format(end);
+}
+
 async function loadCheckout() {
   if (params.has('paid')) {
     get('title').textContent = 'Check your email';
@@ -31,7 +40,7 @@ async function loadCheckout() {
   back.textContent = isDiscover ? '← Discover plans' : isMarketing ? '← Marketing' : isProduct ? '← Products' : '← Systems';
   get('summary').textContent = recurring ? 'Renews at '+money(recurring)+' per '+interval+(isDiscover ? '.' : ' plus applicable tax.') : 'One-time purchase.';
   if (['foundation','business-hub','operations'].includes(sku)) get('summary').textContent += ' Includes featured placement on Discover while your system contract is active.';
-  if (isMarketing) get('summary').textContent = 'Six-month contract, billed weekly. Billing ends six months after purchase. To continue, start a new contract. Applicable tax is added at checkout.';
+  if (isMarketing) get('summary').textContent = `Six-month contract, billed weekly. If purchased today, your term ends ${marketingEndDate(new Date())}. Billing stops at the end of the term. Your portal shows the confirmed date. Continuing requires a new contract. Applicable tax is added at checkout.`;
   function item(label, cents) {
     const row = document.createElement('div');
     const term = document.createElement('dt');
