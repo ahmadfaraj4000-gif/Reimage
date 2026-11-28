@@ -65,6 +65,7 @@ const snapshot = {
     return {
       slug: business.slug,
       name: business.name,
+      verifiedAt: business.verified_at,
       categories: categoryLinks.map((link) => categoryById.get(link.category_id)?.slug).filter(Boolean),
       featuredLabel: businessFeature?.public_label,
       locationKey: business.location_keys?.[0] || 'other-connecticut',
@@ -93,8 +94,7 @@ const snapshot = {
   })
 };
 
-// Explicitly repository-published listings remain available until managed in
-// Supabase. Synced records take precedence once those listings are added there.
+// Legacy URL corrections use the repository catalog. Publication is controlled by the CMS.
 const repositoryCatalog = JSON.parse(fs.readFileSync(path.join(root, 'marketplace-data.json'), 'utf8'));
 // Migrate known previous destinations while preserving future CMS edits.
 const previousDestinations = {
@@ -226,17 +226,6 @@ for (const field of ['website', 'ctaUrl']) {
   if (lories && repositoryLories?.[field] && /^https?:\/\/(?:(?:www\.)?loriesafricanhairbraiding\.com\/?|reimage-demo\.github\.io\/Lories-Hair-Braiding\/?)$/i.test(lories[field] || '')) {
     lories[field] = repositoryLories[field];
   }
-}
-
-for (const business of repositoryCatalog.businesses.filter((item) => item.repositoryPublished)) {
-  if (snapshot.businesses.some((item) => item.slug === business.slug)) continue;
-  for (const slug of business.categories) {
-    if (snapshot.categories.some((item) => item.slug === slug)) continue;
-    const category = repositoryCatalog.categories.find((item) => item.slug === slug);
-    if (!category) throw new Error(`Missing repository category: ${slug}`);
-    snapshot.categories.push(category);
-  }
-  snapshot.businesses.push(business);
 }
 
 // Fold legacy CMS memberships into the shared public hair services filter.

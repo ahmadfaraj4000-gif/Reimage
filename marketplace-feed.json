@@ -213,6 +213,7 @@
         "https://reimagebs.com/marketplace/businesses/tuff-cuts/",
         "https://reimagebs.com/marketplace/businesses/blue-hills-cafe/",
         "https://reimagebs.com/marketplace/businesses/action-audio/",
+        "https://reimagebs.com/marketplace/businesses/las-tortas-mx/",
         "https://reimagebs.com/marketplace/businesses/jam-roc/",
         "https://reimagebs.com/marketplace/businesses/fusion-health-juice-bar/",
         "https://reimagebs.com/marketplace/businesses/881-grab-and-go/",
@@ -277,6 +278,16 @@
       "url": "https://reimagebs.com/marketplace/locations/farmington/",
       "businesses": [
         "https://reimagebs.com/marketplace/businesses/rent-me-ct/"
+      ]
+    },
+    {
+      "slug": "new-britain",
+      "name": "New Britain",
+      "title": "Local Businesses in New Britain, CT",
+      "description": "Explore businesses in New Britain, including Mexican food on Main Street.",
+      "url": "https://reimagebs.com/marketplace/locations/new-britain/",
+      "businesses": [
+        "https://reimagebs.com/marketplace/businesses/las-tortas-mx/"
       ]
     },
     {
@@ -541,6 +552,26 @@
         "url": "https://amanahmedicalcare.com/"
       },
       "informationLastVerified": "2026-09-04"
+    },
+    {
+      "name": "Las Tortas MX",
+      "profile": "https://reimagebs.com/marketplace/businesses/las-tortas-mx/",
+      "officialWebsite": "https://lastortasmx.com/",
+      "category": [
+        "Restaurants & Drinks"
+      ],
+      "location": "1400 Park St, Hartford, CT 06106",
+      "specialties": [
+        "Mexican tortas",
+        "Tacos",
+        "Bowls and burritos"
+      ],
+      "description": "Mexican tortas, tacos, bowls, and burritos at Parkville Market in Hartford and on Main Street in New Britain.",
+      "primaryAction": {
+        "label": "Choose a location",
+        "url": "https://lastortasmx.com/business/19157041"
+      },
+      "informationLastVerified": "2026-11-28"
     },
     {
       "name": "Jam Roc Restaurant & Lounge",

@@ -112,7 +112,7 @@ Topics: private chauffeur New York Capital Region, airport transportation, corpo
 
 URL: https://reimagebs.com/marketplace/locations/hartford/
 Explore Hartford restaurants, juice bars, hair braiding, car audio, printing, property services, and community organizations. Check each profile for its storefront or service area.
-Listed businesses: Munroe’s Tire Service LLC, Comma Vintage, Tuff Cuts Barbershop, Blue Hills Cafe, Action Audio, Jam Roc Restaurant & Lounge, Fusion Health Juice Bar, 881 Grab & Go, The Patio, Lunch Box, Mi Buen Pastor Mexican Fusion, Lorie’s African Hair Braiding, Living Word Imprints, Andaleeb Enterprises, The Anchor Collective
+Listed businesses: Munroe’s Tire Service LLC, Comma Vintage, Tuff Cuts Barbershop, Blue Hills Cafe, Action Audio, Las Tortas MX, Jam Roc Restaurant & Lounge, Fusion Health Juice Bar, 881 Grab & Go, The Patio, Lunch Box, Mi Buen Pastor Mexican Fusion, Lorie’s African Hair Braiding, Living Word Imprints, Andaleeb Enterprises, The Anchor Collective
 
 ### West Hartford, CT Local Businesses
 
@@ -143,6 +143,12 @@ Listed businesses: Bethaney B. Brenner, DMD LLC
 URL: https://reimagebs.com/marketplace/locations/farmington/
 Find businesses listed for Farmington, including car rentals. Check vehicle options through the provider and confirm current availability, pricing, and pickup details.
 Listed businesses: Rent Me CT
+
+### Local Businesses in New Britain, CT
+
+URL: https://reimagebs.com/marketplace/locations/new-britain/
+Explore businesses in New Britain, including Mexican food on Main Street.
+Listed businesses: Las Tortas MX
 
 ### More Connecticut Businesses & Services
 
@@ -276,6 +282,17 @@ Listed businesses: Amanah Medical Care, CR8 Autos, Empire Elite Rides
 - Summary: A Chicago-based, physician-led initiative developing consultation, teaching, and hospital collaboration to support healthcare teams in underserved communities.
 - Primary action: Visit Website — https://amanahmedicalcare.com/
 - Information last verified: 2026-09-04
+
+## Las Tortas MX
+
+- RE IMAGE profile: https://reimagebs.com/marketplace/businesses/las-tortas-mx/
+- Official website: https://lastortasmx.com/
+- Category: Restaurants & Drinks
+- Location or service area: 1400 Park St, Hartford, CT 06106
+- Specialties: Mexican tortas, Tacos, Bowls and burritos
+- Summary: Mexican tortas, tacos, bowls, and burritos at Parkville Market in Hartford and on Main Street in New Britain.
+- Primary action: Choose a location — https://lastortasmx.com/business/19157041
+- Information last verified: 2026-11-28
 
 ## Jam Roc Restaurant & Lounge
 

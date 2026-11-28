@@ -297,3 +297,11 @@ body.products-page .qr-option-heading h3 { margin: 0 !important; font: 700 1rem/
 }
 
 .menu-screen-product .business-card-photo img { aspect-ratio: auto; }
+
+.menu-work { width: 100%; min-width: 0; }
+.menu-work figure { margin: 0; }
+.menu-work img { display: block; width: 100%; height: auto; }
+.menu-work figcaption { margin-top: 8px; }
+.menu-work summary { padding: 16px 0; cursor: pointer; font-weight: 600; }
+.menu-work details figure + figure { margin-top: 20px; }
+body.products-page .commerce-actions, .qr-stand-option .product-button { margin-top: 24px; }

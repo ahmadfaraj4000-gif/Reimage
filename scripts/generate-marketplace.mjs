@@ -61,6 +61,7 @@ const logoAssets = {
   'blue-hills-cafe': 'assets/marketplace/logos/blue-hills-cafe.jpg',
   'action-audio': 'assets/marketplace/logos/action-audio.webp',
   'amanah-medical-care': 'assets/marketplace/logos/amanah-medical-care.png',
+  'las-tortas-mx': 'assets/las-tortas/logo.png',
   'jam-roc': 'assets/marketplace/logos/jam-roc.webp',
   'fusion-health-juice-bar': 'assets/marketplace/logos/fusion-health-juice-bar.png',
   '881-grab-and-go': 'assets/marketplace/logos/881-grab-and-go.png',
@@ -326,6 +327,10 @@ function generateHub() {
     if (ordered.includes('vendetta') && ordered.includes('jam-roc')) {
       ordered.splice(ordered.indexOf('vendetta'), 1);
       ordered.splice(ordered.indexOf('jam-roc'), 0, 'vendetta');
+    }
+    if (ordered.includes('las-tortas-mx') && ordered.includes('jam-roc')) {
+      ordered.splice(ordered.indexOf('las-tortas-mx'), 1);
+      ordered.splice(ordered.indexOf('jam-roc'), 0, 'las-tortas-mx');
     }
     return ordered.map(slug => businessMap.get(slug));
   }
