@@ -6,7 +6,7 @@
   <title>Restaurant Menu Screens, QR Stands, Business Cards &amp; Time Stations | RE IMAGE</title>
   <link rel="icon" href="assets/reimage-logo-2026-transparent.png">
   <link rel="stylesheet" href="styles.css?v=20260803-8">
-  <link rel="stylesheet" href="products.css?v=menu-screen-2">
+  <link rel="stylesheet" href="products.css?v=menu-examples-3">
   <style>
     /* Products must render at the same visual scale and nav position as the homepage. */
     body.products-page .navbar {
@@ -152,6 +152,7 @@
       <li><a href="products.html">Products</a></li><li><a href="marketplace.html">Discover</a></li>
       <li><a href="our-work.html">Portfolio</a></li>
       <li><details class="nav-more"><summary aria-expanded="false" aria-controls="moreLinks">More</summary><ul class="nav-more-links" id="moreLinks"><li><a href="/careers.html">Careers</a></li><li><a href="/market-signals.html">Market Signals</a></li></ul></details></li>
+      <li><a class="nav-login" href="https://login.reimagebs.com/">Client Login</a></li>
       <li><a class="nav-cta" href="start-with-us.html">Start With Us</a></li>
     </ul>
   </nav>
@@ -229,8 +230,29 @@
     </section>
 
     <section class="business-card-product menu-screen-product" aria-labelledby="menu-screen-title">
-      <div class="menu-work"><figure><a href="/assets/las-tortas/screen-1.jpg"><img src="/assets/las-tortas/screen-1.jpg" width="1920" height="1080" loading="lazy" alt="Las Tortas MX tacos screen"></a><figcaption>Las Tortas MX · Tacos</figcaption></figure><details><summary>View all five menu screens</summary><figure><a href="/assets/las-tortas/screen-2.jpg"><img src="/assets/las-tortas/screen-2.jpg" width="1920" height="1080" loading="lazy" alt="Las Tortas MX tortas screen"></a><figcaption>Las Tortas MX · Tortas</figcaption></figure><figure><a href="/assets/las-tortas/screen-3.jpg"><img src="/assets/las-tortas/screen-3.jpg" width="1920" height="1080" loading="lazy" alt="Las Tortas MX bowls and burritos screen"></a><figcaption>Las Tortas MX · Bowls and burritos</figcaption></figure><figure><a href="/assets/las-tortas/screen-4.jpg"><img src="/assets/las-tortas/screen-4.jpg" width="1920" height="1080" loading="lazy" alt="Las Tortas MX sides and sweets screen"></a><figcaption>Las Tortas MX · Sides and sweets</figcaption></figure><figure><a href="/assets/las-tortas/screen-5.jpg"><img src="/assets/las-tortas/screen-5.jpg" width="1920" height="1080" loading="lazy" alt="Las Tortas MX ordering guide screen"></a><figcaption>Las Tortas MX · Ordering guide</figcaption></figure></details></div>
+      <figure class="business-card-photo">
+        <a id="menu-preview" href="/assets/fusion-menu/screen-1.jpg"><img src="/assets/fusion-menu/screen-1.jpg" alt="Fusion Health Juice Bar · Juices and health drinks" loading="lazy" width="1672" height="941"></a>
+        <figcaption id="menu-caption">Fusion Health Juice Bar · Juices and health drinks</figcaption>
+        <label class="menu-examples">Menu examples
+          <select id="menu-example">
+          <optgroup label="Fusion Health Juice Bar">
+            <option value="/assets/fusion-menu/screen-1.jpg">Fusion Health Juice Bar · Juices and health drinks</option>
+            <option value="/assets/fusion-menu/screen-2.jpg">Fusion Health Juice Bar · Smoothies and shakes</option>
+            <option value="/assets/fusion-menu/screen-3.jpg">Fusion Health Juice Bar · Açaí bowls and sea moss</option>
+          </optgroup>
+          <optgroup label="Las Tortas MX">
+            <option value="/assets/las-tortas/screen-1.jpg">Las Tortas MX · Tacos</option>
+            <option value="/assets/las-tortas/screen-2.jpg">Las Tortas MX · Tortas</option>
+            <option value="/assets/las-tortas/screen-3.jpg">Las Tortas MX · Bowls and burritos</option>
+            <option value="/assets/las-tortas/screen-4.jpg">Las Tortas MX · Sides and sweets</option>
+            <option value="/assets/las-tortas/screen-5.jpg">Las Tortas MX · Ordering guide</option>
+          </optgroup>
+          </select>
+        </label>
+        <noscript><div class="business-card-examples"><a href="/assets/fusion-menu/screen-1.jpg">Fusion Health Juice Bar · Juices and health drinks</a><a href="/assets/fusion-menu/screen-2.jpg">Fusion Health Juice Bar · Smoothies and shakes</a><a href="/assets/fusion-menu/screen-3.jpg">Fusion Health Juice Bar · Açaí bowls and sea moss</a><a href="/assets/las-tortas/screen-1.jpg">Las Tortas MX · Tacos</a><a href="/assets/las-tortas/screen-2.jpg">Las Tortas MX · Tortas</a><a href="/assets/las-tortas/screen-3.jpg">Las Tortas MX · Bowls and burritos</a><a href="/assets/las-tortas/screen-4.jpg">Las Tortas MX · Sides and sweets</a><a href="/assets/las-tortas/screen-5.jpg">Las Tortas MX · Ordering guide</a></div></noscript>
+      </figure>
       <div class="business-card-copy">
+        <span class="commerce-label">REIMAGE Products</span>
         <h2 id="menu-screen-title">Restaurant menu screen design</h2>
         <p class="commerce-summary">Give guests a clear view of what’s on the menu. We design digital menu boards around your dishes, prices, and branding.</p>
         <div class="qr-stand-options">
@@ -349,5 +371,16 @@
     document.getElementById('yr').textContent=new Date().getFullYear();
   </script>
 <script src="public-shell.js?v=20261007-3"></script>
+<script>
+  const menuExample = document.getElementById('menu-example');
+  menuExample.addEventListener('change', () => {
+    const preview = document.getElementById('menu-preview');
+    const caption = menuExample.selectedOptions[0].textContent;
+    preview.href = menuExample.value;
+    preview.firstElementChild.src = menuExample.value;
+    preview.firstElementChild.alt = caption;
+    document.getElementById('menu-caption').textContent = caption;
+  });
+</script>
 </body>
 </html>

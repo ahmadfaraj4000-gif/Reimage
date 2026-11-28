@@ -130,6 +130,7 @@ function navigation(active = 'marketplace') {
       <li><a href="/marketplace.html"${active === 'marketplace' ? ' class="active" aria-current="page"' : ''}>Discover</a></li>
       <li><a href="/our-work.html">Portfolio</a></li>
       <li><details class="nav-more"><summary aria-expanded="false" aria-controls="moreLinks">More</summary><ul class="nav-more-links" id="moreLinks"><li><a href="/careers.html">Careers</a></li><li><a href="/market-signals.html">Market Signals</a></li></ul></details></li>
+      <li><a class="nav-login" href="https://login.reimagebs.com/">Client Login</a></li>
       <li><a class="nav-cta" href="/start-with-us.html">Start With Us</a></li>
     </ul>
   </nav>`;

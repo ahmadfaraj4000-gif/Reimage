@@ -261,7 +261,7 @@ body.products-page .business-card-photo {
 }
 .business-card-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 21px; }
 .business-card-photo figcaption { padding: 14px 8px 4px; color: #768294; font-size: .67rem; font-weight: 650; text-align: center; }
-body.products-page :is(#business-card-title, #qr-stand-title) {
+body.products-page .business-card-copy > h2[id] {
   max-width: 15ch !important;
   margin: 0 !important;
   color: var(--product-ink) !important;
@@ -278,7 +278,7 @@ body.products-page .business-card-copy .business-card-included { margin: 14px 0 
 @media (max-width: 700px) {
   body.products-page .business-card-product { width: calc(100% - 28px); grid-template-columns: 1fr; gap: 32px; }
   body.products-page .business-card-photo { width: min(360px, 94%); justify-self: center; }
-  body.products-page :is(#business-card-title, #qr-stand-title) { font-size: clamp(1.125rem, 4.5vw, 1.5rem) !important; }
+  body.products-page .business-card-copy > h2[id] { font-size: clamp(1.125rem, 4.5vw, 1.5rem) !important; }
 }
 
 body.products-page .qr-stand-product { grid-template-columns: .92fr 1.08fr; }
@@ -298,10 +298,7 @@ body.products-page .qr-option-heading h3 { margin: 0 !important; font: 700 1rem/
 
 .menu-screen-product .business-card-photo img { aspect-ratio: auto; }
 
-.menu-work { width: 100%; min-width: 0; }
-.menu-work figure { margin: 0; }
-.menu-work img { display: block; width: 100%; height: auto; }
-.menu-work figcaption { margin-top: 8px; }
-.menu-work summary { padding: 16px 0; cursor: pointer; font-weight: 600; }
-.menu-work details figure + figure { margin-top: 20px; }
 body.products-page .commerce-actions, .qr-stand-option .product-button { margin-top: 24px; }
+
+.menu-examples { display: grid; gap: 12px; margin-top: 20px; }
+.menu-examples select { width: 100%; max-width: 100%; padding: 10px; border: 1px solid var(--product-line); border-radius: 8px; background: white; color: var(--product-ink); font: inherit; }

@@ -403,3 +403,5 @@ body.home-page .marketplace-home-copy > div a.marketplace-home-primary { backgro
   body.home-page .marketplace-home-categories strong { font-size: 1rem; }
   body.home-page .marketplace-home-categories span { font-size: .73rem; }
 }
+
+body nav#navbar .nav-links a.nav-login { border: 1px solid var(--shell-blue) !important; color: var(--shell-blue) !important; }
