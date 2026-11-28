@@ -90,13 +90,13 @@
   gap: 14px;
 }
 
-.home-page .funnel-hero .hero-marketing-link {
-  background: transparent;
-  border: 1px solid #076fd9;
-  color: #065db7;
-  box-shadow: none;
+body.home-page #home .funnel-hero .hero-marketing-link {
+  background: transparent !important;
+  border: 1px solid #076fd9 !important;
+  color: #065db7 !important;
+  box-shadow: none !important;
 }
 
-.home-page .funnel-hero .hero-marketing-link:is(:hover, :focus-visible) {
-  background: #edf5ff;
+body.home-page #home .funnel-hero .hero-marketing-link:is(:hover, :focus-visible) {
+  background: #edf5ff !important;
 }
