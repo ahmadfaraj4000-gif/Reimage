@@ -1,3 +1,4 @@
+import { agencyPages } from './agency-search.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { categoryTopics, locationFilters, marketSearch } from './search-content.mjs';
@@ -69,3 +70,14 @@ assert(robots.includes('User-agent: OAI-SearchBot\nAllow: /'));
 assert(robots.includes('User-agent: *\nAllow: /'));
 assert(hub.includes('rel="canonical" href="https://reimagebs.com/marketplace.html"'));
 console.log(`Validated crawlable filters, ${data.categories.length} category guides, ${locationCount} area guides, visible FAQs, economic data, schema, sitemap, and AI feeds.`);
+
+for (const [file, page] of Object.entries(agencyPages)) {
+  const url = 'https://reimagebs.com/' + (file === 'index.html' ? '' : file);
+  const html = read(file);
+  assert.equal((html.match(/rel="canonical"/g) || []).length, 1);
+  assert(html.includes(`rel="canonical" href="${url}"`));
+  assert(sitemap.includes(`<loc>${url}</loc>`));
+  if (file !== 'index.html') assert(summary.includes(url) && full.includes(url));
+  for (const [question] of page.faqs || []) assert(visible(html).includes(question));
+  for (const [, anchor] of page.items || []) assert(html.includes(`id="${anchor}"`));
+}

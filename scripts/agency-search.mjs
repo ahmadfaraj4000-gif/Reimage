@@ -1,0 +1,58 @@
+// Public summaries are shared by page metadata, the sitemap, and machine-readable guides.
+export const agencyPages = {
+  'index.html': {
+    title: 'Connecticut Web Design & Social Media Marketing Agency | RE IMAGE',
+    description: 'RE IMAGE builds websites and runs social media for Connecticut businesses. Compare web design packages, weekly filming and marketing plans, and local client projects.',
+    type: 'WebPage'
+  },
+  'website-development.html': {
+    title: 'Connecticut Web Design & Website Development Packages | RE IMAGE',
+    description: 'Compare Foundation, Business Hub, Operations, and Enterprise websites. See setup and monthly pricing, customer portals, and Connecticut projects from Munroe’s to RentMeCT.',
+    type: 'Service', serviceType: 'Website design and development',
+    faqTitle: 'Website package questions',
+    faqs: [
+      ['What does a business website cost?', 'Foundation is $999 to set up and $49.99 per month. Business Hub is $1,899 plus $129 per month. Operations is $2,699 plus $159 per month. Enterprise pricing depends on the project.'],
+      ['Which website includes a customer portal?', 'Operations adds a customer portal. At RentMeCT, renters can check their rental status and access signed agreements. Business Hub includes an admin portal for staff, while Foundation sends contact form inquiries to your inbox.'],
+      ['Does a website package include local promotion?', 'Every system includes featured placement on Discover while your system contract is active. Foundation also includes search engine and AI search optimization.']
+    ]
+  },
+  'marketing.html': {
+    title: 'Connecticut Social Media Marketing & Weekly Content Packages | RE IMAGE',
+    description: 'Compare weekly social media marketing from $399. RE IMAGE scripts, films, edits, and posts for Connecticut businesses, with a website included in each package.',
+    type: 'Service', serviceType: 'Social media marketing and on-site content production',
+    faqTitle: 'Weekly marketing questions',
+    faqs: [
+      ['How much content do you produce each week?', 'Growth Foundation includes one filming visit, two scripted videos, and three images or flyers for $399 per week. Full Scale includes two filming visits, three scripted videos, and four picture posts for $699 per week.'],
+      ['Where do you publish, and who pays for boosting?', 'We publish organic posts on Instagram, TikTok, and Facebook. If you choose to boost a post or run ads, you pay the platform separately for that ad spend.'],
+      ['How does the website work with the marketing?', 'Growth Foundation includes a Business Hub website. Full Scale includes an Operations website with a customer portal. For example, a Car Craft reel can show drivers how to request an estimate, then send them to the form that delivers the request to staff.']
+    ]
+  },
+  'products.html': {
+    title: 'Time Station, Custom Business Cards & QR Display Stands | RE IMAGE',
+    description: 'Shop employee Time Stations, customized business cards for $49.99, and QR display stands from $29.99. Add a custom landing page to a QR stand for a $99.99 package.',
+    type: 'CollectionPage',
+    items: [
+      ['Employee Time Station', 'product-title'],
+      ['Customized 3D-printed business cards', 'business-card-title'],
+      ['Custom QR display stands', 'qr-stand-title']
+    ]
+  },
+  'discover-plans.html': {
+    title: 'Central Connecticut Business Directory Listing & Featured Plans | RE IMAGE',
+    description: 'List your business on Discover for $4.99 per month, get featured for $14.99, or choose first pick for $29.99. Compare placements in the Central Connecticut directory.',
+    type: 'Service', serviceType: 'Business directory listing and featured placement',
+    faqTitle: 'Discover listing questions',
+    faqs: [
+      ['What do the three monthly memberships cover?', 'You supply your business listing. Directory listing is $4.99 per month. Featured placement is $14.99 per month and includes a sponsored spot. First pick is $29.99 per month and puts your business first on the featured list when the position is available.'],
+      ['When will my listing appear?', 'We review your submission and publish approved listings within 24 hours.']
+    ]
+  }
+};
+
+export function agencyGuide(siteUrl) {
+  const pages = Object.entries(agencyPages).filter(([file]) => file !== 'index.html');
+  return pages.map(([file, page]) => `- [${page.title.split(' | ')[0]}](${siteUrl}/${file}): ${page.description}`).concat(
+    `- [Client portfolio](${siteUrl}/our-work.html): See Connecticut website and business system projects.`,
+    `- [Start a project](${siteUrl}/start-with-us.html): Contact RE IMAGE about a website or marketing project.`
+  ).join('\n');
+}

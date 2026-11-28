@@ -1,3 +1,4 @@
+import { agencyPages } from './agency-search.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,25 +13,11 @@ const publicShellJs = 'public-shell.js?v=20261007-3';
 const menuButton = '<button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks"><svg aria-hidden="true" fill="none" height="24" viewBox="0 0 24 24" width="24"><rect fill="currentColor" height="2" rx="1" width="24" y="4"></rect><rect fill="currentColor" height="2" rx="1" width="24" y="11"></rect><rect fill="currentColor" height="2" rx="1" width="24" y="18"></rect></svg></button>';
 
 const pages = {
+  ...agencyPages,
   'market-signals.html': {
     title: marketSearch.title,
     description: marketSearch.description,
     type: 'WebPage'
-  },
-  'index.html': {
-    title: 'Hartford Business Systems & Web Development | RE IMAGE',
-    description: 'RE IMAGE builds Hartford businesses custom websites, customer portals, payment systems, AI automation, and connected operating systems.',
-    type: 'WebPage'
-  },
-  'marketing.html': {
-    title: 'Weekly Marketing Packages | RE IMAGE',
-    description: 'Compare weekly filming visits, scripted reels, social posts, and the Business Hub or Operations website included in your subscription.',
-    type: 'Service', serviceType: 'Weekly marketing and content production'
-  },
-  'website-development.html': {
-    title: 'Hartford Web Design & Business Systems | RE IMAGE',
-    description: 'Custom Hartford web design, client portals, admin tools, payments, booking, lead capture, and connected business systems from RE IMAGE.',
-    type: 'Service', serviceType: 'Custom website development and business operating systems'
   },
   'ai-receptionists.html': {
     title: 'AI Receptionist Services in Hartford, CT | RE IMAGE',
@@ -62,13 +49,8 @@ const pages = {
     description: 'Social media planning, content systems, and conversion-focused support for Hartford and Connecticut small businesses.',
     type: 'Service', serviceType: 'Social media management'
   },
-  'products.html': {
-    title: 'QR Stands, Business Cards & Business Tools | RE IMAGE',
-    description: 'Explore RE IMAGE QR display stands from $29.99, stands with custom landing pages for $99.99, business-card packages for $49.99, and Time Stations.',
-    type: 'CollectionPage'
-  },
   'our-work.html': {
-    title: 'Hartford Web Design Portfolio & Business Systems | RE IMAGE',
+    title: 'Connecticut Web Design Portfolio & Business Systems | RE IMAGE',
     description: 'Explore websites, customer portals, booking tools, estimates, payments, and business systems RE IMAGE built for Connecticut and New York clients.',
     type: 'CollectionPage'
   },
@@ -103,7 +85,7 @@ const organization = {
     { '@type': 'AdministrativeArea', name: 'Greater Hartford' },
     { '@type': 'State', name: 'Connecticut' }
   ],
-  knowsAbout: ['Custom websites', 'Business operating systems', 'Client portals', 'AI receptionists', 'Workflow automation', 'Local business discovery']
+  knowsAbout: ['Connecticut website development', 'Social media marketing', 'On-site video production', 'Business operating systems', 'Client portals', 'AI receptionists', 'Workflow automation', 'Local business discovery']
 };
 
 function escapeAttribute(value) {
@@ -131,6 +113,7 @@ for (const [file, config] of Object.entries(pages)) {
     }
   ];
   if (config.type === 'Service') {
+    graph[2].mainEntity = { '@id': `${canonical}#service` };
     graph.push({
       '@type': 'Service',
       '@id': `${canonical}#service`,
@@ -143,6 +126,22 @@ for (const [file, config] of Object.entries(pages)) {
   }
 
   let html = fs.readFileSync(absolute, 'utf8');
+  if (config.items) {
+    graph[2].mainEntity = {
+      '@type': 'ItemList',
+      itemListElement: config.items.map(([name, anchor], index) => ({
+        '@type': 'ListItem', position: index + 1, name, url: `${canonical}#${anchor}`
+      }))
+    };
+  }
+  if (config.faqs) {
+    const questions = config.faqs.map(([question, answer]) =>
+      `<details><summary>${escapeAttribute(question)}</summary><p>${escapeAttribute(answer)}</p></details>`
+    ).join('\n');
+    const faq = `<!-- AGENCY-FAQ:START --><section class="agency-faq" aria-labelledby="agency-faq-title"><h2 id="agency-faq-title">${config.faqTitle}</h2>${questions}</section><!-- AGENCY-FAQ:END -->`;
+    html = html.replace(/<!-- AGENCY-FAQ:START -->[\s\S]*?<!-- AGENCY-FAQ:END -->/, '');
+    html = html.replace('</main>', () => faq + '</main>');
+  }
   if (file === 'market-signals.html') {
     const snapshot = JSON.parse(fs.readFileSync(path.join(root, 'data/market/latest.json'), 'utf8'));
     graph[2].about = marketSearch.topics.map(name => ({ '@type': 'Thing', name }));
@@ -161,7 +160,7 @@ for (const [file, config] of Object.entries(pages)) {
   html = html.replace(/public-shell\.css\?v=[^"']+/g, publicShellCss);
   html = html.replace(/public-shell\.js\?v=[^"']+/g, publicShellJs);
   html = html.replace(/<button\b[^>]*\bid=["']menuBtn["'][^>]*>[\s\S]*?<\/button>/i, menuButton);
-  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${file === 'market-signals.html' ? escapeAttribute(config.title) : config.title}</title>`);
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeAttribute(config.title)}</title>`);
   html = html.replace(/<!-- REIMAGE-SEO:START -->[\s\S]*?<!-- REIMAGE-SEO:END -->\s*/gi, '');
   html = html.replace(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>\s*/gi, '');
   html = html.replace(/<meta\b(?=[^>]*(?:name|property)=["'](?:description|keywords|author|robots|googlebot|bingbot|theme-color|og:[^"']+|twitter:[^"']+)["'])[^>]*>\s*/gi, '');
