@@ -39,8 +39,8 @@ async function loadCheckout() {
   if (offer.once) item(recurring ? 'One-time setup' : offer.title, offer.once);
   if (recurring) item(offer.monthly ? 'First month' : 'First week', recurring);
   const estimate = estimates[sku];
-  if (estimate) item('Estimated Connecticut tax', estimate.tax);
-  get('total-label').textContent = estimate ? 'Estimated total today' : 'Subtotal today';
+  if (estimate) item('Connecticut sales tax', estimate.tax);
+  get('total-label').textContent = estimate ? 'Total today in Connecticut' : 'Subtotal today';
   get('total').textContent = money(estimate?.total ?? ((offer.once || 0) + (recurring || 0)));
   if (sku.startsWith('discover')) {
     if(sku==='discover-first' && !firstAvailable)throw new Error('The first-pick position is currently reserved. Choose a featured or directory listing.');

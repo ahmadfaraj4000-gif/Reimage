@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="/public-typography.css?v=20260914-1">
   <link rel="stylesheet" href="/checkout.css?v=2">
   <script src="/public-shell.js" defer></script>
-  <script src="/checkout.js?v=2" defer></script>
+  <script src="/checkout.js?v=3" defer></script>
 </head>
 <body class="home-page new-blue-home checkout-page">
   <nav class="navbar" id="navbar" aria-label="Main navigation">
@@ -47,7 +47,7 @@
       <h2>Order summary</h2>
       <dl id="items"></dl>
       <dl class="checkout-total"><dt id="total-label"></dt><dd id="total"></dd></dl>
-      <p class="checkout-note">Final tax is based on your address at checkout.</p>
+      <p class="checkout-note">Stripe uses your billing or shipping address to calculate the tax you pay.</p>
       <button class="btn btn-primary" type="submit">Continue to Stripe</button>
       <p id="feedback" role="status"></p>
     </form>
