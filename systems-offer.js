@@ -27,12 +27,12 @@
         selection.addRange(range);
         label.textContent = document.execCommand('copy') ? 'Copied!' : 'Select to copy';
       }
+      button.classList.toggle('is-copied', label.textContent === 'Copied!');
     });
   }
   if (slot) {
     slot.innerHTML = `<aside class="bf-banner" aria-label="Black Friday offer">
-      <span class="bf-strip-message"><strong>Save 20% on system setup</strong> <span>Use at checkout through Cyber Monday, Nov 30.</span></span>
-      ${copyControl}</aside>`;
+      <span class="bf-strip-message">Use <button class="bf-copy" type="button" aria-label="Copy promo code BLACKFRIDAY20"><span>${code}</span><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><g class="bf-copy-icon"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 10H2.5A1.5 1.5 0 0 1 1 8.5v-6A1.5 1.5 0 0 1 2.5 1h6A1.5 1.5 0 0 1 10 2.5V3"/></g><path class="bf-check" d="m2 8 4 4 8-9"/></svg><span class="bf-copy-label" role="status"></span></button> for 20% off system setup through Cyber Monday.</span></aside>`;
     enableCopy(slot);
     const nav = document.getElementById('navbar');
     const syncNavHeight = () => {

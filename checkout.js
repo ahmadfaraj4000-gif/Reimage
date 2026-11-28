@@ -50,13 +50,32 @@ async function loadCheckout() {
     row.append(term, value);
     get('items').append(row);
   }
-  if (offer.once) item(recurring ? 'One-time setup' : offer.title, offer.once);
-  if (recurring) item(offer.monthly ? 'First month' : 'First week', recurring);
-  const estimate = isDiscover ? null : estimates[sku];
-  get("tax-note").hidden = isDiscover;
-  if (estimate) item('Connecticut sales tax', estimate.tax);
-  get('total-label').textContent = isDiscover ? 'Total today' : estimate ? 'Total today in Connecticut' : 'Subtotal today';
-  get('total').textContent = money(estimate?.total ?? ((offer.once || 0) + (recurring || 0)));
+  const promo = get('promo-code');
+  const eligible = ['foundation','business-hub','operations'].includes(sku);
+  const ends = Date.parse('2026-12-01T00:00:00-05:00');
+  const showPromo = eligible && Date.now() < ends;
+  get('promo-field').hidden = !showPromo;
+  promo.disabled = !showPromo;
+  function updateSummary() {
+    const entered = promo.value.trim().toUpperCase();
+    const valid = showPromo && entered === 'BLACKFRIDAY20' && Date.now() < ends;
+    const error = entered && !valid ? 'This code is invalid or expired. Check it or clear the field to continue.' : '';
+    promo.setCustomValidity(error);
+    promo.setAttribute('aria-invalid',String(Boolean(error)));
+    get('promo-status').textContent = valid ? 'Applied to your setup fee.' : error;
+    const discount = valid ? Math.round(offer.once * .2) : 0;
+    const estimate = isDiscover || discount ? null : estimates[sku];
+    get('items').replaceChildren();
+    if (offer.once) item(recurring ? 'One-time setup' : offer.title, offer.once);
+    if (discount) item('Setup discount (20%)', -discount);
+    if (recurring) item(offer.monthly ? 'First month' : 'First week', recurring);
+    get('tax-note').hidden = isDiscover;
+    if (estimate) item('Connecticut sales tax', estimate.tax);
+    get('total-label').textContent = isDiscover ? 'Total today' : estimate ? 'Total today in Connecticut' : 'Subtotal before tax';
+    get('total').textContent = money(estimate?.total ?? ((offer.once || 0) + (recurring || 0) - discount));
+  }
+  promo.addEventListener('input',updateSummary);
+  updateSummary();
   if (sku.startsWith('discover')) {
     get('feedback').textContent = 'Checking listing availability…';
     form.hidden = false;

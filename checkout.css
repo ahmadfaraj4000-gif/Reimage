@@ -31,3 +31,8 @@
 @layer reimage-typography {
   body.checkout-page #title {text-align:left!important;margin-inline:0!important;padding-inline:0!important}
 }
+
+#promo-field {margin-bottom:12px}
+#promo-field label {font-weight:600;font-size:.9rem}
+#promo-status:not(:empty) {font-size:.875rem;margin:6px 0;color:#28516c}
+#promo-code[aria-invalid="true"] {border-color:#9e3535}

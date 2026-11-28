@@ -131,6 +131,11 @@ Deno.serve(async req=>{
     if(!Object.hasOwn(offers,sku)) return json({error:"Choose an available offer."},400);
     const offer=offers[sku], key=env("STOREFRONT_STRIPE_KEY");
     if(!/^(sk|rk)_live_/.test(key)) return json({error:"Checkout is unavailable. Please try again shortly."},503);
+    const promoCode=String(body.promoCode ?? "").trim().toUpperCase();
+    if (promoCode && (promoCode!=="BLACKFRIDAY20" || !["foundation","business-hub","operations"].includes(sku) ||
+      Date.now()>=Date.parse("2026-12-01T00:00:00-05:00"))) {
+      return json({error:"This promo code is invalid or expired for this offer."},400);
+    }
     const metadata:Record<string,string>={source:"reimage-storefront",offer:sku};
     if (offer.weekly) metadata.marketing_term = "six-month-v1";
     if(sku.startsWith("discover")) {
@@ -155,8 +160,7 @@ Deno.serve(async req=>{
     const session=await new Stripe(key).checkout.sessions.create({
       mode:recurring?"subscription":"payment",payment_method_types:["card"],metadata,
       ...(recurring?{subscription_data:{metadata}}:{}),
-      ...(["foundation","business-hub","operations"].includes(sku) && Date.now() < Date.parse("2026-12-01T00:00:00-05:00")
-        ? {allow_promotion_codes:true} : {}),
+      ...(promoCode ? {discounts:[{promotion_code:"promo_1UgrWUPKw66Pd4QD4PoySsyS"}]} : {}),
       line_items:prices[sku as keyof typeof prices].map(price=>({price,quantity:1})),
       ...(offer.ship?{shipping_address_collection:{allowed_countries:["US"]}}:{}),
       automatic_tax:{enabled:!sku.startsWith("discover")},billing_address_collection:"required",
