@@ -307,10 +307,20 @@ begin
     raise exception 'Invalid marketplace metric';
   end if;
   select id into metric_business_id from public.marketplace_businesses where slug = metric_business_slug and status = 'published';
-  if metric_business_id is null then raise exception 'Published business not found'; end if;
+  -- Old bookmarks can outlive the directory listing.
+  if metric_business_id is null then return; end if;
   if metric_category_slug is not null then
     select id into metric_category_id from public.marketplace_categories where slug = metric_category_slug and is_active;
   end if;
+  if metric_category_id is null then
+    select c.id into metric_category_id
+    from public.marketplace_business_categories bc
+    join public.marketplace_categories c on c.id = bc.category_id and c.is_active
+    where bc.business_id = metric_business_id
+    order by bc.is_primary desc, c.slug
+    limit 1;
+  end if;
+  if metric_category_id is null then return; end if;
   insert into public.marketplace_daily_metrics (metric_date, business_id, category_id, event_type, event_count)
   values (current_date, metric_business_id, metric_category_id, metric_event_type, 1)
   on conflict (metric_date, business_id, category_id, event_type)
