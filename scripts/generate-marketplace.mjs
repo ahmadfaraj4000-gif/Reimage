@@ -1,3 +1,4 @@
+import { profileGuides } from './profile-guides.mjs';
 import { agencyGuide, agencyPages } from './agency-search.mjs';
 import fs from 'node:fs';
 import { categoryRedirects } from './category-redirects.mjs';
@@ -7,8 +8,22 @@ import { fileURLToPath } from 'node:url';
 import { categoryTopics, locationFilters, marketSearch } from './search-content.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const profilePhotos = JSON.parse(fs.readFileSync(path.join(root, 'scripts/profile-photos.json'), 'utf8'));
+const publishedFaqs = JSON.parse(fs.readFileSync(path.join(root, 'scripts/profile-faqs.json'), 'utf8'));
+
+function profileModified(business) {
+  return [business.verifiedAt || data.verifiedAt, profileGuides[business.slug] ? '2026-11-28' : ''].sort().at(-1);
+}
+
 const dataPath = process.env.MARKETPLACE_DATA_PATH || path.join(root, 'marketplace-data.json');
 const data = normalizeAutomobileCategories(JSON.parse(fs.readFileSync(dataPath, 'utf8')));
+const actionAudio = data.businesses.find(({slug}) => slug === 'action-audio');
+if (actionAudio?.shortBio.startsWith('Interior and exterior car detailing and window tinting in Hartford;')) {
+  actionAudio.shortBio = 'Car audio, remote starters, detailing and window tinting at two Connecticut shops in Hartford and Wethersfield. Established in 1983.';
+}
+if (actionAudio?.longBio.startsWith('Action Audio offers interior and exterior auto detailing and window tinting at 2814')) {
+  actionAudio.longBio = 'Both Action Audio locations offer detailing, tint and vehicle electronics installation. Visit 2814 Main Street in Hartford or 105 Silas Deane Highway in Wethersfield. The online estimate form accepts vehicle and service details. The team follows up to confirm pricing and appointment availability.';
+}
 // Keep legacy CMS category descriptions aligned with the expanded directory.
 for (const category of data.categories) {
   category.description = category.description
@@ -191,7 +206,7 @@ function head({ title, description, canonical, image = `${siteUrl}/assets/reimag
   <link rel="stylesheet" href="/marketplace.css?v=20261116-hero-logo">
   ${schema.map((item) => `<script type="application/ld+json">${escapeJson(item)}</script>`).join('\n  ')}
   <link rel="stylesheet" href="/public-typography.css?v=20260914-1">
-  <link rel="stylesheet" href="/agency-faq.css?v=20261128-3">
+  <link rel="stylesheet" href="/agency-faq.css?v=20261128-3">${canonical.includes('/marketplace/businesses/') ? '\n  <link rel="stylesheet" href="/profile-guides.css?v=20261128">' : ''}
 </head>`;
 }
 
@@ -205,7 +220,12 @@ function directionsUrl(business) {
 }
 
 function profileFaqs(business) {
-  return business.faq.filter(([question]) => !/\bwhere\b|pick up|in connecticut|where does .* operate/i.test(question));
+  const published = publishedFaqs[business.slug] || [];
+  const questions = new Set(published.map(([question]) => question.toLowerCase()));
+  const directory = business.faq.filter(([question]) => !questions.has(question.toLowerCase())
+    && !/\bwhere\b|pick up|in connecticut|where does .* operate/i.test(question));
+  // The store's current FAQ supersedes older service-by-location answers.
+  return business.slug === 'action-audio' ? published : [...published, ...directory];
 }
 
 function businessLogo(business) {
@@ -466,6 +486,37 @@ function generateLocation(location) {
   return shell({title:`${location.title} | RE IMAGE Discover`,description:location.description,canonical:pageUrl,schema,body,pageClass:'marketplace-location'});
 }
 
+function profileFeature(business) {
+  const guide = profileGuides[business.slug];
+  if (!guide) return '';
+  const photos = profilePhotos[business.slug] || [];
+  const figures = photos.map(({ path, caption, width, height }) =>
+    `<figure><img src="/${escapeHtml(path)}" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${escapeHtml(caption)}"><figcaption>${escapeHtml(caption)}</figcaption></figure>`
+  ).join('');
+  const links = guide.sources.map(([label, url]) => `<a href="${escapeHtml(url)}">${escapeHtml(label)}</a>`).join(' · ');
+  return `<article class="profile-feature"><h2>${escapeHtml(guide.heading)}</h2><p>${escapeHtml(guide.story)}</p><p>${escapeHtml(guide.tip)}</p>${figures ? `<div class="profile-gallery">${figures}</div>` : ''}<p class="profile-sources">${links}</p></article>`;
+}
+
+function profileQuestions(faqs) {
+  if (!faqs.length) return '';
+  const row = ([question, answer, url]) => `<details><summary>${escapeHtml(question)}</summary><p>${escapeHtml(answer)}${url ? ` <a class="profile-faq-source" href="${escapeHtml(url)}">Business website ↗</a>` : ''}</p></details>`;
+  let rows;
+  if (faqs.length <= 16) {
+    rows = faqs.map(row).join('');
+  } else {
+    const topics = new Map();
+    for (const faq of faqs) {
+      const slug = faq[2] ? new URL(faq[2]).pathname.split('/').filter(Boolean).at(-1) : '';
+      const topic = (slug || 'General questions').replace(/\.html$/, '').replaceAll('-', ' ');
+      if (!topics.has(topic)) topics.set(topic, []);
+      topics.get(topic).push(faq);
+    }
+    rows = [...topics].map(([topic, items]) => topic === 'General questions' ? items.map(row).join('')
+      : `<details class="profile-faq-topic"><summary>${escapeHtml(topic[0].toUpperCase() + topic.slice(1))}</summary><div>${items.map(row).join('')}</div></details>`).join('');
+  }
+  return `<section class="agency-faq" id="faq" aria-labelledby="agency-faq-title"><h2 id="agency-faq-title">Know before you go</h2>${rows}</section>`;
+}
+
 function profileSchema(business) {
   const pageUrl = `${siteUrl}${profileUrl(business.slug)}`;
   const logo = absoluteAsset(logoAssets[business.slug] || business.image);
@@ -479,10 +530,10 @@ function profileSchema(business) {
   };
   const object = {
     '@type': business.schemaType || 'LocalBusiness', '@id': `${pageUrl}#business`, name: business.name, url: business.website,
-    mainEntityOfPage: { '@id': `${pageUrl}#webpage` }, image: [{ '@type': 'ImageObject', url: logo, caption: `${business.name} logo` }, { '@type': 'ImageObject', url: image, caption: business.imageAlt }], logo: { '@type': 'ImageObject', url: logo, caption: `${business.name} logo` },
+    mainEntityOfPage: { '@id': `${pageUrl}#webpage` }, image: [{ '@type': 'ImageObject', url: logo, caption: `${business.name} logo` }, { '@type': 'ImageObject', url: image, caption: business.imageAlt }, ...(profilePhotos[business.slug] || []).map(({path, caption}) => ({ '@type': 'ImageObject', url: absoluteAsset(path), caption }))], logo: { '@type': 'ImageObject', url: logo, caption: `${business.name} logo` },
     description: business.longBio, telephone: business.phone, areaServed: business.serviceArea || business.address?.city,
     address: business.address ? { '@type': 'PostalAddress', streetAddress: business.address.street, addressLocality: business.address.city, addressRegion: business.address.state, postalCode: business.address.postalCode, addressCountry: 'US' } : undefined,
-    hasMap: business.address ? directionsUrl(business) : undefined,
+    hasMap: business.address && business.slug !== 'amanah-medical-care' ? directionsUrl(business) : undefined,
     knowsAbout: [...business.specialties, ...business.tags],
     servesCuisine: business.cuisine || cuisineBySlug[business.slug],
     menu: ['Restaurant', 'BarOrPub'].includes(business.schemaType) ? business.website : undefined,
@@ -495,7 +546,7 @@ function profileSchema(business) {
     '@context': 'https://schema.org', '@graph': [
       {
         '@type': 'WebPage', '@id': `${pageUrl}#webpage`, url: pageUrl, name: `${business.name} — ${business.specialties[0]} in ${business.locationLabel}`,
-        description: business.shortBio, dateModified: business.verifiedAt || data.verifiedAt, inLanguage: 'en-US', isPartOf: { '@id': `${siteUrl}/#website` },
+        description: business.shortBio, citation: profileGuides[business.slug]?.sources.map(([, url]) => url), dateModified: profileModified(business), inLanguage: 'en-US', isPartOf: { '@id': `${siteUrl}/#website` },
         publisher: { '@id': `${siteUrl}/#organization` }, breadcrumb: { '@id': breadcrumb['@id'] }, mainEntity: { '@id': object['@id'] }
       },
       object,
@@ -508,18 +559,20 @@ function profileSchema(business) {
 const portfolioProfiles = new Set(['action-audio', 'fish-n-tingz', 'the-patio']);
 function generateProfile(business) {
   const primary = categoryMap.get(business.categories[0]);
+  const photo = profilePhotos[business.slug]?.[0];
+  const mailing = business.slug === 'amanah-medical-care';
   const related = data.businesses.filter((item) => item.slug !== business.slug && item.categories.some((slug) => business.categories.includes(slug))).sort((a, b) => a.regionRank - b.regionRank).slice(0, 3);
   const address = addressText(business);
   const faqs = profileFaqs(business);
   const body = `<main id="main-content" data-profile-business="${business.slug}" data-profile-category="${business.categories[0]}">
-    <section class="profile-hero"><div class="market-wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/marketplace.html">Discover</a><span>/</span><a href="${categoryUrl(primary.slug)}">${escapeHtml(primary.shortName)}</a><span>/</span><span aria-current="page">${escapeHtml(business.name)}</span></nav><div class="profile-hero__grid"><div class="profile-hero__media profile-hero__logo"><span class="business-logo-stage business-logo-stage--${business.slug}">${businessLogo(business)}</span></div><div class="profile-hero__copy"><p class="eyebrow">${escapeHtml(primary.name)}</p><h1>${escapeHtml(business.name)}</h1><p class="profile-lead">${escapeHtml(business.shortBio)}</p><div class="profile-actions">${primaryAction(business, ' ↗')}${business.address ? `<a class="button button--outline" href="${directionsUrl(business)}" target="_blank" rel="noopener">Get directions</a>` : ''}</div></div></div></div></section>
-    <section class="profile-details"><div class="market-wrap profile-details__grid"><div class="profile-story"><p class="eyebrow">Services and specialties</p><h2>What ${escapeHtml(business.name)} offers.</h2><p>${escapeHtml(business.longBio)}</p><div class="tag-cloud">${[...business.specialties, ...business.tags].map((item) => `<span>${escapeHtml(item)}</span>`).join('')}</div></div><aside class="profile-info"><p class="profile-info__label">Business information</p><dl><div><dt>${business.address ? 'Address' : 'Service area'}</dt><dd>${escapeHtml(address)}</dd></div>${business.secondaryAddress ? `<div><dt>Second location</dt><dd>${escapeHtml(business.secondaryAddress)}</dd></div>` : ''}${business.phone ? `<div><dt>Phone</dt><dd><a href="tel:${business.phone.replace(/[^\d+]/g, '')}">${escapeHtml(business.phone)}</a></dd></div>` : ''}<div><dt>Official website</dt><dd>${business.websitePending ? 'Website coming soon' : `<a href="${business.website}" target="_blank" rel="noopener">Visit ${escapeHtml(business.name)} ↗</a>`}</dd></div><div><dt>Information verified</dt><dd><time datetime="${business.verifiedAt || data.verifiedAt}">${formatDate(business.verifiedAt || data.verifiedAt)}</time></dd></div></dl>${business.secondaryCtaUrl ? `<a class="button button--outline button--full" href="${business.secondaryCtaUrl}" target="_blank" rel="noopener">${escapeHtml(business.secondaryCtaLabel)}</a>` : ''}</aside></div></section>
-    ${faqs.length ? faqSection(faqs, 'Know before you go.') : ''}
+    <section class="profile-hero"><div class="market-wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/marketplace.html">Discover</a><span>/</span><a href="${categoryUrl(primary.slug)}">${escapeHtml(primary.shortName)}</a><span>/</span><span aria-current="page">${escapeHtml(business.name)}</span></nav><div class="profile-hero__grid"><div class="profile-hero__media profile-hero__logo"><span class="business-logo-stage business-logo-stage--${business.slug}">${businessLogo(business)}</span></div><div class="profile-hero__copy"><p class="eyebrow">${escapeHtml(primary.name)}</p><h1>${escapeHtml(business.name)}</h1><p class="profile-lead">${escapeHtml(business.shortBio)}</p><div class="profile-actions">${primaryAction(business, ' ↗')}${business.address && !mailing ? `<a class="button button--outline" href="${directionsUrl(business)}" target="_blank" rel="noopener">Get directions</a>` : ''}</div></div></div></div></section>
+    <section class="profile-details"><div class="market-wrap profile-details__grid"><div class="profile-story">${profileFeature(business)}<p class="eyebrow">Services and specialties</p><h2>What ${escapeHtml(business.name)} offers.</h2><p>${escapeHtml(business.longBio)}</p><div class="tag-cloud">${[...business.specialties, ...business.tags].map((item) => `<span>${escapeHtml(item)}</span>`).join('')}</div></div><aside class="profile-info"><p class="profile-info__label">Business information</p><dl><div><dt>${mailing ? 'Mailing address' : business.address ? 'Address' : 'Service area'}</dt><dd>${escapeHtml(address)}</dd></div>${business.secondaryAddress ? `<div><dt>Second location</dt><dd>${escapeHtml(business.secondaryAddress)}</dd></div>` : ''}${business.phone ? `<div><dt>Phone</dt><dd><a href="tel:${business.phone.replace(/[^\d+]/g, '')}">${escapeHtml(business.phone)}</a></dd></div>` : ''}<div><dt>Official website</dt><dd>${business.websitePending ? 'Website coming soon' : `<a href="${business.website}" target="_blank" rel="noopener">Visit ${escapeHtml(business.name)} ↗</a>`}</dd></div><div><dt>Information verified</dt><dd><time datetime="${business.verifiedAt || data.verifiedAt}">${formatDate(business.verifiedAt || data.verifiedAt)}</time></dd></div></dl>${business.secondaryCtaUrl ? `<a class="button button--outline button--full" href="${business.secondaryCtaUrl}" target="_blank" rel="noopener">${escapeHtml(business.secondaryCtaLabel)}</a>` : ''}</aside></div></section>
+    ${profileQuestions(faqs)}
     ${related.length ? `<section class="market-section related-section"><div class="market-wrap"><div class="directory-heading"><div><p class="eyebrow">Keep exploring</p><h2>More ${escapeHtml(primary.shortName)}</h2></div><a class="text-link" href="${categoryUrl(primary.slug)}">View category →</a></div><div class="business-grid">${related.map((item) => card(item)).join('')}</div></div></section>` : ''}
     ${corridorSlugs.has(business.slug) ? `<aside class="profile-guide-link"><div class="market-wrap"><p><strong>Planning a New Britain Avenue stop?</strong> Use the <a href="${guidePath}">New Britain Avenue Hartford business guide</a> to explore nearby food, drinks, and braiding.</p></div></aside>` : ''}
     <section class="profile-owner-note"><div class="market-wrap">${portfolioProfiles.has(business.slug) ? `<p><a href="/our-work.html#${business.slug}">See the website RE IMAGE built for ${escapeHtml(business.name)}</a>.</p>` : ''}<p>Own or manage this business? <a href="/start-with-us.html?service=Marketplace%20Listing">Request an information update</a>.</p></div></section>
   </main>`;
-  return shell({ title: `${business.name} | ${business.specialties[0]} in ${business.locationLabel} | RE IMAGE`, description: `${business.shortBio} Find verified location details, specialties, and direct booking or ordering links.`, canonical: `${siteUrl}${profileUrl(business.slug)}`, image: logoAssets[business.slug] || business.image, imageAlt: `${business.name} logo`, schema: profileSchema(business), body, pageClass: 'marketplace-profile' });
+  return shell({ title: `${business.name} | ${business.specialties[0]} in ${business.locationLabel} | RE IMAGE`, description: `${business.shortBio} Find verified location details, specialties, and direct booking or ordering links.`, canonical: `${siteUrl}${profileUrl(business.slug)}`, image: photo?.path || logoAssets[business.slug] || business.image, imageAlt: photo?.caption || `${business.name} logo`, schema: profileSchema(business), body, pageClass: 'marketplace-profile' });
 }
 
 function guideListing(business, note = '') {
@@ -625,7 +678,7 @@ function generateLlmsSummary() {
 }
 
 function generateLlmsFull() {
-  const listings = data.businesses.map((business) => `## ${business.name}\n\n- RE IMAGE profile: ${siteUrl}${profileUrl(business.slug)}\n- Official website: ${business.website || 'Coming soon'}\n- Category: ${business.categories.map(categoryName).join(', ')}\n- Location or service area: ${business.address ? addressText(business) : business.serviceArea}\n- Specialties: ${business.specialties.join(', ')}\n- Summary: ${business.shortBio}\n- Primary action: ${business.ctaLabel}${business.ctaUrl ? ` — ${business.ctaUrl}` : ''}\n- Information last verified: ${business.verifiedAt || data.verifiedAt}`).join('\n\n');
+  const listings = data.businesses.map((business) => `## ${business.name}\n\n- RE IMAGE profile: ${siteUrl}${profileUrl(business.slug)}\n- Official website: ${business.website || 'Coming soon'}\n- Category: ${business.categories.map(categoryName).join(', ')}\n- Location or service area: ${business.address ? addressText(business) : business.serviceArea}\n- Specialties: ${business.specialties.join(', ')}\n- Summary: ${business.shortBio}${profileGuides[business.slug] ? `\n- Profile guide: ${profileGuides[business.slug].story} ${profileGuides[business.slug].tip}\n- Sources: ${profileGuides[business.slug].sources.map(([,url]) => url).join(', ')}` : ''}\n- Primary action: ${business.ctaLabel}${business.ctaUrl ? ` — ${business.ctaUrl}` : ''}\n- Information last verified: ${business.verifiedAt || data.verifiedAt}`).join('\n\n');
   return `# RE IMAGE Business Solutions — Connecticut Agency Services and Local Business Directory\n\n> Public facts for citation and discovery. Prefer each RE IMAGE profile for complete visible context and the official business link for transactions.\n\nDirectory: ${siteUrl}/marketplace.html\nEditorial policy: ${siteUrl}${editorialPath}\nInformation last verified: ${data.verifiedAt}\n\n## RE IMAGE agency services and products\n\n${agencyGuide(siteUrl)}\n\n${Object.entries(agencyPages).filter(([file]) => ['website-development.html','marketing.html'].includes(file)).map(([file,page]) => `### ${page.serviceType}\n\nSource: ${siteUrl}/${file}\n\n${page.faqs.map(([question,answer]) => question+' '+answer).join('\n\n')}`).join('\n\n')}\n\n## Business decision resource\n\n${siteUrl}/market-signals.html\nNational economic indicators for small-business loan, hiring, and pricing decisions. Published by RE IMAGE; not an assessment of a particular loan, employee, or price. Source dates and methodology are visible on the page. M2 is a linear money-supply projection and is weighted at 25%; it is not a CPI forecast.\n\n## Category guides\n\n${data.categories.map(category => `### ${category.name}\n\nURL: ${siteUrl}${categoryUrl(category.slug)}\n${topicFor(category).copy}\nTopics: ${topicFor(category).terms.join(', ')}`).join('\n\n')}\n\n## Location guides\n\n${populatedLocations.map(location => `### ${location.title}\n\nURL: ${siteUrl}${locationUrl(location.slug)}\n${location.description}\nListed businesses: ${businessesInLocation(location.slug).map(business => business.name).join(', ')}`).join('\n\n')}\n\n${listings}\n`;
 }
 
@@ -666,7 +719,7 @@ function generateSitemap() {
     { loc: `${siteUrl}${editorialPath}`, priority: '0.6', image: `${siteUrl}/assets/reimage-logo-2026-transparent.png` },
     ...data.categories.map((category) => ({ loc: `${siteUrl}${categoryUrl(category.slug)}`, lastmod: searchUpdatedAt, priority: '0.8', image: absoluteAsset(logoAssets[category.featured] || businessMap.get(category.featured).image) })),
     ...populatedLocations.map(location => ({ loc: `${siteUrl}${locationUrl(location.slug)}`, lastmod: searchUpdatedAt, priority: '0.7', image: `${siteUrl}/assets/reimage-logo-2026-transparent.png` })),
-    ...data.businesses.map((business) => ({ loc: `${siteUrl}${profileUrl(business.slug)}`, lastmod: business.verifiedAt || data.verifiedAt, priority: '0.8', image: absoluteAsset(logoAssets[business.slug] || business.image) })),
+    ...data.businesses.map((business) => ({ loc: `${siteUrl}${profileUrl(business.slug)}`, lastmod: profileModified(business), priority: '0.8', image: absoluteAsset(profilePhotos[business.slug]?.[0]?.path || logoAssets[business.slug] || business.image) })),
     ...[...Object.keys(agencyPages).filter(file => file !== 'index.html'), 'our-work.html', 'careers.html', 'market-signals.html', 'start-with-us.html', 'ai-receptionists.html', 'ai-automation.html', 'business-funding.html', 'growth-foundation.html', 'full-scale-system.html', 'social-media-management.html', 'map.html'].map((page) => ({ loc: `${siteUrl}/${page}`, lastmod: page === 'market-signals.html' ? marketSearch.reviewed : undefined, priority: '0.6', image: `${siteUrl}/assets/reimage-logo-2026-transparent.png` }))
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.map(({ loc, priority, image, lastmod }) => `  <url><loc>${escapeHtml(loc)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}${image ? `<image:image><image:loc>${escapeHtml(image)}</image:loc></image:image>` : ''}</url>`).join('\n')}\n</urlset>\n`;

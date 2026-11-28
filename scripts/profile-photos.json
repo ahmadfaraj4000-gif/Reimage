@@ -1,0 +1,238 @@
+{
+  "881-grab-and-go": [
+    {
+      "path": "assets/marketplace/profiles/881-grab-and-go-cheyney-fish-sandwich.webp",
+      "caption": "The Cheyney Fish Sandwich from 881’s menu.",
+      "width": 880,
+      "height": 434
+    },
+    {
+      "path": "assets/marketplace/profiles/881-grab-and-go-oxtail-plate.webp",
+      "caption": "881’s oxtail plate.",
+      "width": 880,
+      "height": 436
+    }
+  ],
+  "fusion-health-juice-bar": [
+    {
+      "path": "assets/marketplace/profiles/fusion-health-juice-bar-peanut-punch.webp",
+      "caption": "Fusion’s signature Peanut Punch.",
+      "width": 480,
+      "height": 720
+    },
+    {
+      "path": "assets/marketplace/profiles/fusion-health-juice-bar-storefront.webp",
+      "caption": "Fusion Health Juice Bar on New Britain Avenue.",
+      "width": 540,
+      "height": 720
+    }
+  ],
+  "las-tortas-mx": [
+    {
+      "path": "assets/marketplace/profiles/las-tortas-mx-screen-1.webp",
+      "caption": "Taco fillings on the Las Tortas MX digital menu screen designed by RE IMAGE.",
+      "width": 880,
+      "height": 495
+    }
+  ],
+  "fish-n-tingz": [
+    {
+      "path": "assets/marketplace/profiles/fish-n-tingz-fish-n-tingz-snapper.webp",
+      "caption": "Whole snapper at Fish N Tingz in Manchester.",
+      "width": 880,
+      "height": 572
+    }
+  ],
+  "lunch-box": [
+    {
+      "path": "assets/marketplace/profiles/lunch-box-garett-grilling.webp",
+      "caption": "Garet working at the Lunch Box grill.",
+      "width": 540,
+      "height": 720
+    },
+    {
+      "path": "assets/marketplace/profiles/lunch-box-branded-jerk-chicken.webp",
+      "caption": "Lunch Box’s jerk chicken menu artwork.",
+      "width": 880,
+      "height": 704
+    }
+  ],
+  "the-patio": [
+    {
+      "path": "assets/marketplace/profiles/the-patio-kayan-founder.webp",
+      "caption": "Kayan, founder of The Patio.",
+      "width": 580,
+      "height": 720
+    },
+    {
+      "path": "assets/marketplace/profiles/the-patio-mini-golf.webp",
+      "caption": "Mini golf at The Patio in Hartford.",
+      "width": 506,
+      "height": 675
+    }
+  ],
+  "jam-roc": [
+    {
+      "path": "assets/marketplace/profiles/jam-roc-11-whole-red-snapper-escovitch.webp",
+      "caption": "Whole escovitch snapper from Jam Roc’s menu.",
+      "width": 880,
+      "height": 660
+    }
+  ],
+  "blue-hills-cafe": [
+    {
+      "path": "assets/marketplace/profiles/blue-hills-cafe-blue-hills-interior-640.webp",
+      "caption": "Inside Blue Hills Cafe on Albany Avenue.",
+      "width": 640,
+      "height": 480
+    }
+  ],
+  "mi-buen-pastor-mexican-fusion": [
+    {
+      "path": "assets/marketplace/profiles/mi-buen-pastor-mexican-fusion-mi-buen-pastor.webp",
+      "caption": "Mexican dishes from Mi Buen Pastor in Hartford.",
+      "width": 800,
+      "height": 600
+    }
+  ],
+  "munroes-tire-service": [
+    {
+      "path": "assets/marketplace/profiles/munroes-tire-service-storefront.webp",
+      "caption": "The yellow Munroe’s Tire Service storefront on Main Street.",
+      "width": 880,
+      "height": 445
+    },
+    {
+      "path": "assets/marketplace/profiles/munroes-tire-service-service-bay.webp",
+      "caption": "Inside the Munroe’s service bay.",
+      "width": 540,
+      "height": 720
+    }
+  ],
+  "action-audio": [
+    {
+      "path": "assets/marketplace/profiles/action-audio-gear-speakers-pair.webp",
+      "caption": "Car speakers featured in Action Audio’s equipment guide.",
+      "width": 880,
+      "height": 587
+    }
+  ],
+  "car-craft-auto-body-towing": [
+    {
+      "path": "assets/marketplace/profiles/car-craft-auto-body-towing-audi-before.webp",
+      "caption": "Audi before body repair, from Car Craft’s project gallery.",
+      "width": 720,
+      "height": 720
+    },
+    {
+      "path": "assets/marketplace/profiles/car-craft-auto-body-towing-audi-after.webp",
+      "width": 720,
+      "height": 720,
+      "caption": "The Audi after body repair at Car Craft."
+    }
+  ],
+  "botticello-auto-repair": [
+    {
+      "path": "assets/marketplace/profiles/botticello-auto-repair-service-bays-1200.webp",
+      "caption": "Service bays at Botticello Auto Repair.",
+      "width": 540,
+      "height": 720
+    }
+  ],
+  "tuff-cuts": [
+    {
+      "path": "assets/marketplace/profiles/tuff-cuts-robert-portrait.webp",
+      "caption": "Robert Noble of Tuff Cuts Barbershop.",
+      "width": 540,
+      "height": 720
+    }
+  ],
+  "rent-me-ct": [
+    {
+      "path": "assets/marketplace/profiles/rent-me-ct-Audi-Q3-100.webp",
+      "caption": "The Audi Q3 shown in the Rent Me CT fleet guide.",
+      "width": 880,
+      "height": 587
+    }
+  ],
+  "cr8-autos": [
+    {
+      "path": "assets/marketplace/profiles/cr8-autos-cr8-online-estimate-2026.webp",
+      "caption": "The CR8 Autos online estimate form.",
+      "width": 880,
+      "height": 453
+    }
+  ],
+  "empire-elite-rides": [
+    {
+      "path": "assets/marketplace/profiles/empire-elite-rides-ford-expedition-transparent.webp",
+      "caption": "The Ford Expedition in the Empire Elite Rides fleet guide.",
+      "width": 880,
+      "height": 587
+    }
+  ],
+  "vendetta": [
+    {
+      "path": "assets/marketplace/profiles/vendetta-tryouts-cover.webp",
+      "caption": "Cover artwork for Vendetta’s TRYOUTS.",
+      "width": 720,
+      "height": 720
+    }
+  ],
+  "dr-frank-aieta": [
+    {
+      "path": "assets/marketplace/profiles/dr-frank-aieta-reel-dr-aieta.webp",
+      "caption": "A still from RE IMAGE’s video for Dr. Aieta.",
+      "width": 405,
+      "height": 720
+    }
+  ],
+  "techniq-skin-beauty": [
+    {
+      "path": "assets/marketplace/profiles/techniq-skin-beauty-techniq-treatment-room.webp",
+      "caption": "The Techniq Skin & Beauty treatment room.",
+      "width": 540,
+      "height": 720
+    }
+  ],
+  "amanah-medical-care": [
+    {
+      "path": "assets/marketplace/profiles/amanah-medical-care-ahmed-abbasi.webp",
+      "caption": "Dr. Ahmed Abbasi, founder of Amanah Medical Care.",
+      "width": 560,
+      "height": 516
+    }
+  ],
+  "lories-african-hair-braiding": [
+    {
+      "path": "assets/marketplace/profiles/lories-african-hair-braiding-lories-braids.webp",
+      "caption": "A braid style from Lorie’s Hartford salon.",
+      "width": 559,
+      "height": 655
+    }
+  ],
+  "living-word-imprints": [
+    {
+      "path": "assets/marketplace/profiles/living-word-imprints-living-word-status-page.webp",
+      "caption": "The Living Word Imprints online order-status page.",
+      "width": 880,
+      "height": 499
+    }
+  ],
+  "andaleeb-enterprises": [
+    {
+      "path": "assets/marketplace/profiles/andaleeb-enterprises-01.webp",
+      "caption": "The Weaver Building from Andaleeb’s property portfolio.",
+      "width": 880,
+      "height": 587
+    }
+  ],
+  "the-anchor-collective": [
+    {
+      "path": "assets/marketplace/profiles/the-anchor-collective-anchor-home.webp",
+      "caption": "The Anchor Collective’s website for events and family resources.",
+      "width": 880,
+      "height": 495
+    }
+  ]
+}
