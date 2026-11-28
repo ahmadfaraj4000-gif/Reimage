@@ -251,7 +251,7 @@ body nav#navbar .nav-more-links a[aria-current="page"] { background: #f1f6fb !im
 
 body footer.public-site-footer {
   display: grid !important;
-  grid-template-columns: 1fr auto !important;
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr) !important;
   align-items: center !important;
   gap: 24px !important;
   width: 100% !important;
@@ -289,12 +289,13 @@ body footer.public-site-footer > p {
   font: 400 .9rem/1.6 var(--site-font-apple) !important;
 }
 
-body footer.public-site-footer > div {
-  display: flex !important;
+body footer.public-site-footer > .footer-navigation {
+  display: grid !important;
+  grid-template-columns: repeat(5,auto);
   grid-row: 1 !important;
   grid-column: 2 !important;
-  flex-wrap: wrap !important;
-  gap: 24px !important;
+  justify-content: end;
+  gap: 2px 20px !important;
 }
 
 body footer.public-site-footer a {
@@ -320,7 +321,7 @@ body footer.public-site-footer > small {
   }
 
   body footer.public-site-footer > p,
-  body footer.public-site-footer > div,
+  body footer.public-site-footer > .footer-navigation,
   body footer.public-site-footer > small {
     grid-column: 1 !important;
     grid-row: auto !important;
@@ -481,4 +482,8 @@ body :is(.agency-faq, .method-notes) details[open] summary::after { transform: r
   body.start-page main :is(input.form-input, textarea.form-textarea) { width: 100%; box-sizing: border-box; }
   body footer.public-site-footer a { display: inline-flex; align-items: center; min-height: 44px; }
   body nav#navbar .nav-links.open { overscroll-behavior: contain; padding-bottom: max(14px, env(safe-area-inset-bottom)) !important; }
+}
+
+@media (max-width:700px) {
+  body footer.public-site-footer > .footer-navigation {display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));justify-content:start}
 }

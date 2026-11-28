@@ -11,8 +11,11 @@
 .policy-document label {display:flex;align-items:center;gap:.65rem;min-height:44px;cursor:pointer}
 .policy-document input {width:1.1rem;height:1.1rem}
 .policy-document button {margin-top:.5rem;background:#085cb6;color:white;padding:.65rem 1rem;border:0;border-radius:999px;font:inherit;min-height:44px;cursor:pointer}
-#policy-links {position:static;display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.25rem;padding:.45rem 1rem;background:#071423;color:#e0e9f4}
-#policy-links a {display:inline-flex;align-items:center;min-height:44px;color:inherit;font:inherit;font-size:.875rem;text-decoration:underline;text-underline-offset:.18em}
+.footer-navigation {position:static;display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px}
+.footer-navigation a {display:inline-flex;align-items:center;min-height:44px;color:inherit;font:inherit;font-size:.875rem;text-decoration:none}
+.footer-navigation a:hover {text-decoration:underline}
+.frame-footer .footer-navigation,.standalone-footer .footer-navigation {justify-content:center;padding:12px}
+.standalone-footer {background:#071423;color:#e0e9f4}
 #privacy-banner[hidden],#privacy-preferences[hidden] {display:none}
 #privacy-banner {
   position:fixed;z-index:1900;left:max(1rem,env(safe-area-inset-left));bottom:max(1rem,env(safe-area-inset-bottom));
@@ -25,7 +28,7 @@
 .privacy-actions {display:flex;gap:8px;flex-wrap:wrap}
 #privacy-banner button {flex:1 1 auto;min-height:44px;padding:6px 10px;border:1px solid #91adca;border-radius:999px;background:white;color:#064f99;font:inherit;font-size:.875rem;font-weight:600;cursor:pointer}
 #privacy-banner button:hover {background:#eff6ff}
-:where(#privacy-banner,#policy-links,.policy-document) :focus-visible {outline:3px solid #1675c8;outline-offset:2px}
+:where(#privacy-banner,.footer-navigation,.policy-document) :focus-visible {outline:3px solid #1675c8;outline-offset:2px}
 html:has(#privacy-banner:not([hidden])) {scroll-padding-bottom:var(--privacy-space,11rem)}
 body:has(#privacy-banner:not([hidden])) {padding-bottom:var(--privacy-space,11rem)}
 @media(max-width:480px) {

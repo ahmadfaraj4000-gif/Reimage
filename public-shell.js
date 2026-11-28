@@ -126,6 +126,7 @@
     moreMenu?.classList.toggle('active', Boolean(moreMenu.querySelector('[aria-current="page"]')));
   }
 
+  if (document.querySelector('footer[data-built-footer]')) return;
   let footer = document.querySelector('footer');
   if (!footer) {
     footer = document.createElement('footer');
@@ -138,14 +139,16 @@
       <img src="/assets/reimage-logo-2026-transparent.png" alt="RE IMAGE">
     </a>
     <p>Custom business operating systems, built around you.</p>
-    <div>
+    <nav class="footer-navigation" aria-label="Footer navigation">
       <a href="/website-development.html">Systems</a>
       <a href="/products.html">Products</a>
       <a href="/marketplace.html">Discover</a>
       <a href="/our-work.html">Portfolio</a>
       <a href="/start-with-us.html">Contact</a>
       <a href="https://login.reimagebs.com">Client Login</a>
-    </div>
+      <a href="/accessibility.html">Accessibility</a><a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms &amp; Billing</a><a href="/cookie-settings.html">Cookie Settings</a>
+    </nav>
     <small>© <span data-public-year></span> RE IMAGE Business Solutions. All rights reserved.</small>
   `;
 

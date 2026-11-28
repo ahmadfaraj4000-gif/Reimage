@@ -1,7 +1,25 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const links = '<nav id="policy-links" aria-label="Policies"><a href="/accessibility.html">Accessibility</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms &amp; billing</a><a href="/cookie-settings.html">Cookie settings</a></nav>';
+const footerNav = `<nav class="footer-navigation" aria-label="Footer navigation">
+  <a href="/website-development.html">Systems</a><a href="/products.html">Products</a><a href="/marketplace.html">Discover</a><a href="/our-work.html">Portfolio</a><a href="/start-with-us.html">Contact</a><a href="https://login.reimagebs.com">Client Login</a>
+  <a href="/accessibility.html">Accessibility</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms &amp; Billing</a><a href="/cookie-settings.html">Cookie Settings</a>
+</nav>`;
+
+function integrateFooter(html) {
+  if (html.includes('public-shell.js')) {
+    // Render the same footer on pages with and without client-side JavaScript.
+    const footer = `<footer class="minimal-footer public-site-footer" data-built-footer>
+      <a class="new-brand" href="/index.html#home" aria-label="RE IMAGE homepage"><img src="/assets/reimage-logo-2026-transparent.png" alt="RE IMAGE"></a>
+      <p>Custom business operating systems, built around you.</p>
+      ${footerNav}
+      <small>© ${new Date().getUTCFullYear()} RE IMAGE Business Solutions. All rights reserved.</small>
+    </footer>`;
+    return /<footer\b/i.test(html) ? html.replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/i, footer) : html.replace(/<\/body>/i, footer + '</body>');
+  }
+  return /<\/footer>/i.test(html) ? html.replace(/<\/footer>/i, footerNav + '</footer>') :
+    html.replace(/<\/body>/i, '<footer class="standalone-footer">' + footerNav + '</footer></body>');
+}
 const banner = `<section id="privacy-banner" aria-labelledby="privacy-heading" hidden>
 <div><h2 id="privacy-heading">Cookie choices</h2>
 <p>Count Discover views and clicks? <a href="/cookie-settings.html">Cookie settings</a></p></div>
@@ -20,9 +38,11 @@ export function addPublicPolicies(directory) {
     // Keep checkout, policies and personal contact cards free of promotional dialogs.
     const campaign = directory.split(path.sep).includes('marketplace') || !/^(checkout|accessibility|privacy|terms|cookie-settings|terminal.*|landing-page-.*)\.html$/.test(entry.name)
       ? '<link rel="stylesheet" href="/systems-offer.css?v=4"><script defer src="/systems-offer.js?v=4"></script>' : '';
-    const output = html.replace(/marketplace\.js(?:\?v=[\w.-]+)?/g, 'marketplace.js?v=consent1')
-      .replace(/<\/head>/i, '<link rel="stylesheet" href="/privacy-controls.css?v=1"><script defer src="/privacy-controls.js?v=1"></script>' + campaign + '</head>')
-      .replace(/<\/body>/i, links + banner + '</body>');
+    const output = integrateFooter(html)
+      .replace(/public-shell\.(css|js)(?:\?v=[\w.-]+)?/g, 'public-shell.$1?v=footer2')
+      .replace(/marketplace\.js(?:\?v=[\w.-]+)?/g, 'marketplace.js?v=consent1')
+      .replace(/<\/head>/i, '<link rel="stylesheet" href="/privacy-controls.css?v=2"><script defer src="/privacy-controls.js?v=2"></script>' + campaign + '</head>')
+      .replace(/<\/body>/i, banner + '</body>');
     fs.writeFileSync(file, output);
   }
 }

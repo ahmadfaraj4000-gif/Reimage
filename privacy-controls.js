@@ -50,9 +50,4 @@
   window.addEventListener('storage', event => { if (!event.key || event.key === key) sync(); });
   window.addEventListener('pageshow', sync);
   sync();
-  // The public shell may generate its footer after deferred scripts execute.
-  window.addEventListener('DOMContentLoaded', () => {
-    const footer = document.querySelector('footer');
-    if (footer) footer.after(document.getElementById('policy-links'));
-  });
 })();
