@@ -1,0 +1,158 @@
+import Stripe from "npm:stripe@18.5.0";
+import { createClient } from "npm:@supabase/supabase-js@2";
+import { offers } from "./catalog.ts";
+import estimates from "./connecticut-estimates.json" with { type: "json" };
+import prices from "./prices.json" with { type: "json" };
+
+const env = (name: string) => Deno.env.get(name) || "";
+const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), {auth:{persistSession:false}});
+const portal = "https://login.reimagebs.com";
+const site = "https://reimagebs.com";
+const headers = {"Access-Control-Allow-Origin":"*", "Access-Control-Allow-Headers":"content-type,authorization,apikey,x-client-info", "Access-Control-Allow-Methods":"POST,GET,OPTIONS"};
+const json = (body: unknown, status=200) => Response.json(body,{status,headers});
+function checked<T>(r: {data:T; error:unknown}): T { if(r.error) throw new Error("Database operation failed"); return r.data; }
+const oldLinks: Record<string,string> = {
+  plink_1TMuunPKw66Pd4QDVuWnOriV:"growth-foundation", plink_1TMuvLPKw66Pd4QDakHgsvNQ:"full-scale"
+};
+
+async function sendLink(email:string, agreement?:string) {
+  const {data,error} = await db.auth.admin.generateLink({type:"magiclink",email});
+  if(error) throw new Error("Link generation failed");
+  const url = new URL(portal);
+  if(agreement) url.searchParams.set("agreement",agreement);
+  url.hash = new URLSearchParams({store_token:data.properties.hashed_token}).toString();
+  const response = await fetch("https://api.resend.com/emails",{
+    method:"POST",headers:{"Authorization":"Bearer "+env("RESEND_API_KEY"),"Content-Type":"application/json"},
+    body:JSON.stringify({from:env("RESEND_FROM_EMAIL"),to:[email],subject:"Your RE IMAGE client portal sign-in link",
+      text:"Open your secure client portal to see purchases, approvals, and updates.\n\n"+url.href+"\n\nThis sign-in link can be used once. If you did not request this email, you can ignore it."})
+  });
+  if(!response.ok) throw new Error("Email delivery failed");
+}
+
+async function deliver(order: any, kind:"push"|"email") {
+  const table = db.from("store_deliveries");
+  if(!checked(await db.rpc("store_claim_delivery",{order_key:order.id,channel:kind}))) {
+    const delivery = checked(await table.select("sent_at").eq("order_id",order.id).eq("kind",kind).single());
+    if(!delivery.sent_at) throw new Error("Delivery pending");
+    return;
+  }
+  try {
+    if(kind==="email") await sendLink(order.email);
+    else {
+      const response = await fetch("https://api.pushover.net/1/messages.json",{method:"POST",body:new URLSearchParams({
+        token:env("PUSHOVER_APP_TOKEN"),user:env("PUSHOVER_USER_KEY"),title:"New RE IMAGE purchase",
+        message:[order.buyer_name,order.email,order.title].join("\n"),url:"https://admin.reimagebs.com/?view=purchases",url_title:"View online purchases"
+      })});
+      if(!response.ok || (await response.json()).status!==1) throw new Error("Phone delivery failed");
+    }
+    checked(await table.update({sent_at:new Date().toISOString()}).eq("order_id",order.id).eq("kind",kind));
+  } catch(e) {
+    checked(await table.update({lease_until:new Date(0).toISOString()}).eq("order_id",order.id).eq("kind",kind));
+    throw e;
+  }
+}
+
+async function webhook(event:Stripe.Event) {
+  if(!event.livemode) return;
+  if(event.type.startsWith("customer.subscription.")) {
+    const sub = event.data.object as Stripe.Subscription;
+    if(sub.metadata?.source!=="reimage-storefront") return;
+    checked(await db.rpc("store_sync_subscription",{sub_id:sub.id,event_time:event.created,status_value:sub.status,
+      until_time:new Date((sub.items.data[0]?.current_period_end || event.created)*1000).toISOString(),
+      reservation:sub.metadata?.reservation || null}));
+    if(sub.metadata.offer==="discover-first" && ["canceled","incomplete_expired"].includes(sub.status))
+      checked(await db.from("store_first_pick").delete().eq("token",sub.metadata.reservation));
+    return;
+  }
+  if(!event.type.startsWith("checkout.session.")) return;
+  const session = event.data.object as Stripe.Checkout.Session;
+  const meta = session.metadata || {};
+  const sku = meta.source==="reimage-storefront" ? meta.offer : oldLinks[String(session.payment_link)];
+  if(!Object.hasOwn(offers,sku)) return;
+  if(event.type==="checkout.session.expired") {
+    if(meta.reservation) checked(await db.from(sku==="discover-first"?"store_first_pick":"store_feature_reservations").delete().eq("token",meta.reservation));
+    return;
+  }
+  if(!["checkout.session.completed","checkout.session.async_payment_succeeded"].includes(event.type) || session.payment_status!=="paid") return;
+  const email=session.customer_details?.email?.trim().toLowerCase();
+  if(!email) throw new Error("Missing buyer email");
+  const offer=offers[sku];
+  checked(await db.from("store_orders").upsert({
+    checkout_id:session.id,subscription_id:session.subscription || null,stripe_customer:session.customer || null,
+    email,buyer_name:session.custom_fields?.find(f=>f.key==="buyer")?.text?.value || session.customer_details?.name || email,
+    title:offer.title,offer:sku,stages:offer.stages,amount_paid:session.amount_total,
+    listing_url:meta.website || null,listing_description:meta.description || null,business_location:meta.location || null,
+    business_name:meta.business || null,category_id:meta.category || null,shipping:session.collected_information?.shipping_details || null
+  },{onConflict:"checkout_id",ignoreDuplicates:true}));
+  const order=checked(await db.from("store_orders").select("id,email,buyer_name,title").eq("checkout_id",session.id).single());
+  const deliveries=await Promise.allSettled([deliver(order,"push"),deliver(order,"email")]);
+  if(deliveries.some(d=>d.status==="rejected")) throw new Error("Order saved; notification pending");
+}
+
+Deno.serve(async req=>{
+  if(req.method==="OPTIONS") return new Response(null,{headers});
+  const url=new URL(req.url);
+  try {
+    if(req.method==="POST" && url.pathname.endsWith("/webhook")){
+      const key=env("STOREFRONT_WEBHOOK_SECRET"), signature=req.headers.get("stripe-signature");
+      if(!key || !signature) return json({error:"Signature required"},400);
+      let event:Stripe.Event;
+      try {event=await Stripe.webhooks.constructEventAsync(await req.text(),signature,key,undefined,Stripe.createSubtleCryptoProvider());}
+      catch{return json({error:"Invalid signature"},400);}
+      await webhook(event);return json({received:true});
+    }
+    if(req.method==="GET" && url.pathname.endsWith("/sponsors")) return json(checked(await db.rpc("store_public_listings")));
+    if(req.method==="GET" && url.pathname.endsWith("/catalog")) {
+      const categories=checked(await db.rpc("store_available_categories"));
+      const allCategories=checked(await db.from("marketplace_categories").select("id,name").eq("is_active",true).order("name"));
+      const first=checked(await db.from("store_first_pick").select("singleton").gt("expires_at",new Date().toISOString()).limit(1));
+      return json({offers,estimates,categories,allCategories,firstAvailable:first.length===0});
+    }
+    if(req.method!=="POST") return json({error:"Method not allowed"},405);
+    const body=await req.json();
+    if(url.pathname.endsWith("/login")){
+      const email=String(body.email||"").trim().toLowerCase();
+      if(email.length<=254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && checked(await db.rpc("store_allow_link",{buyer:email}))) {
+        await sendLink(email,/^[\da-f-]{36}$/i.test(body.agreement||"") ? body.agreement : undefined);
+      }
+      return json({ok:true});
+    }
+    if(!url.pathname.endsWith("/checkout")) return json({error:"Unknown action"},404);
+    const sku=String(body.offer);
+    if(!Object.hasOwn(offers,sku)) return json({error:"Choose an available offer."},400);
+    const offer=offers[sku], key=env("STOREFRONT_STRIPE_KEY");
+    if(!/^(sk|rk)_live_/.test(key)) return json({error:"Checkout is unavailable. Please try again shortly."},503);
+    const metadata:Record<string,string>={source:"reimage-storefront",offer:sku};
+    if(sku.startsWith("discover")) {
+      if(!/^[\da-f-]{36}$/i.test(body.category||"") || !String(body.business||"").trim() || String(body.business).length>160) return json({error:"Choose a category and enter your business name."},400);
+      metadata.category=body.category; metadata.business=String(body.business).trim();
+      const website=new URL(String(body.website));
+      if(!["https:","http:"].includes(website.protocol) || website.username || website.password || website.href.length>450) return json({error:"Enter a public business website."},400);
+      metadata.website=website.href;
+      metadata.description=String(body.description||"").trim().slice(0,450);
+      metadata.location=String(body.location||"").trim().slice(0,120);
+      if(!metadata.description || !metadata.location) return json({error:"Add your service area and business description."},400);
+      if(sku!=="discover") {
+        metadata.reservation=crypto.randomUUID();
+        const reserved=sku==="discover-first" ? await db.rpc("store_reserve_first_pick",{reservation:metadata.reservation}) :
+          await db.rpc("store_reserve_feature",{category:metadata.category,reservation:metadata.reservation});
+        if(!checked(reserved))return json({error:"This placement is currently reserved. Choose another category or plan."},409);
+      }
+      const category=checked(await db.from("marketplace_categories").select("id").eq("id",metadata.category).eq("is_active",true).maybeSingle());
+      if(!category)return json({error:"Choose an active category."},400);
+    }
+    const recurring=Boolean(offer.monthly||offer.weekly);
+    const session=await new Stripe(key).checkout.sessions.create({
+      mode:recurring?"subscription":"payment",payment_method_types:["card"],metadata,
+      ...(recurring?{subscription_data:{metadata}}:{}),
+      line_items:prices[sku as keyof typeof prices].map(price=>({price,quantity:1})),
+      ...(offer.ship?{shipping_address_collection:{allowed_countries:["US"]}}:{}),
+      automatic_tax:{enabled:true},billing_address_collection:"required",
+      custom_fields:[{key:"buyer",label:{type:"custom",custom:"Your full name"},type:"text",optional:false}],
+      expires_at:Math.floor(Date.now()/1000)+1860,
+      success_url:site+"/checkout.html?paid=1",cancel_url:site+"/checkout.html?offer="+encodeURIComponent(sku)
+    },{idempotencyKey:metadata.reservation||crypto.randomUUID()});
+    if(metadata.reservation) checked(await db.from(sku==="discover-first"?"store_first_pick":"store_feature_reservations").update({expires_at:"infinity"}).eq("token",metadata.reservation));
+    return json({url:session.url});
+  } catch(e) {console.error("Storefront request failed",e instanceof Error?e.message:"Unknown error");return json({error:"We couldn’t complete this request. Please try again."},503);}
+});

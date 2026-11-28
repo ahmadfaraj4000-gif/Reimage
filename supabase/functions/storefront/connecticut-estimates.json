@@ -1,0 +1,50 @@
+{
+  "foundation": {
+    "tax": 1079,
+    "total": 108978
+  },
+  "business-hub": {
+    "tax": 2028,
+    "total": 204828
+  },
+  "operations": {
+    "tax": 2858,
+    "total": 288658
+  },
+  "time-station": {
+    "tax": 1914,
+    "total": 33313
+  },
+  "business-cards": {
+    "tax": 317,
+    "total": 5316
+  },
+  "qr-stand": {
+    "tax": 190,
+    "total": 3189
+  },
+  "qr-landing": {
+    "tax": 635,
+    "total": 10634
+  },
+  "growth-foundation": {
+    "tax": 0,
+    "total": 39900
+  },
+  "full-scale": {
+    "tax": 0,
+    "total": 69900
+  },
+  "discover": {
+    "tax": 32,
+    "total": 531
+  },
+  "discover-featured": {
+    "tax": 95,
+    "total": 1594
+  },
+  "discover-first": {
+    "tax": 190,
+    "total": 3189
+  }
+}

@@ -103,6 +103,7 @@
     window.history.replaceState({}, '', `${window.location.pathname}${query ? `?${query}` : ''}`);
   }
 
+  document.addEventListener('discover-listings-loaded',renderFilters);
   function renderFilters() {
     categoryFilter.value = state.category;
 
@@ -124,7 +125,7 @@
       featuredRail.querySelectorAll('[data-business-card]').forEach((card) => {
         const categoryMatch = state.category === 'all' || card.dataset.categories.split(' ').includes(state.category);
         const locationMatch = state.location === 'all' || card.dataset.location.split(' ').includes(state.location);
-        card.hidden = !(categoryMatch && locationMatch) || Boolean(featuredPick && card.dataset.slug !== featuredPick);
+        card.hidden = !(categoryMatch && locationMatch) || Boolean(featuredPick && !card.dataset.paidListing && card.dataset.slug !== featuredPick);
         if (!card.hidden) visibleFeatured += 1;
       });
       const featuredSection = featuredRail.closest('.featured-section');

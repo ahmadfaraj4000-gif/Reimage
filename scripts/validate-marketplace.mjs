@@ -77,10 +77,14 @@ for (const file of pages) {
 }
 
 const hub = fs.readFileSync(path.join(root, 'marketplace.html'), 'utf8');
+for (const [offer,monthly] of [['discover','4.99'],['discover-featured','14.99'],['discover-first','29.99']]) {
+  if(!hub.includes('href="/checkout.html?offer='+offer+'"') || !hub.includes('$'+monthly+'/month')) errors.push('Missing Discover plan '+offer);
+}
+
 for (const phrase of ['Peanut Punch', 'Cheyney Fish Sandwich', 'hyperpigmentation', 'Online photo estimates', 'Custom apparel']) {
   if (!hub.toLowerCase().includes(phrase.toLowerCase())) errors.push(`Hub search content is missing ${phrase}`);
 }
-if (!hub.includes('class="button button--primary market-hero__featured-cta"') || !hub.includes('service=Featured%20Marketplace%20Placement">Get Featured</a>')) {
+if (!hub.includes('class="button button--primary market-hero__featured-cta"') || !hub.includes('href="#discover-plans">Discover membership plans</a>')) {
   errors.push('Discover hero is missing the Get Featured CTA below search');
 }
 

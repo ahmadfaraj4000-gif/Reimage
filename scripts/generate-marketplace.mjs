@@ -127,7 +127,7 @@ function navigation(active = 'marketplace') {
       <li><a href="/products.html">Products</a></li>
       <li><a href="/marketplace.html"${active === 'marketplace' ? ' class="active" aria-current="page"' : ''}>Discover</a></li>
       <li><a href="/our-work.html">Portfolio</a></li>
-      <li><details class="nav-more"><summary aria-expanded="false" aria-controls="moreLinks">More</summary><ul class="nav-more-links" id="moreLinks"><li><a href="/careers.html">Careers</a></li><li><a href="/market-signals.html">Market Signals</a></li></ul></details></li>
+      <li><details class="nav-more"><summary aria-expanded="false" aria-controls="moreLinks">More</summary><ul class="nav-more-links" id="moreLinks"><li><a href="/growth-foundation.html">Growth Foundation</a></li><li><a href="/full-scale-system.html">Full Scale System</a></li><li><a href="/careers.html">Careers</a></li><li><a href="/market-signals.html">Market Signals</a></li></ul></details></li>
       <li><a class="nav-cta" href="/start-with-us.html">Start With Us</a></li>
     </ul>
   </nav>`;
@@ -346,7 +346,7 @@ function generateHub() {
           <input id="marketSearch" name="q" type="search" autocomplete="off" placeholder="Search food, cars, skincare, printing…">
           <button type="submit">Search</button>
         </form>
-        <a class="button button--primary market-hero__featured-cta" href="/start-with-us.html?service=Featured%20Marketplace%20Placement">Get Featured</a>
+        <a class="button button--primary market-hero__featured-cta" href="#discover-plans">Discover membership plans</a>
       </div>
     </section>
 
@@ -360,6 +360,7 @@ function generateHub() {
       </div>
     </section>
 
+    <script defer src="/discover-sponsors.js"></script>
     <section class="market-section featured-section" aria-labelledby="featuredTitle">
       <div class="market-wrap">
         <div class="section-heading"><div><p class="eyebrow">Featured in Central Connecticut</p><h2 id="featuredTitle">Local standouts.</h2></div></div>
@@ -381,7 +382,7 @@ function generateHub() {
     </section>
 
     ${browseGuides()}
-    <section class="owner-cta"><div class="market-wrap owner-cta__inner"><div><p class="eyebrow">Built for local business</p><h2>Own a business Central Connecticut should know?</h2><p>Join the directory or ask about the one featured placement available in your category.</p></div><div class="owner-cta__actions"><a class="button button--light" href="/start-with-us.html?service=Marketplace%20Listing">Get listed</a><a class="button button--primary" href="/start-with-us.html?service=Featured%20Marketplace%20Placement">Feature your business</a></div></div></section>
+    <section class="owner-cta" id="discover-plans"><div class="market-wrap owner-cta__inner"><div><p class="eyebrow">Built for local business</p><h2>Own a business Central Connecticut should know?</h2><p>Choose a monthly membership for your business. RE IMAGE reviews each listing before publication.</p></div><div class="owner-cta__actions"><a class="button button--light" href="/checkout.html?offer=discover">Directory listing · $4.99/month</a><a class="button button--primary" href="/checkout.html?offer=discover-featured">Featured · $14.99/month</a><a class="button button--primary" href="/checkout.html?offer=discover-first">First pick · $29.99/month</a></div></div></section>
     <script id="marketplaceData" type="application/json">${embedded}</script>
   </main>`;
 
