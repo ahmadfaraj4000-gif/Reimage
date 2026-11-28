@@ -51,7 +51,7 @@ const pages = {
   },
   'our-work.html': {
     title: 'Connecticut Web Design, Restaurant Menu Screens & Content Portfolio | RE IMAGE',
-    description: 'Explore restaurant menu screens for Fusion Health Juice Bar and Las Tortas MX, plus business websites, customer portals, and reels created by RE IMAGE.',
+    description: 'See Connecticut websites for The Patio, Fish N Tingz, and Action Audio, plus rental portals, restaurant menu screens, and reels created by RE IMAGE.',
     type: 'CollectionPage'
   },
   'careers.html': {

@@ -29,6 +29,16 @@ export const agencyPages = {
       ['How does the website work with the marketing?', 'Growth Foundation includes a Business Hub website. Full Scale includes an Operations website with a customer portal. For example, a Car Craft reel can show drivers how to request an estimate, then send them to the form that delivers the request to staff.']
     ]
   },
+  'car-craft-website.html': {
+    title: 'Auto Body Shop Website Design in West Hartford | Car Craft Case Study',
+    description: 'See the photo estimate form and lead dashboard RE IMAGE built for Car Craft Auto Body & Towing in West Hartford, Connecticut.',
+    type: 'WebPage'
+  },
+  'rentmect-booking-website.html': {
+    title: 'Connecticut Rental Booking Website Design | RentMeCT Case Study',
+    description: 'Explore the Connecticut vehicle rental website RE IMAGE built for RentMeCT, from fleet availability to bookings, rental status, and signed agreements.',
+    type: 'WebPage'
+  },
   'products.html': {
     title: 'Restaurant Menu Screens, QR Stands, Business Cards & Time Stations | RE IMAGE',
     description: 'Restaurant menu screen design is $499, with an optional $199 photo or video shoot. Explore QR stands, custom business cards, and employee Time Stations.',
@@ -55,7 +65,7 @@ export const agencyPages = {
 export function agencyGuide(siteUrl) {
   const pages = Object.entries(agencyPages).filter(([file]) => file !== 'index.html');
   return pages.map(([file, page]) => `- [${page.title.split(' | ')[0]}](${siteUrl}/${file}): ${page.description}`).concat(
-    `- [Client portfolio](${siteUrl}/our-work.html): See Connecticut website projects, restaurant menu screens, and examples of filmed social content.`,
+    `- [Client portfolio](${siteUrl}/our-work.html): Explore The Patio in Hartford, Fish N Tingz in Manchester, and Action Audio in Hartford and Wethersfield, with screenshots of the websites and examples of filmed content.`,
     `- [Growth Foundation](${siteUrl}/growth-foundation.html) and [Full Scale](${siteUrl}/full-scale-system.html): Weekly filming and social media plans with six-month contracts.`,
     `- [Start a project](${siteUrl}/start-with-us.html): Contact RE IMAGE about a website or marketing project.`
   ).join('\n');
