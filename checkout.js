@@ -74,6 +74,30 @@ async function loadCheckout() {
     get('total-label').textContent = isDiscover ? 'Total today' : estimate ? 'Total today in Connecticut' : 'Subtotal before tax';
     get('total').textContent = money(estimate?.total ?? ((offer.once || 0) + (recurring || 0) - discount));
   }
+  function expirePromo() {
+    if (Date.now() < ends || promo.disabled) return;
+    const hadCode = Boolean(promo.value.trim());
+    promo.value = '';
+    promo.disabled = true;
+    get('promo-field').hidden = true;
+    updateSummary();
+    if (hadCode) get('feedback').textContent = 'The Cyber Monday offer has ended. Review the updated total before continuing.';
+  }
+  if (showPromo) {
+    setTimeout(expirePromo, ends - Date.now());
+    window.addEventListener('pageshow', expirePromo);
+    document.addEventListener('visibilitychange', expirePromo);
+    form.addEventListener('submit', event => {
+      if (!promo.disabled && Date.now() >= ends) {
+        const hadCode = Boolean(promo.value.trim());
+        expirePromo();
+        if (hadCode) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }
+      }
+    }, {capture:true});
+  }
   promo.addEventListener('input',updateSummary);
   updateSummary();
   if (sku.startsWith('discover')) {
