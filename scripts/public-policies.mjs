@@ -19,7 +19,7 @@ export function addPublicPolicies(directory) {
     if (!/<\/body>/i.test(html) || /http-equiv=["']refresh/i.test(html)) continue;
     // Keep checkout, policies and personal contact cards free of promotional dialogs.
     const campaign = directory.split(path.sep).includes('marketplace') || !/^(checkout|accessibility|privacy|terms|cookie-settings|terminal.*|landing-page-.*)\.html$/.test(entry.name)
-      ? '<link rel="stylesheet" href="/systems-offer.css"><script defer src="/systems-offer.js"></script>' : '';
+      ? '<link rel="stylesheet" href="/systems-offer.css?v=2"><script defer src="/systems-offer.js?v=2"></script>' : '';
     const output = html.replace(/marketplace\.js(?:\?v=[\w.-]+)?/g, 'marketplace.js?v=consent1')
       .replace(/<\/head>/i, '<link rel="stylesheet" href="/privacy-controls.css?v=1"><script defer src="/privacy-controls.js?v=1"></script>' + campaign + '</head>')
       .replace(/<\/body>/i, links + banner + '</body>');

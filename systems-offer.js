@@ -6,11 +6,12 @@
   const seenKey = 'reimage-black-friday-2026-seen';
   const slot = document.getElementById('systems-offer-slot');
   const packages = '/website-development.html#system-packages';
+  const copyControl = `<button class="bf-copy" type="button" aria-label="Copy promo code BLACKFRIDAY20"><span>${code}</span><span class="bf-copy-label" aria-live="polite">Copy</span></button>`;
   const content = `
     <img class="bf-logo" src="/assets/reimage-logo-2026-transparent.png" alt="RE IMAGE">
     <div class="bf-message"><strong>20% off system setup</strong>
     <p>Through Cyber Monday, Nov 30.</p></div>
-    <button class="bf-copy" type="button" aria-label="Copy promo code BLACKFRIDAY20"><span>${code}</span><span class="bf-copy-label" aria-live="polite">Copy</span></button>`;
+    ${copyControl}`;
   function enableCopy(container) {
     const button = container.querySelector('.bf-copy');
     const label = button.querySelector('.bf-copy-label');
@@ -29,8 +30,12 @@
     });
   }
   if (slot) {
-    slot.innerHTML = `<aside class="bf-banner" aria-label="Black Friday offer">${content}<a class="bf-primary" href="#system-packages">View systems</a></aside>`;
+    slot.innerHTML = `<aside class="bf-banner" aria-label="Black Friday offer">${copyControl}</aside>`;
     enableCopy(slot);
+    const nav = document.getElementById('navbar');
+    const syncNavHeight = () => slot.style.setProperty('--bf-nav-height', nav.getBoundingClientRect().height + 'px');
+    syncNavHeight();
+    new ResizeObserver(syncNavHeight).observe(nav);
   }
   let seen = false;
   for (const store of ['localStorage','sessionStorage']) {
