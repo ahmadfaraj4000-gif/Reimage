@@ -26,7 +26,8 @@ async function loadCheckout() {
   const isMarketing = Boolean(offer.weekly);
   back.href = isDiscover ? '/discover-plans.html' : isMarketing ? '/marketing.html' : isProduct ? '/products.html' : '/#pricing';
   back.textContent = isDiscover ? '← Discover plans' : isMarketing ? '← Marketing' : isProduct ? '← Products' : '← Systems';
-  get('summary').textContent = recurring ? 'Renews at '+money(recurring)+' per '+interval+' plus applicable tax.' : 'One-time purchase.';
+  get('summary').textContent = recurring ? 'Renews at '+money(recurring)+' per '+interval+(isDiscover ? '.' : ' plus applicable tax.') : 'One-time purchase.';
+  if (['foundation','business-hub','operations'].includes(sku)) get('summary').textContent += ' Includes featured placement on Discover while your system contract is active.';
   function item(label, cents) {
     const row = document.createElement('div');
     const term = document.createElement('dt');
@@ -38,9 +39,10 @@ async function loadCheckout() {
   }
   if (offer.once) item(recurring ? 'One-time setup' : offer.title, offer.once);
   if (recurring) item(offer.monthly ? 'First month' : 'First week', recurring);
-  const estimate = estimates[sku];
+  const estimate = isDiscover ? null : estimates[sku];
+  get("tax-note").hidden = isDiscover;
   if (estimate) item('Connecticut sales tax', estimate.tax);
-  get('total-label').textContent = estimate ? 'Total today in Connecticut' : 'Subtotal today';
+  get('total-label').textContent = isDiscover ? 'Total today' : estimate ? 'Total today in Connecticut' : 'Subtotal today';
   get('total').textContent = money(estimate?.total ?? ((offer.once || 0) + (recurring || 0)));
   if (sku.startsWith('discover')) {
     if(sku==='discover-first' && !firstAvailable)throw new Error('The first-pick position is currently reserved. Choose a featured or directory listing.');

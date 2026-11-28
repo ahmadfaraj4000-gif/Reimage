@@ -34,17 +34,5 @@
   "full-scale": {
     "tax": 0,
     "total": 69900
-  },
-  "discover": {
-    "tax": 32,
-    "total": 531
-  },
-  "discover-featured": {
-    "tax": 95,
-    "total": 1594
-  },
-  "discover-first": {
-    "tax": 190,
-    "total": 3189
   }
 }

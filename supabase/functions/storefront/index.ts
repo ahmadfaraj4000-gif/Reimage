@@ -148,7 +148,7 @@ Deno.serve(async req=>{
       ...(recurring?{subscription_data:{metadata}}:{}),
       line_items:prices[sku as keyof typeof prices].map(price=>({price,quantity:1})),
       ...(offer.ship?{shipping_address_collection:{allowed_countries:["US"]}}:{}),
-      automatic_tax:{enabled:true},billing_address_collection:"required",
+      automatic_tax:{enabled:!sku.startsWith("discover")},billing_address_collection:"required",
       custom_fields:[{key:"buyer",label:{type:"custom",custom:"Your full name"},type:"text",optional:false}],
       expires_at:Math.floor(Date.now()/1000)+1860,
       success_url:site+"/checkout.html?paid=1",cancel_url:site+"/checkout.html?offer="+encodeURIComponent(sku)
