@@ -22,6 +22,11 @@ const pages = {
     description: 'RE IMAGE builds Hartford businesses custom websites, customer portals, payment systems, AI automation, and connected operating systems.',
     type: 'WebPage'
   },
+  'marketing.html': {
+    title: 'Weekly Marketing Packages | RE IMAGE',
+    description: 'Compare weekly content production, website support, and lead follow-up in the Growth Foundation and Full Scale System marketing packages.',
+    type: 'Service', serviceType: 'Weekly marketing and content production'
+  },
   'website-development.html': {
     title: 'Hartford Web Design & Business Systems | RE IMAGE',
     description: 'Custom Hartford web design, client portals, admin tools, payments, booking, lead capture, and connected business systems from RE IMAGE.',

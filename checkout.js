@@ -23,8 +23,9 @@ async function loadCheckout() {
   const isDiscover = sku.startsWith('discover');
   const back = get('back');
   const isProduct = offer.ship;
-  back.href = isDiscover ? '/marketplace.html#discover-plans' : isProduct ? '/products.html' : '/#pricing';
-  back.textContent = isDiscover ? '← Discover plans' : isProduct ? '← Products' : '← Systems';
+  const isMarketing = Boolean(offer.weekly);
+  back.href = isDiscover ? '/marketplace.html#discover-plans' : isMarketing ? '/marketing.html' : isProduct ? '/products.html' : '/#pricing';
+  back.textContent = isDiscover ? '← Discover plans' : isMarketing ? '← Marketing' : isProduct ? '← Products' : '← Systems';
   get('summary').textContent = recurring ? 'Renews at '+money(recurring)+' per '+interval+' plus applicable tax.' : 'One-time purchase.';
   function item(label, cents) {
     const row = document.createElement('div');

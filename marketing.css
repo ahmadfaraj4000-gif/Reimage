@@ -1,0 +1,6 @@
+body.marketing-page .marketing-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+body.marketing-page .bundle-panel{display:flex;flex-direction:column;gap:24px;min-height:0;padding:clamp(24px,3.5vw,44px)}
+.marketing-page .bundle-summary h2{margin:0 0 12px;font-size:clamp(1.5rem,3vw,2.25rem)}
+.marketing-page .plan-actions{margin-top:auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.marketing-page .plan-actions a:last-child{color:var(--site-blue)}
+@media(max-width:760px){body.marketing-page .marketing-plans{grid-template-columns:1fr}}
