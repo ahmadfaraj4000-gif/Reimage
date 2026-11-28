@@ -207,7 +207,7 @@ function head({ title, description, canonical, image = `${siteUrl}/assets/reimag
   <link rel="stylesheet" href="/marketplace.css?v=20261116-hero-logo">
   ${schema.map((item) => `<script type="application/ld+json">${escapeJson(item)}</script>`).join('\n  ')}
   <link rel="stylesheet" href="/public-typography.css?v=20260914-1">
-  <link rel="stylesheet" href="/agency-faq.css?v=20261128-3">${canonical.includes('/marketplace/businesses/') ? '\n  <link rel="stylesheet" href="/profile-guides.css?v=20261128-2">' : ''}
+  <link rel="stylesheet" href="/agency-faq.css?v=20261128-3">${canonical.includes('/marketplace/businesses/') ? '\n  <link rel="stylesheet" href="/profile-guides.css?v=20261128-3">' : ''}
 </head>`;
 }
 
@@ -221,6 +221,7 @@ function directionsUrl(business) {
 }
 
 function profileFaqs(business) {
+  if (business.slug === 'fusion-health-juice-bar') return [];
   const published = publishedFaqs[business.slug] || [];
   const questions = new Set(published.map(([question]) => question.toLowerCase()));
   const directory = business.faq.filter(([question]) => !questions.has(question.toLowerCase())
@@ -493,8 +494,10 @@ function profileHours(business) {
   const url = schedule.google ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(schedule.google)}` : schedule.url || business.website;
   const rows = (schedule.rows || []).map(([days, time]) =>
     `<li><span>${escapeHtml(days)}</span><strong>${escapeHtml(time)}</strong></li>`).join('');
+  const source = (url !== business.website || business.websitePending)
+    ? `<a href="${escapeHtml(url)}">${schedule.google ? 'Hours on Google Maps' : 'Hours on the business website'}</a>` : '';
   const additional = schedule.extraSource;
-  return `<div class="profile-hours"><dt>${escapeHtml(schedule.label || 'Opening hours')}</dt><dd>${rows ? `<ul>${rows}</ul>` : ''}${schedule.note ? `<p>${escapeHtml(schedule.note)}</p>` : ''}<a href="${escapeHtml(url)}">${schedule.google ? 'Hours on Google Maps' : 'Business website'}</a>${additional ? ` · <a href="${escapeHtml(additional[1])}">${escapeHtml(additional[0])}</a>` : ''}</dd></div>`;
+  return `<div class="profile-hours"><dt>${escapeHtml(schedule.label || 'Opening hours')}</dt><dd>${rows ? `<ul>${rows}</ul>` : ''}${schedule.note ? `<p>${escapeHtml(schedule.note)}</p>` : ''}${source}${additional ? `${source ? ' · ' : ''}<a href="${escapeHtml(additional[1])}">${escapeHtml(additional[0])}</a>` : ''}</dd></div>`;
 }
 
 function profileReview(slug) {
@@ -583,12 +586,30 @@ function generateProfile(business) {
   const address = addressText(business);
   const faqs = profileFaqs(business);
   const body = `<main id="main-content" data-profile-business="${business.slug}" data-profile-category="${business.categories[0]}">
-    <section class="profile-hero"><div class="market-wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/marketplace.html">Discover</a><span>/</span><a href="${categoryUrl(primary.slug)}">${escapeHtml(primary.shortName)}</a><span>/</span><span aria-current="page">${escapeHtml(business.name)}</span></nav><div class="profile-hero__grid"><div class="profile-hero__media profile-hero__logo"><span class="business-logo-stage business-logo-stage--${business.slug}">${businessLogo(business)}</span></div><div class="profile-hero__copy"><p class="eyebrow">${escapeHtml(primary.name)}</p><h1>${escapeHtml(business.name)}</h1><p class="profile-lead">${escapeHtml(business.shortBio)}</p><div class="profile-actions">${primaryAction(business, ' ↗')}${business.address && !mailing ? `<a class="button button--outline" href="${directionsUrl(business)}" target="_blank" rel="noopener">Get directions</a>` : ''}</div></div></div></div></section>
-    <section class="profile-details"><div class="market-wrap profile-details__grid"><div class="profile-story">${profileFeature(business)}${profileReview(business.slug)}<p class="eyebrow">Services and specialties</p><h2>What ${escapeHtml(business.name)} offers.</h2><p>${escapeHtml(business.longBio)}</p><div class="tag-cloud">${[...business.specialties, ...business.tags].map((item) => `<span>${escapeHtml(item)}</span>`).join('')}</div></div><aside class="profile-info"><p class="profile-info__label">Business information</p><dl><div><dt>${mailing ? 'Mailing address' : business.address ? 'Address' : 'Service area'}</dt><dd>${escapeHtml(address)}</dd></div>${business.secondaryAddress ? `<div><dt>Second location</dt><dd>${escapeHtml(business.secondaryAddress)}</dd></div>` : ''}${business.phone ? `<div><dt>Phone</dt><dd><a href="tel:${business.phone.replace(/[^\d+]/g, '')}">${escapeHtml(business.phone)}</a></dd></div>` : ''}${profileHours(business)}<div><dt>Official website</dt><dd>${business.websitePending ? 'Website coming soon' : `<a href="${business.website}" target="_blank" rel="noopener">Visit ${escapeHtml(business.name)} ↗</a>`}</dd></div><div><dt>Information verified</dt><dd><time datetime="${business.verifiedAt || data.verifiedAt}">${formatDate(business.verifiedAt || data.verifiedAt)}</time></dd></div></dl>${business.secondaryCtaUrl ? `<a class="button button--outline button--full" href="${business.secondaryCtaUrl}" target="_blank" rel="noopener">${escapeHtml(business.secondaryCtaLabel)}</a>` : ''}</aside></div></section>
-    ${profileQuestions(faqs)}
+    <header class="profile-hero"><div class="market-wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/marketplace.html">Discover</a><span>/</span><a href="${categoryUrl(primary.slug)}">${escapeHtml(primary.shortName)}</a></nav>
+      <div class="profile-identity">
+        <div class="profile-hero__media profile-hero__logo"><span class="business-logo-stage business-logo-stage--${business.slug}">${businessLogo(business)}</span></div>
+        <div><p class="profile-location">${escapeHtml(business.locationLabel)}</p><h1>${escapeHtml(business.name)}</h1></div>
+      </div>
+      <p class="profile-lead">${escapeHtml(business.shortBio)}</p>
+      <div class="profile-actions">${primaryAction(business, ' ↗')}${business.address && !mailing ? `<a class="button button--outline" href="${directionsUrl(business)}" target="_blank" rel="noopener">Get directions</a>` : ''}${business.phone ? `<a class="profile-call" href="tel:${business.phone.replace(/[^\d+]/g, '')}">Call ${escapeHtml(business.phone)}</a>` : ''}</div>
+    </div></header>
+    <section class="profile-details"><div class="market-wrap profile-details__grid">
+      <aside class="profile-info" aria-labelledby="contact-heading"><h2 id="contact-heading">${hours[business.slug] ? 'Contact &amp; hours' : 'Contact details'}</h2><dl><div><dt>${mailing ? 'Mailing address' : business.address ? 'Address' : 'Service area'}</dt><dd>${escapeHtml(address)}</dd></div>${business.secondaryAddress ? `<div><dt>Second location</dt><dd>${escapeHtml(business.secondaryAddress)}</dd></div>` : ''}${business.phone ? `<div><dt>Phone</dt><dd><a href="tel:${business.phone.replace(/[^\d+]/g, '')}">${escapeHtml(business.phone)}</a></dd></div>` : ''}${profileHours(business)}<div><dt>Official website</dt><dd>${business.websitePending ? 'Website coming soon' : `<a href="${business.website}" target="_blank" rel="noopener">Visit ${escapeHtml(business.name)} ↗</a>`}</dd></div></dl>${business.secondaryCtaUrl ? `<a class="button button--outline button--full" href="${business.secondaryCtaUrl}" target="_blank" rel="noopener">${escapeHtml(business.secondaryCtaLabel)}</a>` : ''}</aside>
+      <div class="profile-story">
+        ${profileFeature(business)}
+        <section class="profile-offerings"><h2>Services &amp; specialties</h2>
+          <ul>${business.specialties.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+          <p>${escapeHtml(business.longBio)}</p>
+        </section>
+        ${profileReview(business.slug)}
+        ${profileQuestions(faqs)}
+      </div>
+    </div></section>
     ${related.length ? `<section class="market-section related-section"><div class="market-wrap"><div class="directory-heading"><div><p class="eyebrow">Keep exploring</p><h2>More ${escapeHtml(primary.shortName)}</h2></div><a class="text-link" href="${categoryUrl(primary.slug)}">View category →</a></div><div class="business-grid">${related.map((item) => card(item)).join('')}</div></div></section>` : ''}
     ${corridorSlugs.has(business.slug) ? `<aside class="profile-guide-link"><div class="market-wrap"><p><strong>Planning a New Britain Avenue stop?</strong> Use the <a href="${guidePath}">New Britain Avenue Hartford business guide</a> to explore nearby food, drinks, and braiding.</p></div></aside>` : ''}
-    <section class="profile-owner-note"><div class="market-wrap">${portfolioProfiles.has(business.slug) ? `<p><a href="/our-work.html#${business.slug}">See the website RE IMAGE built for ${escapeHtml(business.name)}</a>.</p>` : ''}<p>Own or manage this business? <a href="/start-with-us.html?service=Marketplace%20Listing">Request an information update</a>.</p></div></section>
+    <section class="profile-owner-note"><div class="market-wrap"><p>Listing details verified <time datetime="${business.verifiedAt || data.verifiedAt}">${formatDate(business.verifiedAt || data.verifiedAt)}</time>.</p>${portfolioProfiles.has(business.slug) ? `<p><a href="/our-work.html#${business.slug}">See the website RE IMAGE built for ${escapeHtml(business.name)}</a>.</p>` : ''}<p>Own or manage this business? <a href="/start-with-us.html?service=Marketplace%20Listing">Request an information update</a>.</p></div></section>
   </main>`;
   return shell({ title: `${business.name} | ${business.specialties[0]} in ${business.locationLabel} | RE IMAGE`, description: `${business.shortBio} Find verified location details, specialties, and direct booking or ordering links.`, canonical: `${siteUrl}${profileUrl(business.slug)}`, image: photo?.path || logoAssets[business.slug] || business.image, imageAlt: photo?.caption || `${business.name} logo`, schema: profileSchema(business), body, pageClass: 'marketplace-profile' });
 }

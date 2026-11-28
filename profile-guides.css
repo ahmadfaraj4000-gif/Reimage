@@ -51,3 +51,73 @@ body .profile-faq-topic[open] details:not([open]) > summary::after { transform: 
 .profile-review-label span { color: #946918; letter-spacing: .06em; margin-right: 5px; }
 .profile-review blockquote { margin: 9px 0; color: #142b42; font-size: 1rem; line-height: 1.6; }
 .profile-review a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Profile overview and visit details share the same reading grid. */
+.marketplace-profile :is(.profile-hero, .profile-details, .related-section) > .market-wrap {
+  width: min(1080px, calc(100% - 40px));
+  margin-inline: auto;
+}
+.marketplace-profile .profile-hero { padding: 22px 0 28px; background: #f8fafb; }
+.profile-hero .breadcrumbs { margin: 0 0 20px; }
+.profile-identity { display: flex; align-items: center; gap: 18px; }
+.profile-identity .profile-hero__media {
+  flex: 0 0 auto;
+  order: 0;
+  width: clamp(70px, 8vw, 96px);
+  aspect-ratio: 1;
+  border: 1px solid #d7e0e8;
+  border-radius: 16px;
+  box-shadow: none;
+}
+.profile-identity .business-logo-stage { padding: 9px; }
+.profile-identity .business-logo-stage .business-logo { width: 100%; height: 100%; object-fit: contain; }
+.profile-location { margin: 0 0 3px; color: #425870; font-size: .925rem; }
+.marketplace-profile .profile-hero h1 { font-size: clamp(1.65rem, 3vw, 2.45rem); overflow-wrap: anywhere; }
+.marketplace-profile .profile-lead { max-width: 67ch; margin: 15px 0 0; color: #26394c; }
+.marketplace-profile .profile-actions { margin-top: 17px; align-items: center; }
+.profile-actions > :is(.button,.profile-call) { min-height: 44px; }
+.profile-call { display: inline-flex; align-items: center; padding-inline: 5px; color: #075daa; text-underline-offset: 3px; }
+.marketplace-profile .profile-details { padding-block: clamp(24px,4vw,48px); }
+.marketplace-profile .profile-details__grid {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(275px,32%);
+  grid-template-areas: "story contact";
+  gap: clamp(26px,5vw,64px);
+}
+.marketplace-profile .profile-info { grid-area: contact; position: static; border-radius: 16px; padding: 20px; background: #f8fafb; }
+.profile-info h2 { margin: 0 0 5px; color: #142b42; font-size: 1.2rem; }
+.profile-info dl > div { padding: 11px 0; }
+.profile-info dl > div:last-child { border-bottom: none; padding-bottom: 0; }
+.profile-info dt { color: #405366; font-size: .825rem; text-transform: none; }
+.profile-info dd { font-size: .95rem; }
+.profile-story { grid-area: story; min-width: 0; }
+.profile-story .profile-feature { margin: 0; padding: 0; border: none; }
+.profile-offerings { margin: 26px 0; border-top: 1px solid #d3dde6; padding-top: 22px; }
+.profile-offerings ul { margin: 0 0 12px; padding-left: 1.25em; }
+.profile-offerings p { margin: 0; max-width: 65ch; color: #26394c; }
+.marketplace-profile .profile-story .agency-faq { margin: 26px 0 0; padding: 0; width: 100%; }
+.marketplace-profile .related-section { padding-block: 32px; }
+@media (max-width: 760px) {
+  .marketplace-profile .profile-details__grid { grid-template-columns: minmax(0,1fr); grid-template-areas: "contact" "story"; gap: 28px; }
+  .profile-identity { gap: 12px; }
+  .profile-hero .breadcrumbs { margin-bottom: 14px; }
+  .marketplace-profile .profile-info { padding: 16px 18px; }
+  .marketplace-profile .profile-hero { padding-block: 16px 22px; }
+}
+@media (min-width: 900px) {
+  .marketplace-profile .profile-hero > .market-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(275px,32%);
+    column-gap: clamp(26px,5vw,64px);
+  }
+  .profile-hero .breadcrumbs { grid-column: 1 / -1; }
+  .profile-hero .profile-identity, .profile-hero .profile-lead { grid-column: 1; }
+  .profile-hero .profile-actions {
+    grid-column: 2;
+    grid-row: 2 / 4;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: center;
+    margin: 0;
+  }
+}
