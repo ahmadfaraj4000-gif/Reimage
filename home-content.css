@@ -82,3 +82,21 @@
 @media (max-width: 480px) {
   .weekly-steps { grid-template-columns: 1fr; gap: 20px; }
 }
+
+.home-page .funnel-hero .hero-btns {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.home-page .funnel-hero .hero-marketing-link {
+  background: transparent;
+  border: 1px solid #076fd9;
+  color: #065db7;
+  box-shadow: none;
+}
+
+.home-page .funnel-hero .hero-marketing-link:is(:hover, :focus-visible) {
+  background: #edf5ff;
+}
