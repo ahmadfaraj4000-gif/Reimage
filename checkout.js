@@ -24,7 +24,7 @@ async function loadCheckout() {
   const back = get('back');
   const isProduct = offer.ship;
   const isMarketing = Boolean(offer.weekly);
-  back.href = isDiscover ? '/discover-plans.html' : isMarketing ? '/marketing.html' : isProduct ? '/products.html' : '/#pricing';
+  back.href = isDiscover ? '/discover-plans.html' : isMarketing ? '/marketing.html' : isProduct ? '/products.html' : '/website-development.html';
   back.textContent = isDiscover ? '← Discover plans' : isMarketing ? '← Marketing' : isProduct ? '← Products' : '← Systems';
   get('summary').textContent = recurring ? 'Renews at '+money(recurring)+' per '+interval+(isDiscover ? '.' : ' plus applicable tax.') : 'One-time purchase.';
   if (['foundation','business-hub','operations'].includes(sku)) get('summary').textContent += ' Includes featured placement on Discover while your system contract is active.';
