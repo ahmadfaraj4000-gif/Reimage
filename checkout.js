@@ -3,6 +3,7 @@ const params = new URLSearchParams(location.search);
 const sku = params.get('offer');
 const get = id => document.getElementById(id);
 const form = document.querySelector('form');
+const payButton = form.querySelector('[type=submit]');
 const money = cents => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(cents/100);
 
 function marketingEndDate(purchase) {
@@ -39,8 +40,8 @@ async function loadCheckout() {
   back.href = isDiscover ? '/discover-plans.html' : isMarketing ? '/marketing.html' : isProduct ? '/products.html' : '/website-development.html';
   back.textContent = isDiscover ? '← Discover plans' : isMarketing ? '← Marketing' : isProduct ? '← Products' : '← Systems';
   get('summary').textContent = recurring ? 'Renews at '+money(recurring)+' per '+interval+(isDiscover ? '.' : ' plus applicable tax.') : 'One-time purchase.';
-  if (['foundation','business-hub','operations'].includes(sku)) get('summary').textContent += ' Includes featured placement on Discover while your system contract is active.';
-  if (isMarketing) get('summary').textContent = `Six-month contract, billed weekly. If purchased today, your term ends ${marketingEndDate(new Date())}. Billing stops at the end of the term. Your portal shows the confirmed date. Continuing requires a new contract. Applicable tax is added at checkout.`;
+  if (['foundation','business-hub','operations'].includes(sku)) get('summary').textContent = money(recurring) + '/month with featured Discover placement.';
+  if (isMarketing) get('summary').textContent = `Billed weekly for six months. Buy today and billing ends ${marketingEndDate(new Date())}. Continuing requires a new contract.`;
   function item(label, cents) {
     const row = document.createElement('div');
     const term = document.createElement('dt');
@@ -61,12 +62,13 @@ async function loadCheckout() {
     const valid = showPromo && entered === 'BLACKFRIDAY20' && Date.now() < ends;
     const error = entered && !valid ? 'This code is invalid or expired. Check it or clear the field to continue.' : '';
     promo.setCustomValidity(error);
+    get('promo-status').classList.toggle('promo-applied',valid);
     promo.setAttribute('aria-invalid',String(Boolean(error)));
     get('promo-status').textContent = valid ? 'Applied to your setup fee.' : error;
     const discount = valid ? Math.round(offer.once * .2) : 0;
-    const estimate = isDiscover || discount ? null : estimates[sku];
+    const estimate = discount ? estimates[sku]?.BLACKFRIDAY20 : estimates[sku];
     get('items').replaceChildren();
-    if (offer.once) item(recurring ? 'One-time setup' : offer.title, offer.once);
+    if (offer.once) item(recurring ? 'One-time setup' : 'One-time price', offer.once);
     if (discount) item('Setup discount (20%)', -discount);
     if (recurring) item(offer.monthly ? 'First month' : 'First week', recurring);
     get('tax-note').hidden = isDiscover;
@@ -103,14 +105,29 @@ async function loadCheckout() {
   if (sku.startsWith('discover')) {
     get('feedback').textContent = 'Checking listing availability…';
     form.hidden = false;
-    form.querySelector('button').disabled = true;
+    payButton.disabled = true;
     const response = await fetch(endpoint+'/catalog', {signal: AbortSignal.timeout(12000), cache: 'no-store'});
     if (!response.ok) throw new Error('Availability check failed');
     const {categories, allCategories, firstAvailable} = await response.json();
     if(sku==='discover-first' && !firstAvailable)throw new Error('The first-pick position is currently reserved. Choose a featured or directory listing.');
     const choices=sku==='discover-featured'?categories:allCategories;
     if(!choices.length) throw new Error('All featured categories are currently reserved. Contact RE IMAGE to request a placement.');
-    form.querySelector('fieldset').hidden=false;
+    const fields = get('listing-details');
+    function showDetails(open) {
+      fields.hidden = !open;
+      fields.disabled = !open;
+      get('order-review').hidden = open;
+      get('review-order').hidden = !open;
+      get('listing-next').hidden = open;
+      payButton.hidden = !open;
+      if (open) form.elements.business.focus();
+    }
+    showDetails(false);
+    get('listing-next').onclick = () => showDetails(true);
+    get('review-order').onclick = () => {
+      showDetails(false);
+      get('listing-next').focus();
+    };
     for(const field of ['business','website','description','location'])form.elements[field].required=true;
     form.elements.category.required=true;
     form.elements.category.add(new Option('Choose a category',''));
@@ -118,7 +135,7 @@ async function loadCheckout() {
     get('summary').textContent += ' Your listing goes live after approval.';
   }
   get('feedback').textContent = '';
-  form.querySelector('button').disabled = false;
+  payButton.disabled = false;
   form.hidden=false;
 }
 get('retry').addEventListener('click', () => location.reload());
@@ -128,8 +145,8 @@ loadCheckout().catch(error => {
 });
 form.onsubmit=async event=>{
   event.preventDefault();
-  const button=form.querySelector('button');
-  if (button.disabled) return;
+  const button=payButton;
+  if (button.disabled || button.hidden) return;
   button.disabled=true;get('feedback').textContent='Opening secure checkout…';
   try {
     const response=await fetch(endpoint+'/checkout',{signal:AbortSignal.timeout(30000),method:'POST',headers:{'Content-Type':'application/json'},

@@ -1,15 +1,27 @@
 {
   "foundation": {
     "tax": 1049,
-    "total": 105948
+    "total": 105948,
+    "BLACKFRIDAY20": {
+      "tax": 849,
+      "total": 85768
+    }
   },
   "business-hub": {
     "tax": 2028,
-    "total": 204828
+    "total": 204828,
+    "BLACKFRIDAY20": {
+      "tax": 1648,
+      "total": 166468
+    }
   },
   "operations": {
     "tax": 2858,
-    "total": 288658
+    "total": 288658,
+    "BLACKFRIDAY20": {
+      "tax": 2318,
+      "total": 234138
+    }
   },
   "time-station": {
     "tax": 1914,
