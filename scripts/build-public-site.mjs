@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { offers } from '../supabase/functions/storefront/catalog.js';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -24,6 +25,13 @@ const enhanceSeo = spawnSync(process.execPath, [path.join(root, 'scripts/enhance
   stdio: 'inherit'
 });
 if (enhanceSeo.status !== 0) process.exit(enhanceSeo.status || 1);
+
+// Bundle fixed prices with the page so rendering an offer needs no network request.
+const estimates = JSON.parse(fs.readFileSync(path.join(root, 'supabase/functions/storefront/connecticut-estimates.json'), 'utf8'));
+const checkoutPath = path.join(root, 'checkout.html');
+const checkout = fs.readFileSync(checkoutPath, 'utf8');
+const catalog = JSON.stringify({ offers, estimates }).replace(/</g, '\\u003c');
+fs.writeFileSync(checkoutPath, checkout.replace(/(<script id="checkout-catalog" type="application\/json">)[\s\S]*?(<\/script>)/, (_, open, close) => open + catalog + close));
 
 const dist = path.join(root, 'dist');
 fs.rmSync(dist, { recursive: true, force: true });

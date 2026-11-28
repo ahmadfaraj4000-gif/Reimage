@@ -12,10 +12,13 @@ async function loadCheckout() {
     get('portal').hidden = false;
     return;
   }
-  const response = await fetch(endpoint+'/catalog');
-  if(!response.ok) throw new Error('Checkout is temporarily unavailable.');
-  const {offers,categories,allCategories,firstAvailable,estimates} = await response.json();
-  if(!Object.hasOwn(offers,sku)) throw new Error('Choose an offer from the RE IMAGE website.');
+  const {offers, estimates} = JSON.parse(get('checkout-catalog').textContent);
+  if (!Object.prototype.hasOwnProperty.call(offers, sku)) {
+    get('summary').textContent = 'Choose a product or plan to start checkout.';
+    get('back').href = '/products.html';
+    get('back').textContent = 'Explore products';
+    return;
+  }
   const offer = offers[sku];
   get('title').textContent = offer.title;
   const recurring = offer.monthly || offer.weekly;
@@ -45,6 +48,12 @@ async function loadCheckout() {
   get('total-label').textContent = isDiscover ? 'Total today' : estimate ? 'Total today in Connecticut' : 'Subtotal today';
   get('total').textContent = money(estimate?.total ?? ((offer.once || 0) + (recurring || 0)));
   if (sku.startsWith('discover')) {
+    get('feedback').textContent = 'Checking listing availability…';
+    form.hidden = false;
+    form.querySelector('button').disabled = true;
+    const response = await fetch(endpoint+'/catalog', {signal: AbortSignal.timeout(12000), cache: 'no-store'});
+    if (!response.ok) throw new Error('Availability check failed');
+    const {categories, allCategories, firstAvailable} = await response.json();
     if(sku==='discover-first' && !firstAvailable)throw new Error('The first-pick position is currently reserved. Choose a featured or directory listing.');
     const choices=sku==='discover-featured'?categories:allCategories;
     if(!choices.length) throw new Error('All featured categories are currently reserved. Contact RE IMAGE to request a placement.');
@@ -55,21 +64,28 @@ async function loadCheckout() {
     for(const c of choices) form.elements.category.add(new Option(c.name,c.id));
     get('summary').textContent += ' Your listing goes live after approval.';
   }
+  get('feedback').textContent = '';
+  form.querySelector('button').disabled = false;
   form.hidden=false;
 }
-loadCheckout().catch(error=>get('summary').textContent=error.message);
+get('retry').addEventListener('click', () => location.reload());
+loadCheckout().catch(error => {
+  get('feedback').textContent = error.message.includes('reserved') ? error.message : 'Couldn’t check availability. Try again in a moment.';
+  get('retry').hidden = false;
+});
 form.onsubmit=async event=>{
   event.preventDefault();
   const button=form.querySelector('button');
+  if (button.disabled) return;
   button.disabled=true;get('feedback').textContent='Opening secure checkout…';
   try {
-    const response=await fetch(endpoint+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},
+    const response=await fetch(endpoint+'/checkout',{signal:AbortSignal.timeout(30000),method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({offer:sku,...Object.fromEntries(new FormData(form))})});
     const result=await response.json();
     if(!response.ok) throw new Error(result.error);
     const destination=new URL(result.url);
     if(destination.origin!=='https://checkout.stripe.com') throw new Error('Unable to open Stripe Checkout.');
     location.assign(destination.href);
-  } catch(error){get('feedback').textContent=error.message;button.disabled=false;}
+  } catch(error){get('feedback').textContent=['TimeoutError','AbortError','TypeError'].includes(error.name) ? 'Couldn’t reach checkout. Check your connection and try again.' : error.message;button.disabled=false;}
 };
-window.addEventListener('pageshow',()=>{form.querySelector('button').disabled=false;});
+window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });

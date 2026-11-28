@@ -4,7 +4,6 @@
   padding: 28px 0 48px;
   color: #13273b;
 }
-body .agency-faq #agency-faq-title,
 body.marketing-page .marketing-example #car-craft-example {
   margin: 0 0 12px !important;
   max-width: none !important;
@@ -41,3 +40,24 @@ body.public-unified .bundle-panel .bundle-capabilities li.is-included {
   font-size: .975rem !important;
   line-height: 1.5 !important;
 }
+
+body .agency-faq #agency-faq-title,
+body #system-guidance #system-guidance-title {
+  font-size: 1.125rem !important;
+  line-height: 1.25 !important;
+  margin: 0 0 12px !important;
+  max-width: none !important;
+}
+body .agency-faq #agency-faq-title { text-align: left; color: #071426 !important; }
+body #system-guidance { padding-block: 32px !important; }
+body #system-guidance .section-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 64ch !important;
+  margin: 0 auto !important;
+}
+body #system-guidance .section-head > * { text-align: center; }
+body #system-guidance .section-head p { margin: 0 auto; }
+body #system-guidance .btns { justify-content: center; margin: 16px auto 0; }

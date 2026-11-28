@@ -11,9 +11,9 @@ export function marketSearchHtml(snapshot) {
       <div class="decision-grid">${marketSearch.decisions.map(item=>`<article id="${item.id}"><h3>${escape(item.title)}</h3><p>${escape(item.answer)}</p><h4>Which signals matter?</h4><p>${escape(item.signals)}</p><h4>Put it into practice</h4><p>${escape(item.action)}</p><a href="${item.link}">${escape(item.linkLabel)}</a><p class="decision-source"><a href="${item.source}" target="_blank" rel="noopener noreferrer">${escape(item.sourceLabel)}</a></p></article>`).join('')}</div>
       <p class="signals-small">This is general business-planning information. The model does not assess a particular loan, employee, or price change. Review commitments using your business records and qualified advice where needed.</p>
     </section>
-    <section class="signals-section decision-faq" id="business-decisions-faq" aria-labelledby="decision-faq-title">
-      <div class="signals-section-heading"><div><h2 id="decision-faq-title">Business decision questions</h2></div></div>
-      <div class="method-notes">${marketSearch.faqs.map(([question,answer])=>`<details><summary>${escape(question)}</summary><p>${escape(answer)}</p></details>`).join('')}</div>
+    <section class="agency-faq" id="business-decisions-faq" aria-labelledby="agency-faq-title">
+      <h2 id="agency-faq-title">Business decision questions</h2>
+      ${marketSearch.faqs.map(([question,answer])=>`<details><summary>${escape(question)}</summary><p>${escape(answer)}</p></details>`).join('')}
     </section>
     <section class="signals-section published-data" id="published-economic-data" aria-labelledby="published-data-title">
       <h2 id="published-data-title">Published small-business economic indicators</h2>
