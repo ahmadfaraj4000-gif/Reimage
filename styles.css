@@ -4829,10 +4829,14 @@ body:not(.legacy-dark) .nav-links a.nav-cta:focus {
 .home-page .funnel-hero .btn-primary {
 	padding-right: 1.35rem;
 	padding-left: 1.35rem;
-	font-size: clamp(.74rem, 1.8vw, .9rem);
+	font-size: 1rem;
 	letter-spacing: -.01em !important;
 	text-transform: none !important;
 	white-space: nowrap;
+}
+
+.home-page .funnel-hero .hero-marketing-link {
+	font-size: .875rem;
 }
 
 .home-page .final-cta .btn {
@@ -4878,7 +4882,6 @@ body:not(.legacy-dark) .nav-links a.nav-cta:focus {
 		width: 100%;
 		padding-right: .75rem;
 		padding-left: .75rem;
-		font-size: .7rem;
 	}
 }
 
