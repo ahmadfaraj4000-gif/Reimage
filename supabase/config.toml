@@ -17,3 +17,6 @@ verify_jwt = false
 [functions.storefront]
 # Checkout is public. Stripe callbacks are verified using their signature.
 verify_jwt = false
+
+[functions.storefront-email]
+verify_jwt = false

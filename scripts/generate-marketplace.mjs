@@ -346,7 +346,7 @@ function generateHub() {
           <input id="marketSearch" name="q" type="search" autocomplete="off" placeholder="Search food, cars, skincare, printing…">
           <button type="submit">Search</button>
         </form>
-        <a class="button button--primary market-hero__featured-cta" href="#discover-plans">Discover membership plans</a>
+        <a class="button button--primary market-hero__featured-cta" href="/discover-plans.html">Get featured</a>
       </div>
     </section>
 
@@ -382,7 +382,7 @@ function generateHub() {
     </section>
 
     ${browseGuides()}
-    <section class="owner-cta" id="discover-plans"><div class="market-wrap owner-cta__inner"><div><p class="eyebrow">Built for local business</p><h2>Own a business Central Connecticut should know?</h2><p>Choose a monthly membership for your business. RE IMAGE reviews each listing before publication.</p></div><div class="owner-cta__actions"><a class="button button--light" href="/checkout.html?offer=discover">Directory listing · $4.99/month</a><a class="button button--primary" href="/checkout.html?offer=discover-featured">Featured · $14.99/month</a><a class="button button--primary" href="/checkout.html?offer=discover-first">First pick · $29.99/month</a></div></div></section>
+
     <script id="marketplaceData" type="application/json">${embedded}</script>
   </main>`;
 
@@ -647,7 +647,7 @@ function generateSitemap() {
     ...data.categories.map((category) => ({ loc: `${siteUrl}${categoryUrl(category.slug)}`, lastmod: searchUpdatedAt, priority: '0.8', image: absoluteAsset(logoAssets[category.featured] || businessMap.get(category.featured).image) })),
     ...populatedLocations.map(location => ({ loc: `${siteUrl}${locationUrl(location.slug)}`, lastmod: searchUpdatedAt, priority: '0.7', image: `${siteUrl}/assets/reimage-logo-2026-transparent.png` })),
     ...data.businesses.map((business) => ({ loc: `${siteUrl}${profileUrl(business.slug)}`, priority: '0.8', image: absoluteAsset(logoAssets[business.slug] || business.image) })),
-    ...['marketing.html', 'website-development.html', 'products.html', 'our-work.html', 'careers.html', 'market-signals.html', 'start-with-us.html', 'ai-receptionists.html', 'ai-automation.html', 'business-funding.html', 'growth-foundation.html', 'full-scale-system.html', 'social-media-management.html', 'map.html'].map((page) => ({ loc: `${siteUrl}/${page}`, lastmod: page === 'market-signals.html' ? marketSearch.reviewed : data.verifiedAt, priority: '0.6', image: `${siteUrl}/assets/reimage-logo-2026-transparent.png` }))
+    ...['discover-plans.html', 'marketing.html', 'website-development.html', 'products.html', 'our-work.html', 'careers.html', 'market-signals.html', 'start-with-us.html', 'ai-receptionists.html', 'ai-automation.html', 'business-funding.html', 'growth-foundation.html', 'full-scale-system.html', 'social-media-management.html', 'map.html'].map((page) => ({ loc: `${siteUrl}/${page}`, lastmod: page === 'market-signals.html' ? marketSearch.reviewed : data.verifiedAt, priority: '0.6', image: `${siteUrl}/assets/reimage-logo-2026-transparent.png` }))
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.map(({ loc, priority, image, lastmod = data.verifiedAt }) => `  <url><loc>${escapeHtml(loc)}</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>${priority}</priority>${image ? `<image:image><image:loc>${escapeHtml(image)}</image:loc></image:image>` : ''}</url>`).join('\n')}\n</urlset>\n`;
 }

@@ -1,0 +1,31 @@
+import { createClient } from 'npm:@supabase/supabase-js@2';
+import { render } from './template.ts';
+const env = (name:string) => Deno.env.get(name);
+Deno.serve(async req => {
+  const secret=env('STOREFRONT_EMAIL_WORKER_SECRET');
+  if(req.method!=='POST' || !secret || req.headers.get('authorization')!=='Bearer '+secret) return new Response(null,{status:403});
+  const key=env('BREVO_API_KEY'), sender=env('BREVO_SENDER_EMAIL');
+  if(!key || !sender) return new Response('Sender configuration pending',{status:503});
+  const db=createClient(env('SUPABASE_URL')!,env('SUPABASE_SERVICE_ROLE_KEY')!);
+  for(let i=0;i<10;i++){
+    const {data,error}=await db.rpc('store_claim_email');
+    if(error) return new Response('Queue unavailable',{status:503});
+    const row=data?.[0];
+    if(!row)break;
+    let delivered=false, result='network';
+    try {
+      const response=await fetch('https://api.brevo.com/v3/smtp/email',{method:'POST',signal:AbortSignal.timeout(8000),
+        headers:{'api-key':key,'content-type':'application/json'},
+        body:JSON.stringify({sender:{name:'RE IMAGE Business Solutions',email:sender},to:[{email:row.email}],
+          headers:{idempotencyKey:row.job},...render(row)})});
+      const body=await response.json().catch(()=>({}));
+      delivered=response.ok || (body.code==='duplicate_parameter' && /idempotency/i.test(body.message||''));
+      result=delivered?String(body.messageId||'previously accepted'):'HTTP '+response.status;
+    } catch { /* Leave the message queued when Brevo cannot be reached. */ }
+    const change=delivered?{sent_at:new Date().toISOString(),provider_result:result}:
+      {available_at:new Date(Date.now()+Math.min(360,2**Math.min(9,row.attempt))*60000).toISOString(),provider_result:result};
+    const {error:updateError}=await db.from('store_email_queue').update(change).eq('id',row.job).eq('attempts',row.attempt);
+    if(updateError || !delivered)return new Response('Delivery pending',{status:503});
+  }
+  return new Response(null,{status:204});
+});

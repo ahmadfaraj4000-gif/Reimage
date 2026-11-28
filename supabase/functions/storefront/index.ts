@@ -15,11 +15,12 @@ const oldLinks: Record<string,string> = {
   plink_1TMuunPKw66Pd4QDVuWnOriV:"growth-foundation", plink_1TMuvLPKw66Pd4QDakHgsvNQ:"full-scale"
 };
 
-async function sendLink(email:string, agreement?:string) {
+async function sendLink(email:string, agreement?:string, order?:string) {
   const {data,error} = await db.auth.admin.generateLink({type:"magiclink",email});
   if(error) throw new Error("Link generation failed");
   const url = new URL(portal);
   if(agreement) url.searchParams.set("agreement",agreement);
+  if(order) url.searchParams.set("order",order);
   url.hash = new URLSearchParams({store_token:data.properties.hashed_token}).toString();
   const response = await fetch("https://api.resend.com/emails",{
     method:"POST",headers:{"Authorization":"Bearer "+env("RESEND_API_KEY"),"Content-Type":"application/json"},
@@ -37,7 +38,7 @@ async function deliver(order: any, kind:"push"|"email") {
     return;
   }
   try {
-    if(kind==="email") await sendLink(order.email);
+    if(kind==="email") await sendLink(order.email,undefined,order.id);
     else {
       const response = await fetch("https://api.pushover.net/1/messages.json",{method:"POST",body:new URLSearchParams({
         token:env("PUSHOVER_APP_TOKEN"),user:env("PUSHOVER_USER_KEY"),title:"New RE IMAGE purchase",
@@ -113,7 +114,7 @@ Deno.serve(async req=>{
     if(url.pathname.endsWith("/login")){
       const email=String(body.email||"").trim().toLowerCase();
       if(email.length<=254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && checked(await db.rpc("store_allow_link",{buyer:email}))) {
-        await sendLink(email,/^[\da-f-]{36}$/i.test(body.agreement||"") ? body.agreement : undefined);
+        await sendLink(email,/^[\da-f-]{36}$/i.test(body.agreement||"") ? body.agreement : undefined, /^[0-9a-f-]{36}$/i.test(body.order||"") ? body.order : undefined);
       }
       return json({ok:true});
     }
