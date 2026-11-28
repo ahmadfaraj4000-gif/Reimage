@@ -6197,7 +6197,7 @@ body:not(#reimage-systems-lock).systems-page .systems-catalog .bundle-selector {
 }
 
 .system-example {grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:center;gap:clamp(20px,4vw,48px);border-top:1px solid #dfe5ec;padding-top:28px}
-.system-example h4 {font-size:clamp(1.3rem,2vw,1.75rem);color:#071426}
+.system-example h5 {font-size:clamp(1.3rem,2vw,1.75rem);color:#071426}
 .system-example p {margin:10px 0 16px;color:#48596d}
 .system-example a {color:#076fd9}
 .system-example img {width:100%;height:auto;display:block;border:1px solid #dfe5ec;border-radius:16px}
@@ -6209,3 +6209,16 @@ body.discover-plans-page .renewal-note {margin:24px auto 0;max-width:1080px;colo
 .discover-plans-page .plan-sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 body.discover-plans-page .bundle-price + .bundle-primary { margin-block-start: clamp(24px, 2.5vw, 36px); }
+
+.project-examples, .project-examples + .bundle-upgrade {grid-column:1/-1}
+.project-examples h4 {margin:0 0 16px;font-size:1.2rem}
+.project-picker {display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.project-picker[hidden], .system-example[hidden] {display:none}
+.project-picker button, .project-visit {display:inline-flex;align-items:center;min-height:44px;border-radius:999px;padding:8px 16px;font:inherit}
+.project-picker button {border:1px solid #dfe5ec;background:white;color:#33475b;cursor:pointer}
+.project-picker button[aria-pressed="true"] {border-color:#071426;background:#071426;color:white}
+.project-picker button:hover {border-color:#076fd9}
+.system-example .project-visit {gap:8px;background:#edf5ff;color:#075bb0;text-decoration:none}
+.system-example .project-visit:hover {text-decoration:underline}
+.project-examples :is(button,a):focus-visible {outline:3px solid #076fd9;outline-offset:3px}
+.project-examples .system-example {margin-top:12px}
