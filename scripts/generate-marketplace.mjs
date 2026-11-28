@@ -505,6 +505,7 @@ function profileSchema(business) {
   }];
 }
 
+const portfolioProfiles = new Set(['action-audio', 'fish-n-tingz', 'the-patio']);
 function generateProfile(business) {
   const primary = categoryMap.get(business.categories[0]);
   const related = data.businesses.filter((item) => item.slug !== business.slug && item.categories.some((slug) => business.categories.includes(slug))).sort((a, b) => a.regionRank - b.regionRank).slice(0, 3);
@@ -516,7 +517,7 @@ function generateProfile(business) {
     ${faqs.length ? faqSection(faqs, 'Know before you go.') : ''}
     ${related.length ? `<section class="market-section related-section"><div class="market-wrap"><div class="directory-heading"><div><p class="eyebrow">Keep exploring</p><h2>More ${escapeHtml(primary.shortName)}</h2></div><a class="text-link" href="${categoryUrl(primary.slug)}">View category →</a></div><div class="business-grid">${related.map((item) => card(item)).join('')}</div></div></section>` : ''}
     ${corridorSlugs.has(business.slug) ? `<aside class="profile-guide-link"><div class="market-wrap"><p><strong>Planning a New Britain Avenue stop?</strong> Use the <a href="${guidePath}">New Britain Avenue Hartford business guide</a> to explore nearby food, drinks, and braiding.</p></div></aside>` : ''}
-    <section class="profile-owner-note"><div class="market-wrap"><p>Own or manage this business? <a href="/start-with-us.html?service=Marketplace%20Listing">Request an information update</a>.</p></div></section>
+    <section class="profile-owner-note"><div class="market-wrap">${portfolioProfiles.has(business.slug) ? `<p><a href="/our-work.html#${business.slug}">See the website RE IMAGE built for ${escapeHtml(business.name)}</a>.</p>` : ''}<p>Own or manage this business? <a href="/start-with-us.html?service=Marketplace%20Listing">Request an information update</a>.</p></div></section>
   </main>`;
   return shell({ title: `${business.name} | ${business.specialties[0]} in ${business.locationLabel} | RE IMAGE`, description: `${business.shortBio} Find verified location details, specialties, and direct booking or ordering links.`, canonical: `${siteUrl}${profileUrl(business.slug)}`, image: logoAssets[business.slug] || business.image, imageAlt: `${business.name} logo`, schema: profileSchema(business), body, pageClass: 'marketplace-profile' });
 }
