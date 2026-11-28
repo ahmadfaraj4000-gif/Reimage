@@ -1,14 +1,56 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,follow"><title>Checkout | RE IMAGE</title>
-<link rel="icon" href="/assets/reimage-logo-2026-transparent.png"><link rel="stylesheet" href="/checkout.css">
-<script src="/checkout.js" defer></script></head>
-<body><header><a href="/"><img src="/assets/reimage-logo-2026-transparent.png" alt="RE IMAGE home"></a><a href="https://login.reimagebs.com">Client portal ↗</a></header>
-<main><a href="/#pricing">← Back to RE IMAGE</a><section><h1 id="title">Checkout</h1><p id="summary" role="status">Loading offer…</p>
-<form hidden><fieldset hidden><label>Business name<input name="business" maxlength="160" autocomplete="organization"></label>
-<label>Business category<select name="category"></select></label><label>Business website<input name="website" type="url" maxlength="450"></label>
-<label>City or service area<input name="location" maxlength="120"></label>
-<label>Short business description<input name="description" maxlength="450"></label></fieldset>
-<p id="estimate"></p><p id="terms"></p><button type="submit">Continue to Stripe</button></form>
-<p id="feedback" role="status"></p><a id="portal" href="https://login.reimagebs.com" hidden>Open client portal →</a></section></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <title>Checkout | RE IMAGE</title>
+  <link rel="icon" href="/assets/reimage-logo-2026-transparent.png">
+  <link rel="stylesheet" href="styles.css?v=20261017-1">
+  <link rel="stylesheet" href="public-shell.css?v=20261007-2">
+  <link rel="stylesheet" href="/public-typography.css?v=20260914-1">
+  <link rel="stylesheet" href="/checkout.css?v=2">
+  <script src="/public-shell.js" defer></script>
+  <script src="/checkout.js?v=2" defer></script>
+</head>
+<body class="home-page new-blue-home checkout-page">
+  <nav class="navbar" id="navbar" aria-label="Main navigation">
+    <a class="nav-logo new-brand" href="/" aria-label="Homepage">
+      <img src="assets/reimage-logo-2026-transparent.png" alt="RE IMAGE Business Solutions homepage">
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks"><svg aria-hidden="true" fill="none" height="24" viewBox="0 0 24 24" width="24"><rect fill="currentColor" height="2" rx="1" width="24" y="4"></rect><rect fill="currentColor" height="2" rx="1" width="24" y="11"></rect><rect fill="currentColor" height="2" rx="1" width="24" y="18"></rect></svg></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="website-development.html">Systems</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="marketplace.html">Discover</a></li>
+      <li><a href="our-work.html">Portfolio</a></li>
+      <li><details class="nav-more"><summary aria-expanded="false" aria-controls="moreLinks">More</summary><ul class="nav-more-links" id="moreLinks"><li><a href="/growth-foundation.html">Growth Foundation</a></li><li><a href="/full-scale-system.html">Full Scale System</a></li><li><a href="/careers.html">Careers</a></li><li><a href="/market-signals.html">Market Signals</a></li></ul></details></li>
+      <li><a class="nav-cta" href="start-with-us.html">Start With Us</a></li>
+    </ul>
+  </nav>
+  <main class="checkout-layout">
+    <div class="checkout-intro">
+      <a id="back" href="/">← RE IMAGE</a>
+      <h1 id="title">Checkout</h1>
+      <p id="summary" role="status">Loading offer…</p>
+      <a id="portal" class="btn btn-primary" href="https://login.reimagebs.com" hidden>Open client portal</a>
+    </div>
+    <form class="checkout-order" hidden>
+      <fieldset hidden>
+        <legend>Business details</legend>
+        <label>Business name<input name="business" maxlength="160" autocomplete="organization"></label>
+        <label>Category<select name="category"></select></label>
+        <label>Website<input name="website" type="url" maxlength="450"></label>
+        <label>City or service area<input name="location" maxlength="120"></label>
+        <label>Business description<textarea name="description" maxlength="450" rows="2"></textarea></label>
+      </fieldset>
+      <h2>Order summary</h2>
+      <dl id="items"></dl>
+      <dl class="checkout-total"><dt id="total-label"></dt><dd id="total"></dd></dl>
+      <p class="checkout-note">Final tax is based on your address at checkout.</p>
+      <button class="btn btn-primary" type="submit">Continue to Stripe</button>
+      <p id="feedback" role="status"></p>
+    </form>
+  </main>
+</body>
+</html>

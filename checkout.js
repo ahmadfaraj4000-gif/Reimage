@@ -7,8 +7,8 @@ const money = cents => new Intl.NumberFormat('en-US',{style:'currency',currency:
 
 async function loadCheckout() {
   if (params.has('paid')) {
-    get('title').textContent = 'Thank you';
-    get('summary').textContent = 'Once Stripe confirms payment, we’ll email a secure link to track your purchase. Your first stage is Pending approval.';
+    get('title').textContent = 'Check your email';
+    get('summary').textContent = 'After payment confirmation, we’ll send your sign-in link to the email you used at checkout.';
     get('portal').hidden = false;
     return;
   }
@@ -20,10 +20,27 @@ async function loadCheckout() {
   get('title').textContent = offer.title;
   const recurring = offer.monthly || offer.weekly;
   const interval = offer.monthly ? 'month' : 'week';
-  get('summary').textContent = money((offer.once||0)+(recurring||0))+' before tax today'+(recurring ? ' · '+money(recurring)+' every '+interval+' thereafter' : ' · One-time purchase');
-  get('terms').textContent = offer.once && recurring ? 'Today’s payment includes setup and your first '+interval+'.' : '';
-  const estimate=estimates[sku];
-  if(estimate) get('estimate').textContent='Connecticut estimate: '+money(estimate.tax)+' tax · '+money(estimate.total)+' total today. Stripe confirms tax from your address before payment.';
+  const isDiscover = sku.startsWith('discover');
+  const back = get('back');
+  const isProduct = offer.ship;
+  back.href = isDiscover ? '/marketplace.html#discover-plans' : isProduct ? '/products.html' : '/#pricing';
+  back.textContent = isDiscover ? '← Discover plans' : isProduct ? '← Products' : '← Systems';
+  get('summary').textContent = recurring ? 'Renews at '+money(recurring)+' per '+interval+' plus applicable tax.' : 'One-time purchase.';
+  function item(label, cents) {
+    const row = document.createElement('div');
+    const term = document.createElement('dt');
+    const value = document.createElement('dd');
+    term.textContent = label;
+    value.textContent = money(cents);
+    row.append(term, value);
+    get('items').append(row);
+  }
+  if (offer.once) item(recurring ? 'One-time setup' : offer.title, offer.once);
+  if (recurring) item(offer.monthly ? 'First month' : 'First week', recurring);
+  const estimate = estimates[sku];
+  if (estimate) item('Estimated Connecticut tax', estimate.tax);
+  get('total-label').textContent = estimate ? 'Estimated total today' : 'Subtotal today';
+  get('total').textContent = money(estimate?.total ?? ((offer.once || 0) + (recurring || 0)));
   if (sku.startsWith('discover')) {
     if(sku==='discover-first' && !firstAvailable)throw new Error('The first-pick position is currently reserved. Choose a featured or directory listing.');
     const choices=sku==='discover-featured'?categories:allCategories;
@@ -33,7 +50,7 @@ async function loadCheckout() {
     form.elements.category.required=true;
     form.elements.category.add(new Option('Choose a category',''));
     for(const c of choices) form.elements.category.add(new Option(c.name,c.id));
-    get('terms').textContent='Billing starts today. RE IMAGE reviews your business before publishing your listing.';
+    get('summary').textContent += ' Your listing goes live after approval.';
   }
   form.hidden=false;
 }
