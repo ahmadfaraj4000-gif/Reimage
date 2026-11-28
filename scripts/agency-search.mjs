@@ -28,13 +28,14 @@ export const agencyPages = {
     ]
   },
   'products.html': {
-    title: 'Time Station, Custom Business Cards & QR Display Stands | RE IMAGE',
-    description: 'Shop employee Time Stations, customized business cards for $49.99, and QR display stands from $29.99. Add a custom landing page to a QR stand for a $99.99 package.',
+    title: 'Restaurant Menu Screens, QR Stands, Business Cards & Time Stations | RE IMAGE',
+    description: 'Restaurant menu screen design is $499, with an optional $199 photo or video shoot. Explore QR stands, custom business cards, and employee Time Stations.',
     type: 'CollectionPage',
     items: [
       ['Employee Time Station', 'product-title'],
       ['Customized 3D-printed business cards', 'business-card-title'],
-      ['Custom QR display stands', 'qr-stand-title']
+      ['Custom QR display stands', 'qr-stand-title'],
+      ['Restaurant menu screen design', 'menu-screen-title']
     ]
   },
   'discover-plans.html': {

@@ -295,3 +295,5 @@ body.products-page .qr-option-heading h3 { margin: 0 !important; font: 700 1rem/
   .qr-stand-product .business-card-photo { order: 1; justify-self: center; }
   .qr-stand-product .business-card-copy { order: 2; }
 }
+
+.menu-screen-product .business-card-photo img { aspect-ratio: auto; }
