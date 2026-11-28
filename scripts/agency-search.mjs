@@ -2,7 +2,7 @@
 export const agencyPages = {
   'index.html': {
     title: 'Connecticut Web Design & Social Media Marketing Agency | RE IMAGE',
-    description: 'RE IMAGE builds websites and runs social media for Connecticut businesses. Compare web design packages, weekly filming and marketing plans, and local client projects.',
+    description: 'RE IMAGE builds business websites, designs digital menu screens for restaurants, and produces weekly social media content for Connecticut businesses.',
     type: 'WebPage'
   },
   'website-development.html': {

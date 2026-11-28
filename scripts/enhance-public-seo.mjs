@@ -50,8 +50,8 @@ const pages = {
     type: 'Service', serviceType: 'Social media management'
   },
   'our-work.html': {
-    title: 'Connecticut Web Design Portfolio & Business Systems | RE IMAGE',
-    description: 'Explore websites, customer portals, booking tools, estimates, payments, and business systems RE IMAGE built for Connecticut and New York clients.',
+    title: 'Connecticut Web Design, Restaurant Menu Screens & Content Portfolio | RE IMAGE',
+    description: 'Explore restaurant menu screens for Fusion Health Juice Bar and Las Tortas MX, plus business websites, customer portals, and reels created by RE IMAGE.',
     type: 'CollectionPage'
   },
   'careers.html': {
@@ -85,7 +85,7 @@ const organization = {
     { '@type': 'AdministrativeArea', name: 'Greater Hartford' },
     { '@type': 'State', name: 'Connecticut' }
   ],
-  knowsAbout: ['Connecticut website development', 'Social media marketing', 'On-site video production', 'Business operating systems', 'Client portals', 'AI receptionists', 'Workflow automation', 'Local business discovery']
+  knowsAbout: ['Connecticut website development', 'Social media marketing', 'On-site video production', 'Business operating systems', 'Client portals', 'Restaurant digital menu screen design', 'AI receptionists', 'Workflow automation', 'Local business discovery']
 };
 
 function escapeAttribute(value) {
