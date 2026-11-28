@@ -129,8 +129,8 @@ function navigation(active = 'marketplace') {
       <li><a href="/products.html">Products</a></li>
       <li><a href="/marketplace.html"${active === 'marketplace' ? ' class="active" aria-current="page"' : ''}>Discover</a></li>
       <li><a href="/our-work.html">Portfolio</a></li>
+      <li><a href="https://login.reimagebs.com/">Client Login</a></li>
       <li><details class="nav-more"><summary aria-expanded="false" aria-controls="moreLinks">More</summary><ul class="nav-more-links" id="moreLinks"><li><a href="/careers.html">Careers</a></li><li><a href="/market-signals.html">Market Signals</a></li></ul></details></li>
-      <li><a class="nav-login" href="https://login.reimagebs.com/">Client Login</a></li>
       <li><a class="nav-cta" href="/start-with-us.html">Start With Us</a></li>
     </ul>
   </nav>`;
@@ -184,7 +184,7 @@ function head({ title, description, canonical, image = `${siteUrl}/assets/reimag
   <meta name="twitter:description" content="${escapeHtml(description)}">
   <meta name="twitter:image" content="${absoluteImage}">
   <meta name="twitter:image:alt" content="${escapeHtml(imageAlt)}">
-  <link rel="stylesheet" href="/public-shell.css?v=20261007-2">
+  <link rel="stylesheet" href="/public-shell.css?v=20261128-1">
   <link rel="stylesheet" href="/marketplace.css?v=20261116-hero-logo">
   ${schema.map((item) => `<script type="application/ld+json">${escapeJson(item)}</script>`).join('\n  ')}
   <link rel="stylesheet" href="/public-typography.css?v=20260914-1">
@@ -333,6 +333,10 @@ function generateHub() {
       ordered.splice(ordered.indexOf('las-tortas-mx'), 1);
       ordered.splice(ordered.indexOf('jam-roc'), 0, 'las-tortas-mx');
     }
+    if (directory && ordered.includes('jam-roc') && ordered.includes('mi-buen-pastor-mexican-fusion')) {
+      ordered.splice(ordered.indexOf('jam-roc'), 1);
+      ordered.splice(ordered.indexOf('mi-buen-pastor-mexican-fusion') + 1, 0, 'jam-roc');
+    }
     return ordered.map(slug => businessMap.get(slug));
   }
 
@@ -398,6 +402,10 @@ function generateHub() {
 
 function generateCategory(category) {
   const businesses = data.businesses.filter((business) => business.categories.includes(category.slug)).sort((a, b) => a.regionRank - b.regionRank || a.name.localeCompare(b.name));
+  if (category.slug === 'restaurants-drinks') {
+    const last = ['mi-buen-pastor-mexican-fusion', 'jam-roc'];
+    businesses.sort((a, b) => last.indexOf(a.slug) - last.indexOf(b.slug));
+  }
   const featured = businessMap.get(category.featured);
   const categoryLocation = businesses.some((business) => business.regionRank < 4) ? 'in Central Connecticut' : 'beyond Central Connecticut';
   const topic = topicFor(category);
@@ -628,7 +636,7 @@ function updateHomepageBanner() {
     .map(business => ({ name: business.name, url: profileUrl(business.slug) }));
   // Keep this portfolio client until it also has a Discover profile.
   if (!businessMap.has('da-candy-shop') && !clients.some(client => client.name.toLowerCase() === 'da candy shop')) {
-    clients.push({ name: 'Da Candy Shop', url: '/our-work.html#websites' });
+    clients.push({ name: 'Da Candy Shop', url: 'https://dacandyshopllc.com/' });
   }
   function track(duplicate) {
     const items = clients.map(client =>

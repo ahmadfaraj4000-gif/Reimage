@@ -405,3 +405,73 @@ body.home-page .marketplace-home-copy > div a.marketplace-home-primary { backgro
 }
 
 body nav#navbar .nav-links a.nav-login { border: 1px solid var(--shell-blue) !important; color: var(--shell-blue) !important; }
+
+/* Public form controls share one treatment and retain native form behavior. */
+body main select:is(#categoryFilter, #locationFilter, #menu-example, #serviceChoice, [name="category"]) {
+  appearance: none;
+  min-height: 50px;
+  min-width: min(100%, 13rem);
+  max-width: 100%;
+  padding: 12px 42px 12px 16px !important;
+  border: 1px solid #afc3d8 !important;
+  border-radius: 14px !important;
+  background: #f8fbff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%232e587f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 15px center / 16px no-repeat !important;
+  color: #132c45 !important;
+  font: 600 1rem/1.4 var(--site-font-apple, system-ui) !important;
+  cursor: pointer;
+}
+body main select:focus-visible {
+  outline: 3px solid #82b8ed !important;
+  outline-offset: 2px;
+}
+body main select option { background: white; color: #132c45; }
+@supports (appearance: base-select) {
+  body main select:is(#categoryFilter, #locationFilter, #menu-example, #serviceChoice, [name="category"]),
+  body main select::picker(select) { appearance: base-select; }
+  body main select::picker-icon { display: none; }
+  body main select::picker(select) {
+    margin-block: 5px;
+    max-height: min(50dvh, 25rem);
+    padding: 6px;
+    border: 1px solid #c2d2e1;
+    border-radius: 14px;
+    background: white;
+    box-shadow: 0 12px 32px rgba(7,20,38,.14);
+    font: 500 1rem/1.4 var(--site-font-apple, system-ui);
+  }
+  body main select option { min-height: 44px; padding: 10px 14px; border-radius: 8px; }
+  body main select option:is(:checked, :focus-visible, :hover) { background: #eaf3fc; color: #095498; }
+}
+
+body nav#navbar .nav-more-links a,
+body nav#navbar .services-menu a { min-height: 44px !important; font-size: .9rem !important; }
+body .services-menu { padding: 8px; border-radius: 14px; background: #fff; box-shadow: 0 12px 32px rgba(7,20,38,.12); }
+body :is(.agency-faq, .method-notes) details {
+  margin-block: 8px;
+  padding-inline: 16px;
+  border: 1px solid #d7e2ed;
+  border-radius: 14px;
+  background: #f8fbff;
+}
+body :is(.agency-faq, .method-notes) summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding-block: 12px;
+  color: #173652;
+  list-style: none;
+}
+body :is(.agency-faq, .method-notes) summary::-webkit-details-marker { display: none; }
+body :is(.agency-faq, .method-notes) summary::after {
+  content: '';
+  flex: 0 0 8px;
+  height: 8px;
+  border: solid #316a9d;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+body :is(.agency-faq, .method-notes) details[open] summary::after { transform: rotate(225deg); }
+
+.directory-filters .filter-select::after { display: none; }

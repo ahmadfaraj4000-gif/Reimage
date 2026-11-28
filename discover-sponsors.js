@@ -30,7 +30,7 @@
     const existing=new Set([...grid.querySelectorAll('[data-slug]')].map(el=>el.dataset.slug));
     for(const item of paid){
       if(!existing.has(item.business_slug||item.listing_id)){
-        const listing=card(item,false);if(listing)grid.append(listing);
+        const listing=card(item,false);if(listing)grid.insertBefore(listing,grid.querySelector('[data-slug="mi-buen-pastor-mexican-fusion"]'));
         existing.add(item.business_slug||item.listing_id);
       }
       const slug=item.business_slug||item.listing_id;

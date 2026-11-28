@@ -130,7 +130,7 @@ for (const file of publicPageFiles) {
   if (!/id=["']reimage-seo-schema["']/.test(html)) errors.push(`${file}: missing site entity schema`);
   if (!/name=["']twitter:title["']/.test(html) || !/name=["']twitter:image["']/.test(html)) errors.push(`${file}: incomplete social metadata`);
   if (/name=["']keywords["']/i.test(html)) errors.push(`${file}: obsolete meta keywords tag should not be present`);
-  if (!html.includes('public-shell.css?v=20261007-2')) errors.push(`${file}: missing canonical public navigation styles`);
+  if (!html.includes('public-shell.css?v=20261128-1')) errors.push(`${file}: missing canonical public navigation styles`);
   if (!html.includes('public-shell.js?v=20261007-3')) errors.push(`${file}: missing canonical public navigation controller`);
   if (!html.includes('aria-controls="navLinks"')) errors.push(`${file}: missing canonical mobile menu button`);
   for (const image of html.matchAll(/<img\s+[^>]*>/gi)) if (!/\balt=["'][^"']*["']/i.test(image[0])) errors.push(`${file}: image missing alt attribute`);
