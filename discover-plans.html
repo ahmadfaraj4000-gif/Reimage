@@ -5,16 +5,16 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
   <title>Discover Memberships | RE IMAGE</title>
   <link href="assets/reimage-logo-2026-transparent.png" rel="icon" />
-  <link href="styles.css?v=20261005-1" rel="stylesheet" />
+  <link href="styles.css?v=discover-tabs-1" rel="stylesheet" />
   <link href="public-system.css?v=20260903-8" rel="stylesheet">
 <link href="public-shell.css?v=20261007-2" rel="stylesheet">
 <link rel="stylesheet" href="/public-typography.css?v=20260914-1">
 
-<link rel="stylesheet" href="/marketing.css">
+
 <meta name="description" content="Compare monthly directory, featured, and first-pick placements for Central Connecticut businesses on Discover.">
 <link rel="canonical" href="https://reimagebs.com/discover-plans.html">
 </head>
-<body class="service-page systems-page public-unified marketing-page discover-plans-page">
+<body class="service-page systems-page public-unified discover-plans-page">
   <nav class="navbar" id="navbar">
     <a class="nav-logo" href="index.html#home">
       <img alt="RE IMAGE Business Solutions logo" src="assets/reimage-logo-2026-transparent.png" />
@@ -32,13 +32,62 @@
   <main><section class="section systems-catalog"><div class="wrap">
     <div class="section-head"><a href="/marketplace.html">← Discover</a><h1>Get featured on Discover</h1>
     <p>Choose where your business appears. We review submissions and publish approved listings within 24 hours.</p></div>
-    <div class="bundle-selector marketing-plans discover-options">
-      <article class="bundle-panel"><div class="bundle-summary"><h2>Directory listing</h2><div class="bundle-price"><strong>$4.99</strong><span>/ month</span></div><p>Appear in the searchable business directory with your category, location, description, and website link.</p></div>
-        <div class="plan-actions"><a class="bundle-primary" href="/checkout.html?offer=discover">Choose directory listing</a></div></article>
-      <article class="bundle-panel"><div class="bundle-summary"><h2>Featured placement</h2><div class="bundle-price"><strong>$14.99</strong><span>/ month</span></div><p>Get a directory listing and a sponsored spot in the featured list. Choose an available business category at checkout.</p></div>
-        <div class="plan-actions"><a class="bundle-primary" href="/checkout.html?offer=discover-featured">Choose featured placement</a></div></article>
-      <article class="bundle-panel"><div class="bundle-summary"><h2>First pick</h2><div class="bundle-price"><strong>$29.99</strong><span>/ month</span></div><p>Get a directory listing and the first spot in the featured list, ahead of all other featured businesses. One position is available at a time.</p></div>
-        <div class="plan-actions"><a class="bundle-primary" href="/checkout.html?offer=discover-first">Choose first pick</a></div></article>
+    <div class="bundle-selector" data-bundle-selector>
+      <div class="bundle-tabs" role="tablist" aria-label="Discover memberships">
+        <button type="button" role="tab" id="tab-discover" aria-controls="plan-discover" aria-selected="true" tabindex="0"><span>Directory</span><small>$4.99</small></button>
+        <button type="button" role="tab" id="tab-discover-featured" aria-controls="plan-discover-featured" aria-selected="false" tabindex="-1"><span>Featured</span><small>$14.99</small></button>
+        <button type="button" role="tab" id="tab-discover-first" aria-controls="plan-discover-first" aria-selected="false" tabindex="-1"><span>First pick</span><small>$29.99</small></button>
+      </div>
+      <div class="bundle-stage">
+        <article class="bundle-panel" role="tabpanel" id="plan-discover" aria-labelledby="tab-discover">
+          <div class="bundle-summary"><h2>Directory listing</h2><p>List your business in its category so visitors can find your description, location, and website.</p>
+            <div class="bundle-price"><strong>$4.99</strong><span>/ month</span></div>
+            <a class="bundle-primary" href="/checkout.html?offer=discover">Choose directory listing</a>
+          </div>
+          <div class="bundle-capabilities"><h3>What’s included</h3>
+            <ul>
+              <li class="is-included">Searchable business listing</li>
+              <li class="is-included">Business description and location</li>
+              <li class="is-included">Link to your website</li>
+              <li class="is-unavailable"><span class="plan-sr-only">Not included: </span>Placement in the featured list</li>
+              <li class="is-unavailable"><span class="plan-sr-only">Not included: </span>First position in the featured list</li>
+            </ul>
+            <div class="bundle-upgrade"><span>Next tier</span><button type="button" data-next-bundle="1">Compare Featured →</button></div>
+          </div>
+        </article>
+        <article class="bundle-panel" role="tabpanel" id="plan-discover-featured" aria-labelledby="tab-discover-featured" hidden>
+          <div class="bundle-summary"><h2>Featured placement</h2><p>Appear in the featured list as well as the directory. Choose an available business category at checkout.</p>
+            <div class="bundle-price"><strong>$14.99</strong><span>/ month</span></div>
+            <a class="bundle-primary" href="/checkout.html?offer=discover-featured">Choose featured placement</a>
+          </div>
+          <div class="bundle-capabilities"><h3>What’s included</h3>
+            <ul>
+              <li class="is-included">Searchable business listing</li>
+              <li class="is-included">Business description and location</li>
+              <li class="is-included">Link to your website</li>
+              <li class="is-included">Placement in the featured list</li>
+              <li class="is-unavailable"><span class="plan-sr-only">Not included: </span>First position in the featured list</li>
+            </ul>
+            <div class="bundle-upgrade"><span>Next tier</span><button type="button" data-next-bundle="2">Compare First pick →</button></div>
+          </div>
+        </article>
+        <article class="bundle-panel" role="tabpanel" id="plan-discover-first" aria-labelledby="tab-discover-first" hidden>
+          <div class="bundle-summary"><h2>First pick</h2><p>Take the first spot in the featured list. Only one business can hold this position at a time.</p>
+            <div class="bundle-price"><strong>$29.99</strong><span>/ month</span></div>
+            <a class="bundle-primary" href="/checkout.html?offer=discover-first">Choose first pick</a>
+          </div>
+          <div class="bundle-capabilities"><h3>What’s included</h3>
+            <ul>
+              <li class="is-included">Searchable business listing</li>
+              <li class="is-included">Business description and location</li>
+              <li class="is-included">Link to your website</li>
+              <li class="is-included">Placement in the featured list</li>
+              <li class="is-included">First position in the featured list</li>
+            </ul>
+          </div>
+        </article>
+      </div>
     </div><p class="renewal-note">Memberships renew monthly. Manage your subscription in the client portal.</p></div></section></main>
+  <script src="/bundle-selector.js" defer></script>
   <script src="public-shell.js?v=20261007-3" defer></script>
 </body></html>

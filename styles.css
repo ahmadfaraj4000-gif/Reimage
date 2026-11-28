@@ -6204,3 +6204,9 @@ body:not(#reimage-systems-lock).systems-page .systems-catalog .bundle-selector {
 .system-example a {color:#076fd9}
 .system-example img {width:100%;height:auto;display:block;border:1px solid #dfe5ec;border-radius:16px}
 @media(max-width:760px){.system-example{grid-template-columns:1fr}}
+
+body.discover-plans-page .bundle-tabs {grid-template-columns:repeat(3,minmax(0,1fr));max-width:620px}
+body.discover-plans-page .bundle-summary h2 {font-size:clamp(1.75rem,3.5vw,3rem)!important;line-height:1.12!important}
+body.discover-plans-page .bundle-panel {min-height:0}
+body.discover-plans-page .renewal-note {margin:24px auto 0;max-width:1080px;color:#48596d}
+.discover-plans-page .plan-sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
