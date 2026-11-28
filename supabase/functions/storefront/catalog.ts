@@ -2,7 +2,7 @@ const project = ["Pending approval", "Approved", "Onboarding", "In production", 
 const physical = ["Pending approval", "Approved", "Preparing", "Ready for delivery", "Delivered"];
 export type Offer = { title: string; once?: number; monthly?: number; weekly?: number; stages: string[]; ship?: boolean };
 export const offers: Record<string, Offer> = {
-  foundation: { title: "Foundation", once: 99900, monthly: 7999, stages: project },
+  foundation: { title: "Foundation", once: 99900, monthly: 4999, stages: project },
   "business-hub": { title: "Business Hub", once: 189900, monthly: 12900, stages: project },
   operations: { title: "Operations", once: 269900, monthly: 15900, stages: project },
   "time-station": { title: "Time Station", once: 29900, monthly: 1499, stages: physical, ship: true },
