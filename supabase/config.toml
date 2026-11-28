@@ -20,3 +20,7 @@ verify_jwt = false
 
 [functions.storefront-email]
 verify_jwt = false
+
+[functions.start-request-push]
+# The database scheduler authenticates with the private worker credential.
+verify_jwt = false
