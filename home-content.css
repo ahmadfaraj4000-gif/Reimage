@@ -1,3 +1,5 @@
+body.home-page.new-blue-home { background: #fff !important; }
+
 .weekly-content {
   width: min(1180px, calc(100% - 40px));
   margin: 0 auto;
