@@ -133,13 +133,19 @@ URL: https://reimagebs.com/marketplace/categories/private-transportation/
 Find a private-transportation provider serving New York’s Capital Region. Explore airport, corporate, event, and long-distance ride options, then request availability for your route and date. This listing is outside Central Connecticut and is labeled accordingly.
 Topics: private chauffeur New York Capital Region, airport transportation, corporate car service, private event transportation
 
+### Specialty Retail
+
+URL: https://reimagebs.com/marketplace/categories/specialty-retail/
+Find independent specialty shops in Hartford and check store details before visiting.
+Topics: Specialty Retail
+
 ## Location guides
 
 ### Hartford, CT Local Businesses
 
 URL: https://reimagebs.com/marketplace/locations/hartford/
 Explore Hartford restaurants, juice bars, hair braiding, car audio, printing, property services, and community organizations. Check each profile for its storefront or service area.
-Listed businesses: Munroe’s Tire Service LLC, Comma Vintage, Tuff Cuts Barbershop, Blue Hills Cafe, Action Audio, Las Tortas MX, Jam Roc Restaurant & Lounge, Fusion Health Juice Bar, 881 Grab & Go, The Patio, Lunch Box, Mi Buen Pastor Mexican Fusion, Lorie’s African Hair Braiding, Living Word Imprints, Andaleeb Enterprises, The Anchor Collective
+Listed businesses: Munroe’s Tire Service LLC, Comma Vintage, Tuff Cuts Barbershop, Blue Hills Cafe, Action Audio, Las Tortas MX, Jam Roc Restaurant & Lounge, Fusion Health Juice Bar, 881 Grab & Go, The Patio, Lunch Box, Mi Buen Pastor Mexican Fusion, Lorie’s African Hair Braiding, Living Word Imprints, Andaleeb Enterprises, The Anchor Collective, Da Candy Shop
 
 ### West Hartford, CT Local Businesses
 
@@ -218,14 +224,14 @@ Listed businesses: Amanah Medical Care, CR8 Autos, Empire Elite Rides
 ## Bethaney B. Brenner, DMD LLC
 
 - RE IMAGE profile: https://reimagebs.com/marketplace/businesses/bethaney-brenner-dmd/
-- Official website: https://theburlingtondentist.com/
+- Official website: https://reimage-demo.github.io/burlington-dentist/
 - Category: Medical & Healthcare
 - Location or service area: 8 Milford Street, Burlington, CT 06013
 - Specialties: General dentistry, Restorative dentistry, Cosmetic dentistry
 - Summary: Dr. Bethaney Brenner’s Burlington dental office offers routine exams and cleanings, crowns, and cosmetic dental care on Milford Street.
 - Profile guide: Dr. Bethaney B. Brenner established her Burlington practice in 1980. Today the office at 8 Milford Street provides general, restorative and cosmetic dentistry. The practice also lists consultations for jaw-joint concerns and sleep-related dental care. When requesting an appointment, tell the office whether you need routine care, a restorative consultation or a visit about a specific concern so staff can direct the inquiry.
 - Sources: https://theburlingtondentist.com/bethaney-b-brenner-dmd/, https://theburlingtondentist.com/
-- Primary action: Visit dental practice — https://theburlingtondentist.com/
+- Primary action: Visit dental practice — https://reimage-demo.github.io/burlington-dentist/
 - Information last verified: 2026-11-05
 
 ## Comma Vintage
@@ -539,3 +545,14 @@ Listed businesses: Amanah Medical Care, CR8 Autos, Empire Elite Rides
 - Sources: https://theanchorllc.com/about.html, https://theanchorllc.com/
 - Primary action: Explore Programs & Events — https://theanchorllc.com/
 - Information last verified: 2026-09-04
+
+## Da Candy Shop
+
+- RE IMAGE profile: https://reimagebs.com/marketplace/businesses/da-candy-shop/
+- Official website: https://dacandyshopllc.com/
+- Category: Specialty Retail
+- Location or service area: 1120 Albany Ave, Hartford, CT 06112
+- Specialties: Cannabis flower, In-store pickup
+- Summary: A neighborhood cannabis flower shop for adults 21 and older on Albany Avenue in Hartford.
+- Primary action: Visit website (21+) — https://dacandyshopllc.com/
+- Information last verified: 2026-11-30

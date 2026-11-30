@@ -198,6 +198,16 @@
       ],
       "guide": "Find a private-transportation provider serving New York’s Capital Region. Explore airport, corporate, event, and long-distance ride options, then request availability for your route and date. This listing is outside Central Connecticut and is labeled accordingly.",
       "url": "https://reimagebs.com/marketplace/categories/private-transportation/"
+    },
+    {
+      "slug": "specialty-retail",
+      "name": "Specialty Retail",
+      "description": "Find independent specialty shops in Hartford and check store details before visiting.",
+      "topics": [
+        "Specialty Retail"
+      ],
+      "guide": "Find independent specialty shops in Hartford and check store details before visiting.",
+      "url": "https://reimagebs.com/marketplace/categories/specialty-retail/"
     }
   ],
   "locations": [
@@ -223,7 +233,8 @@
         "https://reimagebs.com/marketplace/businesses/lories-african-hair-braiding/",
         "https://reimagebs.com/marketplace/businesses/living-word-imprints/",
         "https://reimagebs.com/marketplace/businesses/andaleeb-enterprises/",
-        "https://reimagebs.com/marketplace/businesses/the-anchor-collective/"
+        "https://reimagebs.com/marketplace/businesses/the-anchor-collective/",
+        "https://reimagebs.com/marketplace/businesses/da-candy-shop/"
       ]
     },
     {
@@ -372,7 +383,7 @@
     {
       "name": "Bethaney B. Brenner, DMD LLC",
       "profile": "https://reimagebs.com/marketplace/businesses/bethaney-brenner-dmd/",
-      "officialWebsite": "https://theburlingtondentist.com/",
+      "officialWebsite": "https://reimage-demo.github.io/burlington-dentist/",
       "category": [
         "Medical & Healthcare"
       ],
@@ -385,7 +396,7 @@
       "description": "Dr. Bethaney Brenner’s Burlington dental office offers routine exams and cleanings, crowns, and cosmetic dental care on Milford Street.",
       "primaryAction": {
         "label": "Visit dental practice",
-        "url": "https://theburlingtondentist.com/"
+        "url": "https://reimage-demo.github.io/burlington-dentist/"
       },
       "informationLastVerified": "2026-11-05"
     },
@@ -873,6 +884,25 @@
         "url": "https://theanchorllc.com/"
       },
       "informationLastVerified": "2026-09-04"
+    },
+    {
+      "name": "Da Candy Shop",
+      "profile": "https://reimagebs.com/marketplace/businesses/da-candy-shop/",
+      "officialWebsite": "https://dacandyshopllc.com/",
+      "category": [
+        "Specialty Retail"
+      ],
+      "location": "1120 Albany Ave, Hartford, CT 06112",
+      "specialties": [
+        "Cannabis flower",
+        "In-store pickup"
+      ],
+      "description": "A neighborhood cannabis flower shop for adults 21 and older on Albany Avenue in Hartford.",
+      "primaryAction": {
+        "label": "Visit website (21+)",
+        "url": "https://dacandyshopllc.com/"
+      },
+      "informationLastVerified": "2026-11-30"
     }
   ]
 }

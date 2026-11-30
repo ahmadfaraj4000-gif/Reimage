@@ -69,6 +69,7 @@ function browseGuides() {
 }
 
 const logoAssets = {
+  'da-candy-shop': 'assets/marketplace/logos/da-candy-shop.webp',
   'munroes-tire-service': 'assets/marketplace/logos/munroes-tire-service.png',
   'vendetta': 'assets/marketplace/logos/vendetta-wordmark-pink.svg',
   'bethaney-brenner-dmd': 'assets/marketplace/logos/bethaney-brenner-dmd-black.webp',
@@ -731,10 +732,6 @@ function updateHomepageBanner() {
   const clients = data.businesses
     .filter(business => business.slug !== 'jam-roc')
     .map(business => ({ name: business.name, url: profileUrl(business.slug) }));
-  // Keep this portfolio client until it also has a Discover profile.
-  if (!businessMap.has('da-candy-shop') && !clients.some(client => client.name.toLowerCase() === 'da candy shop')) {
-    clients.push({ name: 'Da Candy Shop', url: 'https://dacandyshopllc.com/' });
-  }
   function track(duplicate) {
     const items = clients.map(client =>
       `            <li><a href="${escapeHtml(client.url)}"${duplicate ? ' tabindex="-1"' : ''}>${escapeHtml(client.name)}</a></li>`

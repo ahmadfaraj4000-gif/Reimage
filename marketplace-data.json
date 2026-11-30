@@ -98,6 +98,13 @@
       "shortName": "Private Rides",
       "description": "Private chauffeur service for airports, corporate travel, events, and long-distance trips.",
       "featured": "empire-elite-rides"
+    },
+    {
+      "slug": "specialty-retail",
+      "name": "Specialty Retail",
+      "shortName": "Specialty Retail",
+      "description": "Find independent specialty shops in Hartford and check store details before visiting.",
+      "featured": "da-candy-shop"
     }
   ],
   "businesses": [
@@ -1536,6 +1543,53 @@
         [
           "Where can I find current programs?",
           "Visit the official website for current programs, events, and online resources."
+        ]
+      ]
+    },
+    {
+      "slug": "da-candy-shop",
+      "name": "Da Candy Shop",
+      "verifiedAt": "2026-11-30",
+      "categories": [
+        "specialty-retail"
+      ],
+      "locationKey": "hartford",
+      "locations": [
+        "hartford"
+      ],
+      "locationLabel": "Hartford",
+      "regionRank": 1,
+      "address": {
+        "street": "1120 Albany Ave",
+        "city": "Hartford",
+        "state": "CT",
+        "postalCode": "06112"
+      },
+      "website": "https://dacandyshopllc.com/",
+      "ctaLabel": "Visit website (21+)",
+      "ctaUrl": "https://dacandyshopllc.com/",
+      "image": "assets/marketplace/logos/da-candy-shop.webp",
+      "imageAlt": "Da Candy Shop logo",
+      "schemaType": "Store",
+      "specialties": [
+        "Cannabis flower",
+        "In-store pickup"
+      ],
+      "tags": [
+        "Albany Avenue",
+        "Hartford",
+        "21+"
+      ],
+      "shortBio": "A neighborhood cannabis flower shop for adults 21 and older on Albany Avenue in Hartford.",
+      "longBio": "Da Candy Shop is at 1120 Albany Ave in Hartford. Adults 21 and older can check the shop’s website for its current flower menu, pickup information and hours.",
+      "faq": [
+        [
+          "Where is Da Candy Shop?",
+          "The shop is at 1120 Albany Ave, Hartford, CT 06112."
+        ],
+        [
+          "Who can visit?",
+          "Da Candy Shop is for adults age 21 and older."
         ]
       ]
     }

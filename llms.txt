@@ -43,6 +43,7 @@
 - [Real Estate & Rentals](https://reimagebs.com/marketplace/categories/real-estate-rentals/): Residential and commercial rentals, property management, and Hartford-area development.
 - [Community & Family](https://reimagebs.com/marketplace/categories/community-family/): Mentorship, gatherings, resources, and support designed to strengthen families and communities.
 - [Private Transportation](https://reimagebs.com/marketplace/categories/private-transportation/): Private chauffeur service for airports, corporate travel, events, and long-distance trips.
+- [Specialty Retail](https://reimagebs.com/marketplace/categories/specialty-retail/): Find independent specialty shops in Hartford and check store details before visiting.
 
 ## Location guides
 
