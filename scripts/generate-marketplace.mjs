@@ -344,7 +344,8 @@ function generateHub() {
     for (const [first, second] of [
       ['fish-n-tingz', 'fusion-health-juice-bar'],
       ['action-audio', 'lories-african-hair-braiding'],
-      ['dr-frank-aieta', 'techniq-skin-beauty']
+      ['dr-frank-aieta', 'techniq-skin-beauty'],
+      ['andaleeb-enterprises', 'dr-frank-aieta']
     ]) {
       const firstIndex = ordered.indexOf(first);
       const secondIndex = ordered.indexOf(second);
@@ -356,9 +357,14 @@ function generateHub() {
       ordered.splice(ordered.indexOf('vendetta'), 1);
       ordered.splice(ordered.indexOf('jam-roc'), 0, 'vendetta');
     }
-    if (ordered.includes('las-tortas-mx') && ordered.includes('jam-roc')) {
-      ordered.splice(ordered.indexOf('las-tortas-mx'), 1);
-      ordered.splice(ordered.indexOf('jam-roc'), 0, 'las-tortas-mx');
+    for (const [listing, nextListing] of [
+      ['da-candy-shop', 'fusion-health-juice-bar'],
+      ['las-tortas-mx', 'mi-buen-pastor-mexican-fusion']
+    ]) {
+      if (ordered.includes(listing) && ordered.includes(nextListing)) {
+        ordered.splice(ordered.indexOf(listing), 1);
+        ordered.splice(ordered.indexOf(nextListing), 0, listing);
+      }
     }
     if (directory && ordered.includes('jam-roc') && ordered.includes('mi-buen-pastor-mexican-fusion')) {
       ordered.splice(ordered.indexOf('jam-roc'), 1);
