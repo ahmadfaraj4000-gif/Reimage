@@ -98,6 +98,7 @@ const snapshot = {
 const repositoryCatalog = JSON.parse(fs.readFileSync(path.join(root, 'marketplace-data.json'), 'utf8'));
 // Migrate known previous destinations while preserving future CMS edits.
 const previousDestinations = {
+  'bethaney-brenner-dmd': /^https?:\/\/(?:www\.)?theburlingtondentist\.com\/?$/i,
   'action-audio': /^https?:\/\/(?:reimage-demo\.github\.io\/action-audio(?:\/|$))/i,
   'tuff-cuts': /^https?:\/\/reimage-demo\.github\.io\/tuff-cuts?(?:\/|$)/i
 };
