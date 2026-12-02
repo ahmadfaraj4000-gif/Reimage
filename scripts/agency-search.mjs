@@ -35,13 +35,13 @@ export const agencyPages = {
     type: 'WebPage'
   },
   'food-truck-websites.html': {
-    title: "Website design for food trucks and catering | Reimage",
-    description: "Explore the Lunch Box food truck website, where guests can find the truck, browse food and catering menus, and start an online order.",
+    title: "Food Truck POS & Online Ordering in Connecticut | Reimage",
+    description: "See the Lunch Box food truck POS with Square Reader, online pickup orders, a shared kitchen board, staff-published stops, and live order status.",
     type: 'WebPage'
   },
   'auto-shop-estimate-systems.html': {
     title: "Online estimate systems for Connecticut auto shops | Reimage",
-    description: "Compare Car Craft’s photo estimate intake with Action Audio’s installation requests and vehicle updates. See how the website supports the shop’s next step.",
+    description: "Compare Car Craft’s photo estimate form, automated email replies and staff phone alerts with Action Audio’s installation requests and vehicle status lookup.",
     type: 'WebPage'
   },
   'rental-fleet-portals.html': {
@@ -61,7 +61,7 @@ export const agencyPages = {
   },
   'car-craft-website.html': {
     title: 'Auto Body Shop Website Design in West Hartford | Car Craft Case Study',
-    description: 'See the photo estimate form and lead dashboard Reimage built for Car Craft Auto Body & Towing in West Hartford, Connecticut.',
+    description: 'See how Car Craft collects damage photos, emails drivers an automatic confirmation, alerts shop phones, and sends repair estimates from the lead dashboard.',
     type: 'WebPage'
   },
   'rentmect-booking-website.html': {
