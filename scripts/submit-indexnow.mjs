@@ -9,7 +9,7 @@ const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 const urlList = [...sitemap.matchAll(/<loc>(https:\/\/reimagebs\.com\/[^<]*)<\/loc>/g)]
   .map((match) => match[1].replace(/&amp;/g, '&'));
 
-if (!urlList.length) throw new Error('No canonical RE IMAGE URLs found in sitemap.xml.');
+if (!urlList.length) throw new Error('No canonical Reimage URLs found in sitemap.xml.');
 
 if (process.env.INDEXNOW_DRY_RUN === '1') {
   console.log(`Validated an IndexNow payload containing ${urlList.length} canonical URLs.`);

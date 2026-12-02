@@ -37,12 +37,18 @@
       if(item.tier!=='discover' && !shown.has(slug)){
         const listing=card(item,true);
         if(listing){
-          rail.querySelectorAll('[data-slug]').forEach(el=>{if(el.dataset.slug===slug)el.remove();});
-          featured.append(listing);shown.add(slug);
+          const existingPick=[...rail.children].find(el=>el.dataset.slug===slug);
+          if(existingPick){
+            existingPick.dataset.paidListing='true';
+            const disclosure=document.createElement('span');
+            disclosure.textContent=item.tier==='system-feature'?' · System client':' · Sponsored';
+            existingPick.querySelector('.business-card__meta').append(disclosure);
+          }else featured.append(listing);
+          shown.add(slug);
         }
       }
     }
-    rail.prepend(featured);
+    rail.insertBefore(featured,rail.querySelector('[data-slug="vendetta"]'));
     document.dispatchEvent(new Event('discover-listings-loaded'));
   }catch{/* The static directory works independently of membership availability. */}
 })();

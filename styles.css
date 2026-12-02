@@ -54,7 +54,7 @@
   transition: all 0.3s;
 }
 
-/* ===== 2026 RE IMAGE electric-blue marketing system ===== */
+/* ===== 2026 Reimage electric-blue marketing system ===== */
 :root{
   --brand-blue:#0877e8;
   --brand-blue-dark:#0348bf;
@@ -1829,7 +1829,7 @@
 
 
 /* =====================================================
-   RE IMAGE UNIFIED LUXURY OVERRIDES
+   Reimage UNIFIED LUXURY OVERRIDES
    Shared visual system for all frontend pages.
    ===================================================== */
 :root{
@@ -2782,7 +2782,7 @@ main > .section:has(.section-head) .section-head p {
     max-width: 520px;
   }
 }
-/* ===== RE IMAGE ADVANCED HERO EFFECTS ===== */
+/* ===== Reimage ADVANCED HERO EFFECTS ===== */
 
 .hero {
   position: relative;

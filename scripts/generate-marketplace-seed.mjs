@@ -87,7 +87,7 @@ begin
       insert into public.marketplace_feature_slots (
         category_id, business_id, placement_type, public_label, status, starts_at, ends_at, internal_notes
       ) values (
-        category_uuid, business_uuid, 'editorial', 'RE IMAGE Pick', 'active',
+        category_uuid, business_uuid, 'editorial', 'Reimage Pick', 'active',
         '2026-09-01T00:00:00-04:00', '2030-01-01T00:00:00-05:00', 'Initial marketplace launch placement'
       );
     end if;

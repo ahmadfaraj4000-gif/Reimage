@@ -1,29 +1,29 @@
-# RE IMAGE Business Solutions
+# Reimage Business Solutions
 
-> Hartford-based website development and social media marketing agency serving Connecticut businesses. RE IMAGE also publishes the Central Connecticut Discover directory.
+> Hartford-based website development and social media marketing agency serving Connecticut businesses. Reimage also publishes the Central Connecticut Discover directory.
 
 ## Agency services and products
 
 - [Connecticut Web Design & Website Development Packages](https://reimagebs.com/website-development.html): Compare Foundation, Business Hub, Operations, and Enterprise websites. See setup and monthly pricing, customer portals, and Connecticut projects from Munroe’s to RentMeCT.
-- [Connecticut Social Media Marketing & Weekly Content Packages](https://reimagebs.com/marketing.html): Compare weekly social media marketing from $399. RE IMAGE scripts, films, edits, and posts for Connecticut businesses, with a website included in each package.
-- [Digital menu board design for Connecticut restaurants](https://reimagebs.com/restaurant-menu-screens.html): See how RE IMAGE organized digital menu screens for Fusion Health Juice Bar and Las Tortas MX, from drink categories to a step-by-step ordering guide.
+- [Connecticut Social Media Marketing & Weekly Content Packages](https://reimagebs.com/marketing.html): Compare weekly social media marketing from $399. Reimage scripts, films, edits, and posts for Connecticut businesses, with a website included in each package.
+- [Digital menu board design for Connecticut restaurants](https://reimagebs.com/restaurant-menu-screens.html): See how Reimage organized digital menu screens for Fusion Health Juice Bar and Las Tortas MX, from drink categories to a step-by-step ordering guide.
 - [Website design for food trucks and catering](https://reimagebs.com/food-truck-websites.html): Explore the Lunch Box food truck website, where guests can find the truck, browse food and catering menus, and start an online order.
 - [Online estimate systems for Connecticut auto shops](https://reimagebs.com/auto-shop-estimate-systems.html): Compare Car Craft’s photo estimate intake with Action Audio’s installation requests and vehicle updates. See how the website supports the shop’s next step.
 - [Customer and staff portals for vehicle rental businesses](https://reimagebs.com/rental-fleet-portals.html): Use RentMeCT’s live fleet, rental manager and customer portal to plan the public, renter and staff views of a vehicle rental website.
-- [Social media content for Connecticut restaurants](https://reimagebs.com/restaurant-social-media.html): Connect restaurant reels to menus, reservations and catering pages. See Fish N Tingz and Lunch Box examples from RE IMAGE’s Connecticut portfolio.
+- [Social media content for Connecticut restaurants](https://reimagebs.com/restaurant-social-media.html): Connect restaurant reels to menus, reservations and catering pages. See Fish N Tingz and Lunch Box examples from Reimage’s Connecticut portfolio.
 - [Local service website design for Connecticut businesses](https://reimagebs.com/local-service-websites.html): See how Munroe’s Tire Service and Action Audio organize service information, location details and contact options for Connecticut customers.
-- [Auto Body Shop Website Design in West Hartford](https://reimagebs.com/car-craft-website.html): See the photo estimate form and lead dashboard RE IMAGE built for Car Craft Auto Body & Towing in West Hartford, Connecticut.
-- [Connecticut Rental Booking Website Design](https://reimagebs.com/rentmect-booking-website.html): Explore the Connecticut vehicle rental website RE IMAGE built for RentMeCT, from fleet availability to bookings, rental status, and signed agreements.
+- [Auto Body Shop Website Design in West Hartford](https://reimagebs.com/car-craft-website.html): See the photo estimate form and lead dashboard Reimage built for Car Craft Auto Body & Towing in West Hartford, Connecticut.
+- [Connecticut Rental Booking Website Design](https://reimagebs.com/rentmect-booking-website.html): Explore the Connecticut vehicle rental website Reimage built for RentMeCT, from fleet availability to bookings, rental status, and signed agreements.
 - [Restaurant Menu Screens, QR Stands, Business Cards & Time Stations](https://reimagebs.com/products.html): Restaurant menu screen design is $499, with an optional $199 photo or video shoot. Explore QR stands, custom business cards, and employee Time Stations.
 - [Central Connecticut Business Directory Listing & Featured Plans](https://reimagebs.com/discover-plans.html): List your business on Discover for $4.99 per month, get featured for $14.99, or choose first pick for $29.99. Compare placements in the Central Connecticut directory.
 - [Client portfolio](https://reimagebs.com/our-work.html): Explore The Patio in Hartford, Fish N Tingz in Manchester, and Action Audio in Hartford and Wethersfield, with screenshots of the websites and examples of filmed content.
 - [Growth Foundation](https://reimagebs.com/growth-foundation.html) and [Full Scale](https://reimagebs.com/full-scale-system.html): Weekly filming and social media plans with six-month contracts.
-- [Start a project](https://reimagebs.com/start-with-us.html): Contact RE IMAGE about a website or marketing project.
+- [Start a project](https://reimagebs.com/start-with-us.html): Contact Reimage about a website or marketing project.
 
 ## Primary URLs
 
 - [Homepage](https://reimagebs.com/): Custom websites, customer portals, payment systems, automation, and connected business operating systems.
-- [Business loan, hiring, and pricing decisions](https://reimagebs.com/market-signals.html): National FRED and BLS indicators, source dates, M2 projection, decision guides, and a transparent RE IMAGE pressure model.
+- [Business loan, hiring, and pricing decisions](https://reimagebs.com/market-signals.html): National FRED and BLS indicators, source dates, M2 projection, decision guides, and a transparent Reimage pressure model.
 - [Published economic data](https://reimagebs.com/data/market/latest.json): Timestamped observations and model components; M2 projection is money-supply growth, not a CPI forecast.
 - [Central Connecticut Local Business Directory](https://reimagebs.com/marketplace.html): Search verified Central Connecticut businesses by service, specialty, and town.
 - [Things to do in Hartford](https://reimagebs.com/marketplace/guides/things-to-do-in-hartford/): Downtown art, neighborhood food stops, nightlife, and official event calendars.
@@ -61,7 +61,7 @@
 - [Farmington, CT Local Businesses](https://reimagebs.com/marketplace/locations/farmington/): Find businesses listed for Farmington, including car rentals. Check vehicle options through the provider and confirm current availability, pricing, and pickup details.
 - [Local Businesses in New Britain, CT](https://reimagebs.com/marketplace/locations/new-britain/): Explore businesses in New Britain, including Mexican food on Main Street.
 - [More Connecticut Businesses & Services](https://reimagebs.com/marketplace/locations/other-connecticut/): Explore businesses with additional Connecticut locations or service areas, including Wethersfield and Clinton. Check individual profiles for the precise areas and services offered.
-- [Businesses Beyond Central Connecticut](https://reimagebs.com/marketplace/locations/beyond/): Explore RE IMAGE directory listings outside Central Connecticut, including New York auto services and private transportation, plus a Chicago-based healthcare initiative.
+- [Businesses Beyond Central Connecticut](https://reimagebs.com/marketplace/locations/beyond/): Explore Reimage directory listings outside Central Connecticut, including New York auto services and private transportation, plus a Chicago-based healthcare initiative.
 
 ## Key facts
 

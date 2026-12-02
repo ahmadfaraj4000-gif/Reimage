@@ -2,8 +2,8 @@
   "use strict";
 
   const CONFIG = {
-    businessName: "RE IMAGE Business Solutions",
-    shortName: "RE IMAGE",
+    businessName: "Reimage Business Solutions",
+    shortName: "Reimage",
     phone: "8607185928",
     phoneDisplay: "(860) 718-5928",
     email: "reimagebs@gmail.com",
@@ -64,9 +64,9 @@
     funding: {
       label: "Business Funding",
       price:
-        "Business funding options depend on the business, revenue, credit profile, time in business, and funding amount needed. RE IMAGE can help review the situation and guide you toward the right funding path.",
+        "Business funding options depend on the business, revenue, credit profile, time in business, and funding amount needed. Reimage can help review the situation and guide you toward the right funding path.",
       summary:
-        "Business Funding is for owners who need access to capital for growth, equipment, marketing, inventory, payroll, expansion, or operations. RE IMAGE can help collect the right details and guide the next step."
+        "Business Funding is for owners who need access to capital for growth, equipment, marketing, inventory, payroll, expansion, or operations. Reimage can help collect the right details and guide the next step."
     }
   };
 
@@ -360,7 +360,7 @@
 
         nlp.ready = true;
       } catch (err) {
-        console.warn("RE IMAGE NLP: model load failed, using keyword fallback.", err);
+        console.warn("Reimage NLP: model load failed, using keyword fallback.", err);
       }
 
       nlp.loading = false;
@@ -932,7 +932,7 @@
     ];
 
     if (isUrgentRequest(text)) {
-      lines.push("", "Since you need this quickly, you can also start a request now and RE IMAGE can follow up with the right website path.");
+      lines.push("", "Since you need this quickly, you can also start a request now and Reimage can follow up with the right website path.");
     }
 
     return lines.join("\n");
@@ -1012,7 +1012,7 @@
     ];
 
     if (isUrgentRequest(text)) {
-      lines.push("", "Since you need this quickly, starting a request now is the fastest way to get the details in front of RE IMAGE.");
+      lines.push("", "Since you need this quickly, starting a request now is the fastest way to get the details in front of Reimage.");
     }
 
     return lines.join("\n");
@@ -1116,7 +1116,7 @@
 
     lines.push(
       "",
-      "A good next step is to send one request with the full need so RE IMAGE can review the business, recommended package, and customer flow together.",
+      "A good next step is to send one request with the full need so Reimage can review the business, recommended package, and customer flow together.",
       "",
       includesWebsite
         ? "Do you want to scope the website setup first, see pricing, or start the request now?"
@@ -1196,7 +1196,7 @@
         "",
         prices,
         "",
-        "If you want, RE IMAGE can review the full setup as one request so the website, funding, and next steps are not treated separately."
+        "If you want, Reimage can review the full setup as one request so the website, funding, and next steps are not treated separately."
       ].join("\n");
     }
 
@@ -1331,11 +1331,11 @@
       "",
       quality === "Hot"
         ? "This sounds like a strong fit to send over now, especially because the need and timeline are clear."
-        : "This sounds worth reviewing so RE IMAGE can point you toward the strongest first move without overbuilding.",
+        : "This sounds worth reviewing so Reimage can point you toward the strongest first move without overbuilding.",
       "",
       followUp,
       "",
-      "I can collect your basic details now so RE IMAGE can follow up with the right recommendation."
+      "I can collect your basic details now so Reimage can follow up with the right recommendation."
     );
 
     return lines.join("\n");
@@ -1505,7 +1505,7 @@
           ? [
               reply,
               "",
-              "Since you need this quickly, you can start a request now and RE IMAGE can use the details to follow up faster."
+              "Since you need this quickly, you can start a request now and Reimage can use the details to follow up faster."
             ].join("\n")
           : reply,
         chips: urgent ? ["Start a project", "Foundation", "Business Hub"] : ["Foundation", "Business Hub", "Operations", "Not sure"]
@@ -1560,7 +1560,7 @@
       setCurrentProblem(text);
       return {
         text: [
-          "Yes. RE IMAGE can build those into the website or customer flow.",
+          "Yes. Reimage can build those into the website or customer flow.",
           "",
           "For booking, payments, and forms, I would usually look at Website Development with automation support so the site does more than sit there.",
           "",
@@ -1583,27 +1583,27 @@
 
   function portalReply() {
     return [
-      `The RE IMAGE client portal is here: ${CONFIG.clientPortalUrl}`,
+      `The Reimage client portal is here: ${CONFIG.clientPortalUrl}`,
       "",
-      "Clients can sign in, send service requests, message RE IMAGE, and keep communication organized.",
+      "Clients can sign in, send service requests, message Reimage, and keep communication organized.",
       "",
-      "If you do not have access yet, start with the project request and RE IMAGE can help get your account set up."
+      "If you do not have access yet, start with the project request and Reimage can help get your account set up."
     ].join("\n");
   }
 
   function existingClientReply() {
     return [
-      "Got it. Since you are already a client, the best move is to use the RE IMAGE client portal so your request stays connected to your account.",
+      "Got it. Since you are already a client, the best move is to use the Reimage client portal so your request stays connected to your account.",
       "",
       `Portal: ${CONFIG.clientPortalUrl}`,
       "",
-      "From there you can send service requests, message RE IMAGE, and keep project communication organized."
+      "From there you can send service requests, message Reimage, and keep project communication organized."
     ].join("\n");
   }
 
   function portalSignupReply() {
     return [
-      "One more smart step: create or sign into your RE IMAGE client portal account.",
+      "One more smart step: create or sign into your Reimage client portal account.",
       "",
       "That gives you a cleaner place to track communication, send service requests, and keep the project organized after this intake.",
       "",
@@ -1612,11 +1612,11 @@
   }
 
   function phoneReply() {
-    return `You can call RE IMAGE at ${CONFIG.phoneDisplay}.`;
+    return `You can call Reimage at ${CONFIG.phoneDisplay}.`;
   }
 
   function emailReply() {
-    return `You can email RE IMAGE at ${CONFIG.email}.`;
+    return `You can email Reimage at ${CONFIG.email}.`;
   }
 
   function serviceReply(intent) {
@@ -1698,7 +1698,7 @@
       return [
         "I understand. The goal is not to sell you something you do not need or overbuild before the business is ready.",
         "",
-        "RE IMAGE can help figure out the highest-impact first step, whether that is Growth Foundation, a focused website improvement, automation, funding guidance, or a larger system later.",
+        "Reimage can help figure out the highest-impact first step, whether that is Growth Foundation, a focused website improvement, automation, funding guidance, or a larger system later.",
         "",
         "If budget is tight, the best move is to start with the part most likely to improve lead flow, trust, or follow-up first. Want me to help narrow that down?"
       ].join("\n");
@@ -1708,7 +1708,7 @@
       return [
         "That makes sense. You should not rush into a system if the next step is not clear.",
         "",
-        "A useful low-pressure move is to send the basics now so RE IMAGE can review the business, recommend the right starting point, and avoid guessing later.",
+        "A useful low-pressure move is to send the basics now so Reimage can review the business, recommend the right starting point, and avoid guessing later.",
         "",
         "You can treat it as a clarity request, not a commitment."
       ].join("\n");
@@ -1734,9 +1734,9 @@
     return [
       "Tools like Wix, Squarespace, GoDaddy, Canva, Shopify, and WordPress can be fine for basic websites.",
       "",
-      "Where RE IMAGE is different is when the business needs more than a pretty page - things like lead forms, client portals, AI receptionist tools, automation, payments, service requests, and admin workflows.",
+      "Where Reimage is different is when the business needs more than a pretty page - things like lead forms, client portals, AI receptionist tools, automation, payments, service requests, and admin workflows.",
       "",
-      "If you only need something simple, a builder may work. If you need the website to support operations, RE IMAGE is usually the better fit."
+      "If you only need something simple, a builder may work. If you need the website to support operations, Reimage is usually the better fit."
     ].join("\n");
   }
 
@@ -1746,17 +1746,17 @@
       "",
       "A smaller update or simple setup can move faster. A full website, portal, automation, funding package, or complete business system takes more planning.",
       "",
-      `If this is urgent, call RE IMAGE directly at ${CONFIG.phoneDisplay}.`
+      `If this is urgent, call Reimage directly at ${CONFIG.phoneDisplay}.`
     ].join("\n");
   }
 
   function paymentReply() {
     return [
-      "RE IMAGE can handle payments, invoices, deposits, and checkout flows depending on the project.",
+      "Reimage can handle payments, invoices, deposits, and checkout flows depending on the project.",
       "",
       "For client projects, payment details are usually handled through a secure payment processor like Stripe or Square, not through the chat.",
       "",
-      "If you need payment setup for your own business, RE IMAGE can also help build that into your website or portal."
+      "If you need payment setup for your own business, Reimage can also help build that into your website or portal."
     ].join("\n");
   }
 
@@ -1775,13 +1775,13 @@
 
   function businessFundingReply() {
     return [
-      "Yes - RE IMAGE can help with business funding guidance.",
+      "Yes - Reimage can help with business funding guidance.",
       "",
       "Business funding may help with growth, equipment, marketing, inventory, payroll, expansion, or operating cash flow.",
       "",
       "The right option depends on business revenue, time in business, credit profile, funding amount needed, and how quickly you need it.",
       "",
-      "Would you like to send a funding request so RE IMAGE can review the details?"
+      "Would you like to send a funding request so Reimage can review the details?"
     ].join("\n");
   }
 
@@ -1789,18 +1789,18 @@
     return [
       "Here are the basics:",
       "",
-      "• Next step: send a request so RE IMAGE can review your business and goal.",
-      "• Consultation: RE IMAGE can use the request details to guide the next conversation.",
+      "• Next step: send a request so Reimage can review your business and goal.",
+      "• Consultation: Reimage can use the request details to guide the next conversation.",
       "• Revisions: depend on the service and project scope.",
       "• Payments: handled securely through proper payment tools, not inside chat.",
-      "• Portal: clients can sign in, send service requests, and message RE IMAGE."
+      "• Portal: clients can sign in, send service requests, and message Reimage."
     ].join("\n");
   }
 
   function businessStageReply() {
     if (state.memory.businessStage === "New business / starting from scratch") {
       return [
-        "Since this is a new business, RE IMAGE should focus on foundation first:",
+        "Since this is a new business, Reimage should focus on foundation first:",
         "",
         "• clear service offer",
         "• professional website or landing page",
@@ -1813,7 +1813,7 @@
     }
 
     return [
-      "Since this is an existing business, RE IMAGE should look at what is already working and what is leaking leads:",
+      "Since this is an existing business, Reimage should look at what is already working and what is leaking leads:",
       "",
       "• website clarity",
       "• calls and missed messages",
@@ -1827,7 +1827,7 @@
 
   function urgentReply() {
     return [
-      "If this is urgent, the fastest move is to call RE IMAGE directly.",
+      "If this is urgent, the fastest move is to call Reimage directly.",
       "",
       `Phone: ${CONFIG.phoneDisplay}`,
       `Email: ${CONFIG.email}`,
@@ -2075,7 +2075,7 @@
           ? `Perfect. I will mark this as ${summary.join(" | ")}.`
           : "Perfect. I’ll use what you already shared so you don’t have to repeat everything.",
         "",
-        "I just need your contact details and any missing basics so RE IMAGE can follow up properly.",
+        "I just need your contact details and any missing basics so Reimage can follow up properly.",
         "",
         "What’s your full name?"
       ].join("\n")
@@ -2193,7 +2193,7 @@
 
     bot(
       [
-        "Ready to send this to RE IMAGE?",
+        "Ready to send this to Reimage?",
         "",
         `Name: ${l.name}`,
         `Email: ${l.email}`,
@@ -2203,7 +2203,7 @@
         `Goal: ${l.goal}`,
         `Timeline: ${l.urgency || state.memory.qualification.timeline || "Not sure"}`,
         "",
-        "When you confirm, it will be submitted to RE IMAGE, show in the client portal for this email, and send the customer confirmation email."
+        "When you confirm, it will be submitted to Reimage, show in the client portal for this email, and send the customer confirmation email."
       ].join("\n"),
       ["Confirm & Send", "Change service", "Open form"]
     );
@@ -2273,11 +2273,11 @@
     }
     if (!state.lead.email) {
       state.step = "email";
-      return bot(`Nice to meet you, ${state.lead.name.split(" ")[0]}! What email address should RE IMAGE use to reach you?`);
+      return bot(`Nice to meet you, ${state.lead.name.split(" ")[0]}! What email address should Reimage use to reach you?`);
     }
     if (!state.lead.phone) {
       state.step = "phone";
-      return bot("And what’s the best phone number for RE IMAGE to call or text?");
+      return bot("And what’s the best phone number for Reimage to call or text?");
     }
     if (!state.lead.business) {
       state.step = "business";
@@ -2299,7 +2299,7 @@
     const needsRevenue = service.includes("funding") || service.includes("full scale");
     if (needsRevenue && !state.lead.revenue && !clean(state.lead.stage).includes("new")) {
       state.step = "revenue";
-      return bot("Roughly what’s your current monthly revenue? This helps RE IMAGE tailor the right solution.", ["Under $5K/mo", "$5K–$15K/mo", "$15K–$50K/mo", "$50K+/mo", "Prefer not to say"]);
+      return bot("Roughly what’s your current monthly revenue? This helps Reimage tailor the right solution.", ["Under $5K/mo", "$5K–$15K/mo", "$15K–$50K/mo", "$50K+/mo", "Prefer not to say"]);
     }
     if (!state.lead.painPoints) {
       state.step = "painPoints";
@@ -2307,7 +2307,7 @@
     }
     if (!state.lead.service) {
       state.step = "service";
-      return bot("Which service should RE IMAGE focus on first?", serviceChips());
+      return bot("Which service should Reimage focus on first?", serviceChips());
     }
     if (!state.lead.goal) {
       state.step = "goal";
@@ -2349,7 +2349,7 @@
     if (state.step === "name") {
       if (value.length < 2 || /\b(asdf|qwer|test|fake)\b/i.test(value)) {
         return bot(
-          "No worries. I just need the name RE IMAGE should use for follow-up. You can type your real name, pause the request, or open the full form.",
+          "No worries. I just need the name Reimage should use for follow-up. You can type your real name, pause the request, or open the full form.",
           ["Open form", "Pause request"]
         );
       }
@@ -2371,7 +2371,7 @@
     if (state.step === "phone") {
       if (!validatePhone(value)) {
         return bot(
-          "Almost there. Please include the area code so RE IMAGE has at least 10 digits, or use the full form instead.",
+          "Almost there. Please include the area code so Reimage has at least 10 digits, or use the full form instead.",
           ["Open form", "Pause request"]
         );
       }
@@ -2486,7 +2486,7 @@
           state.step = null;
           return bot(
             [
-              `Perfect. Your request was submitted to RE IMAGE, and a confirmation email should go to ${state.lead.email}.`,
+              `Perfect. Your request was submitted to Reimage, and a confirmation email should go to ${state.lead.email}.`,
               "It should also appear in the client portal when you sign in with that same email.",
               "",
               portalSignupReply()
@@ -2494,10 +2494,10 @@
             ["Create portal account", "New project", "Phone number", "Email"]
           );
         } catch (e) {
-          console.error("RE IMAGE receptionist lead failed", e);
+          console.error("Reimage receptionist lead failed", e);
           state.busy = false;
           return bot(
-            "I had trouble sending from the widget. Please use the Start With Us form \u2014 your details will still reach RE IMAGE.",
+            "I had trouble sending from the widget. Please use the Start With Us form \u2014 your details will still reach Reimage.",
             ["Open form", "Phone number", "Email"]
           );
         }
@@ -2978,7 +2978,7 @@
     switch (intent) {
       case "greeting":
         return bot(
-          "Hey - welcome to RE IMAGE Business Solutions. I can help with websites, portals, AI receptionists, automation, business funding, pricing, or the client portal. What are you trying to build or improve?",
+          "Hey - welcome to Reimage Business Solutions. I can help with websites, portals, AI receptionists, automation, business funding, pricing, or the client portal. What are you trying to build or improve?",
           mainChips()
         );
 
@@ -3116,19 +3116,19 @@
     const launch = document.createElement("button");
     launch.className = "reibot-launch";
     launch.type = "button";
-    launch.setAttribute("aria-label", "Open RE IMAGE AI receptionist");
+    launch.setAttribute("aria-label", "Open Reimage AI receptionist");
     launch.innerHTML = `<b>Chat</b><span>with us</span>`;
 
     const panel = document.createElement("section");
     panel.className = "reibot-panel";
-    panel.setAttribute("aria-label", "RE IMAGE AI receptionist chat");
+    panel.setAttribute("aria-label", "Reimage AI receptionist chat");
 
     panel.innerHTML = `
       <div class="reibot-head">
         <div class="reibot-brand">
           <div class="reibot-logo"><img src="${CONFIG.logo}" alt=""></div>
           <div>
-            <div class="reibot-title">RE IMAGE Assistant</div>
+            <div class="reibot-title">Reimage Assistant</div>
             <div class="reibot-sub" id="reibot-sub-status">Service guidance + lead intake</div>
           </div>
         </div>
@@ -3143,7 +3143,7 @@
           <button class="reibot-send" type="submit">↗</button>
         </form>
         <div class="reibot-mini">
-          <span>Replies instantly. Sends serious leads to RE IMAGE.</span>
+          <span>Replies instantly. Sends serious leads to Reimage.</span>
           <a href="${CONFIG.startUrl}">Start With Us</a>
         </div>
       </div>
@@ -3163,7 +3163,7 @@
       if (!state.greeted) {
         state.greeted = true;
         bot(
-          "Hi - welcome to RE IMAGE Business Solutions. I can help you choose a service, explain pricing, talk about the client portal, business funding, or collect your project details. What are you trying to build or improve?",
+          "Hi - welcome to Reimage Business Solutions. I can help you choose a service, explain pricing, talk about the client portal, business funding, or collect your project details. What are you trying to build or improve?",
           mainChips()
         );
       }

@@ -107,7 +107,7 @@
     header.id = 'navbar';
     header.className = 'contact-mobile-header';
     header.setAttribute('aria-label', 'Main navigation');
-    header.innerHTML = '<a class="nav-logo" href="/index.html" aria-label="RE IMAGE homepage"><img src="/assets/reimage-logo-2026-transparent.png" alt="RE IMAGE"></a><button class="menu-btn" aria-label="Open navigation"></button>';
+    header.innerHTML = '<a class="nav-logo" href="/index.html" aria-label="Reimage homepage"><img src="/assets/reimage-logo-2026-transparent.png" alt="Reimage"></a><button class="menu-btn" aria-label="Open navigation"></button>';
     document.body.prepend(header);
     const items = [...document.querySelectorAll('.quick-frame > nav .quick-link, .linktree > a.link-btn, .terminal-info main a:not(:has(img))')];
     const social = items.filter(item => item.matches('a[href*="linkedin.com"]') && item.querySelector('svg'));

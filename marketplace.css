@@ -500,8 +500,8 @@ body.marketplace-page a.button--light { background: var(--market-blue); color: #
   backdrop-filter: blur(10px);
 }
 
-.feature-badge { color: var(--market-blue); }
-.feature-badge::before { content: "◆"; margin-right: 6px; color: var(--market-blue); font-size: .62rem; }
+.feature-badge { display: inline-flex; align-items: center; gap: 6px; color: var(--market-navy); text-transform: none; letter-spacing: .01em; }
+.feature-badge::before { content: ""; width: 19px; height: 19px; background: url("/assets/reimage-pick.svg") center / contain no-repeat; }
 .area-badge { right: 14px; left: auto; color: var(--market-blue-dark); }
 .feature-badge + .area-badge { top: 52px; }
 

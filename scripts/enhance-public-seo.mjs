@@ -20,53 +20,53 @@ const pages = {
     type: 'WebPage'
   },
   'ai-receptionists.html': {
-    title: 'AI Receptionist Services in Hartford, CT | RE IMAGE',
+    title: 'AI Receptionist Services in Hartford, CT | Reimage',
     description: 'AI receptionist systems for Hartford businesses that answer questions, capture leads, route requests, and reduce missed opportunities.',
     type: 'Service', serviceType: 'AI receptionist systems'
   },
   'ai-automation.html': {
-    title: 'AI Automation for Connecticut Businesses | RE IMAGE',
+    title: 'AI Automation for Connecticut Businesses | Reimage',
     description: 'Practical AI automation for Connecticut businesses, including lead intake, follow-up, reminders, notifications, and connected workflows.',
     type: 'Service', serviceType: 'Small-business AI automation'
   },
   'business-funding.html': {
-    title: 'Business Funding Guidance in Connecticut | RE IMAGE',
+    title: 'Business Funding Guidance in Connecticut | Reimage',
     description: 'Funding-readiness guidance for Connecticut business owners planning working capital, equipment, marketing, stabilization, or expansion.',
     type: 'Service', serviceType: 'Business funding readiness guidance'
   },
   'growth-foundation.html': {
-    title: 'Small Business Growth Foundation | Hartford, CT | RE IMAGE',
+    title: 'Small Business Growth Foundation | Hartford, CT | Reimage',
     description: 'One weekly filming visit, two scripted videos, three image or flyer posts, and a Business Hub website for $399 per week.',
     type: 'Service', serviceType: 'Small business growth foundation package'
   },
   'full-scale-system.html': {
-    title: 'Full Scale Weekly Marketing Package | RE IMAGE',
+    title: 'Full Scale Weekly Marketing Package | Reimage',
     description: 'Two weekly filming visits, three scripted videos, four picture posts, and an Operations website with a customer portal for $699 per week.',
     type: 'Service', serviceType: 'Weekly marketing with an Operations website'
   },
   'social-media-management.html': {
-    title: 'Social Media Management in Hartford, CT | RE IMAGE',
+    title: 'Social Media Management in Hartford, CT | Reimage',
     description: 'Social media planning, content systems, and conversion-focused support for Hartford and Connecticut small businesses.',
     type: 'Service', serviceType: 'Social media management'
   },
   'our-work.html': {
-    title: 'Connecticut Web Design, Restaurant Menu Screens & Content Portfolio | RE IMAGE',
-    description: 'See Connecticut websites for The Patio, Fish N Tingz, and Action Audio, plus rental portals, restaurant menu screens, and reels created by RE IMAGE.',
+    title: 'Connecticut Web Design, Restaurant Menu Screens & Content Portfolio | Reimage',
+    description: 'See Connecticut websites for The Patio, Fish N Tingz, and Action Audio, plus rental portals, restaurant menu screens, and reels created by Reimage.',
     type: 'CollectionPage'
   },
   'careers.html': {
-    title: 'Careers at RE IMAGE Business Solutions | Hartford, CT',
-    description: 'Explore opportunities to work with RE IMAGE Business Solutions on websites, business systems, automation, sales, and client growth.',
+    title: 'Careers at Reimage Business Solutions | Hartford, CT',
+    description: 'Explore opportunities to work with Reimage Business Solutions on websites, business systems, automation, sales, and client growth.',
     type: 'WebPage'
   },
   'start-with-us.html': {
-    title: 'Start a Business Systems Project | RE IMAGE Hartford',
-    description: 'Tell RE IMAGE what your business needs and start a Hartford website, portal, automation, marketing, or connected business systems project.',
+    title: 'Start a Business Systems Project | Reimage Hartford',
+    description: 'Tell Reimage what your business needs and start a Hartford website, portal, automation, marketing, or connected business systems project.',
     type: 'ContactPage'
   },
   'map.html': {
-    title: 'Hartford Business Map & Local Guide | RE IMAGE',
-    description: 'Explore Hartford through RE IMAGE with local businesses, neighborhood destinations, and direct links to places around Connecticut’s capital.',
+    title: 'Hartford Business Map & Local Guide | Reimage',
+    description: 'Explore Hartford through Reimage with local businesses, neighborhood destinations, and direct links to places around Connecticut’s capital.',
     type: 'CollectionPage'
   }
 };
@@ -74,8 +74,8 @@ const pages = {
 const organization = {
   '@type': 'Organization',
   '@id': `${siteUrl}/#organization`,
-  name: 'RE IMAGE Business Solutions',
-  alternateName: 'RE IMAGE',
+  name: 'Reimage Business Solutions',
+  alternateName: 'Reimage',
   url: `${siteUrl}/`,
   logo: { '@type': 'ImageObject', url: logo },
   email: 'reimagebs@gmail.com',
@@ -99,7 +99,7 @@ for (const [file, config] of Object.entries(pages)) {
   const pageId = `${canonical}#webpage`;
   const graph = [
     organization,
-    { '@type': 'WebSite', '@id': `${siteUrl}/#website`, url: `${siteUrl}/`, name: 'RE IMAGE Business Solutions', publisher: { '@id': `${siteUrl}/#organization` }, inLanguage: 'en-US' },
+    { '@type': 'WebSite', '@id': `${siteUrl}/#website`, url: `${siteUrl}/`, name: 'Reimage Business Solutions', publisher: { '@id': `${siteUrl}/#organization` }, inLanguage: 'en-US' },
     {
       '@type': config.type === 'Service' ? 'WebPage' : config.type,
       '@id': pageId,
@@ -168,7 +168,7 @@ for (const [file, config] of Object.entries(pages)) {
 
   const seo = `<!-- REIMAGE-SEO:START -->
   <meta name="description" content="${escapeAttribute(config.description)}">
-  <meta name="author" content="RE IMAGE Business Solutions">
+  <meta name="author" content="Reimage Business Solutions">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -176,20 +176,20 @@ for (const [file, config] of Object.entries(pages)) {
   <link rel="canonical" href="${canonical}">
   <link rel="alternate" hreflang="en-US" href="${canonical}">
   <link rel="alternate" hreflang="x-default" href="${canonical}">
-  <link rel="alternate" type="text/plain" href="${siteUrl}/llms.txt" title="RE IMAGE site overview">
+  <link rel="alternate" type="text/plain" href="${siteUrl}/llms.txt" title="Reimage site overview">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
-  <meta property="og:site_name" content="RE IMAGE Business Solutions">
+  <meta property="og:site_name" content="Reimage Business Solutions">
   <meta property="og:title" content="${escapeAttribute(config.title)}">
   <meta property="og:description" content="${escapeAttribute(config.description)}">
   <meta property="og:url" content="${canonical}">
   <meta property="og:image" content="${logo}">
-  <meta property="og:image:alt" content="RE IMAGE Business Solutions logo">
+  <meta property="og:image:alt" content="Reimage Business Solutions logo">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeAttribute(config.title)}">
   <meta name="twitter:description" content="${escapeAttribute(config.description)}">
   <meta name="twitter:image" content="${logo}">
-  <meta name="twitter:image:alt" content="RE IMAGE Business Solutions logo">
+  <meta name="twitter:image:alt" content="Reimage Business Solutions logo">
   <script id="reimage-seo-schema" type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>
   <!-- REIMAGE-SEO:END -->
 `;

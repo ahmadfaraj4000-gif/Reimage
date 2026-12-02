@@ -34,7 +34,7 @@
       "name": "Restaurants & Drinks",
       "shortName": "Food & Drinks",
       "description": "Juice bars, Caribbean favorites, Mexican fusion, takeout, catering, and local flavors across Central Connecticut.",
-      "featured": "lunch-box"
+      "featured": "fish-n-tingz"
     },
     {
       "slug": "nightlife-events",
@@ -390,7 +390,7 @@
         "nutrition-supplements",
         "medical-healthcare"
       ],
-      "featuredLabel": "RE IMAGE Pick",
+      "featuredLabel": "Reimage Pick",
       "locationKey": "west-hartford",
       "locationLabel": "West Hartford",
       "regionRank": 2,
@@ -789,7 +789,7 @@
       "categories": [
         "restaurants-drinks"
       ],
-      "featuredLabel": "RE IMAGE Pick",
+      "featuredLabel": "Reimage Pick",
       "locationKey": "hartford",
       "locationLabel": "Hartford",
       "regionRank": 1,
@@ -908,7 +908,7 @@
         "nightlife-events",
         "restaurants-drinks"
       ],
-      "featuredLabel": "RE IMAGE Pick",
+      "featuredLabel": "Reimage Pick",
       "locationKey": "hartford",
       "locationLabel": "Hartford",
       "regionRank": 1,
@@ -1074,7 +1074,7 @@
       "categories": [
         "automobile-services"
       ],
-      "featuredLabel": "RE IMAGE Pick",
+      "featuredLabel": "Reimage Pick",
       "locationKey": "west-hartford",
       "locationLabel": "West Hartford",
       "regionRank": 2,
@@ -1128,7 +1128,7 @@
       "categories": [
         "car-rentals"
       ],
-      "featuredLabel": "RE IMAGE Pick",
+      "featuredLabel": "Reimage Pick",
       "locationKey": "farmington",
       "locationLabel": "Farmington",
       "regionRank": 2,
@@ -1234,7 +1234,7 @@
       "categories": [
         "private-transportation"
       ],
-      "featuredLabel": "RE IMAGE Pick",
+      "featuredLabel": "Reimage Pick",
       "locationKey": "beyond",
       "locationLabel": "New York Capital Region",
       "regionRank": 4,
@@ -1282,7 +1282,7 @@
       "categories": [
         "skincare-esthetics"
       ],
-      "featuredLabel": "RE IMAGE Pick",
+      "featuredLabel": "Reimage Pick",
       "locationKey": "manchester",
       "locationLabel": "Manchester",
       "regionRank": 2,
@@ -1335,7 +1335,7 @@
       "categories": [
         "hair-services"
       ],
-      "featuredLabel": "RE IMAGE Pick",
+      "featuredLabel": "Reimage Pick",
       "locationKey": "hartford",
       "locationLabel": "Hartford",
       "regionRank": 1,
@@ -1389,7 +1389,7 @@
       "categories": [
         "printing-apparel"
       ],
-      "featuredLabel": "RE IMAGE Pick",
+      "featuredLabel": "Reimage Pick",
       "locationKey": "hartford",
       "locations": [
         "hartford",
@@ -1451,7 +1451,7 @@
       "categories": [
         "real-estate-rentals"
       ],
-      "featuredLabel": "RE IMAGE Pick",
+      "featuredLabel": "Reimage Pick",
       "locationKey": "other-connecticut",
       "locations": [
         "hartford",
@@ -1502,7 +1502,7 @@
       "categories": [
         "community-family"
       ],
-      "featuredLabel": "RE IMAGE Pick",
+      "featuredLabel": "Reimage Pick",
       "locationKey": "other-connecticut",
       "locations": [
         "hartford",

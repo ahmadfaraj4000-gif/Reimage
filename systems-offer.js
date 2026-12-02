@@ -8,7 +8,7 @@
   const packages = '/website-development.html#system-packages';
   const copyControl = `<button class="bf-copy" type="button" aria-label="Copy promo code BLACKFRIDAY20"><span>${code}</span><span class="bf-copy-label" aria-live="polite">Copy</span></button>`;
   const content = `
-    <img class="bf-logo" src="/assets/reimage-logo-2026-transparent.png" alt="RE IMAGE">
+    <img class="bf-logo" src="/assets/reimage-logo-2026-transparent.png" alt="Reimage">
     <div class="bf-message"><strong>20% off system setup</strong>
     <p>Through Cyber Monday, Nov 30.</p></div>
     ${copyControl}`;

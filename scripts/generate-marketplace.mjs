@@ -139,7 +139,7 @@ function validateData() {
 
 function navigation(active = 'marketplace') {
   return `<nav class="navbar" id="navbar" aria-label="Main navigation">
-    <a class="nav-logo new-brand" href="/index.html" aria-label="RE IMAGE homepage"><img src="/assets/reimage-logo-2026-transparent.png" alt="RE IMAGE"></a>
+    <a class="nav-logo new-brand" href="/index.html" aria-label="Reimage homepage"><img src="/assets/reimage-logo-2026-transparent.png" alt="Reimage"></a>
     <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks"><svg aria-hidden="true" fill="none" height="24" viewBox="0 0 24 24" width="24"><rect fill="currentColor" height="2" rx="1" width="24" y="4"></rect><rect fill="currentColor" height="2" rx="1" width="24" y="11"></rect><rect fill="currentColor" height="2" rx="1" width="24" y="18"></rect></svg></button>
     <ul class="nav-links" id="navLinks">
       <li><a href="/website-development.html">Systems</a></li><li><a href="/marketing.html">Marketing</a></li>
@@ -155,11 +155,11 @@ function navigation(active = 'marketplace') {
 
 function footer() {
   return `<footer class="minimal-footer public-site-footer">
-    <a class="new-brand" href="/index.html#home" aria-label="RE IMAGE homepage"><img src="/assets/reimage-logo-2026-transparent.png" alt="RE IMAGE"></a>
+    <a class="new-brand" href="/index.html#home" aria-label="Reimage homepage"><img src="/assets/reimage-logo-2026-transparent.png" alt="Reimage"></a>
     <p>Custom business operating systems, built around you.</p>
     <div><a href="/website-development.html">Systems</a><a href="/products.html">Products</a><a href="/marketplace.html">Discover</a><a href="/our-work.html">Portfolio</a><a href="/start-with-us.html">Contact</a><a href="https://login.reimagebs.com">Client Login</a></div>
     ${categoryDirectory()}
-    <small>© ${new Date().getFullYear()} RE IMAGE Business Solutions. All rights reserved.</small>
+    <small>© ${new Date().getFullYear()} Reimage Business Solutions. All rights reserved.</small>
   </footer>`;
 }
 
@@ -171,14 +171,14 @@ function absoluteAsset(value) {
   return value.startsWith('http') ? value : `${siteUrl}/${value.replace(/^\//, '')}`;
 }
 
-function head({ title, description, canonical, image = `${siteUrl}/assets/reimage-logo-2026-transparent.png`, imageAlt = 'RE IMAGE Central Connecticut local business guide', schema = [] }) {
+function head({ title, description, canonical, image = `${siteUrl}/assets/reimage-logo-2026-transparent.png`, imageAlt = 'Reimage Central Connecticut local business guide', schema = [] }) {
   const absoluteImage = absoluteAsset(image);
   return `<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
-  <meta name="author" content="RE IMAGE Business Solutions">
+  <meta name="author" content="Reimage Business Solutions">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -187,11 +187,11 @@ function head({ title, description, canonical, image = `${siteUrl}/assets/reimag
   <link rel="canonical" href="${canonical}">
   <link rel="alternate" hreflang="en-US" href="${canonical}">
   <link rel="alternate" hreflang="x-default" href="${canonical}">
-  <link rel="alternate" type="text/plain" href="${siteUrl}/llms.txt" title="RE IMAGE site overview">
+  <link rel="alternate" type="text/plain" href="${siteUrl}/llms.txt" title="Reimage site overview">
   <link rel="icon" href="/assets/reimage-logo-2026-transparent.png">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
-  <meta property="og:site_name" content="Central Connecticut Discover by RE IMAGE">
+  <meta property="og:site_name" content="Central Connecticut Discover by Reimage">
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:url" content="${canonical}">
@@ -266,7 +266,7 @@ function card(business, options = {}) {
   return `<article class="business-card${featured ? ' business-card--featured' : ''}" data-business-card data-slug="${business.slug}" data-primary-category="${business.categories[0]}" data-categories="${business.categories.join(' ')}" data-location="${(business.locations || [business.locationKey]).join(' ')}" data-rank="${business.regionRank}" data-search="${escapeHtml(searchText)}">
     <a class="business-card__media business-card__logo" href="${escapeHtml(cardHref)}" aria-label="${escapeHtml(cardLabel)}">
       <span class="business-logo-stage business-logo-stage--${business.slug}">${businessLogo(business)}</span>
-      ${featured ? `<span class="feature-badge">${escapeHtml(business.featuredLabel || 'Featured')}</span>` : ''}
+      ${featured ? `<span class="feature-badge">Reimage Pick</span>` : ''}
       ${isBeyond ? '<span class="area-badge">Beyond Central Connecticut</span>' : ''}
     </a>
     <div class="business-card__body">
@@ -299,17 +299,17 @@ function hubSchema() {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'Organization', '@id': `${siteUrl}/#organization`, name: 'RE IMAGE Business Solutions', alternateName: 'RE IMAGE', url: `${siteUrl}/`,
+        '@type': 'Organization', '@id': `${siteUrl}/#organization`, name: 'Reimage Business Solutions', alternateName: 'Reimage', url: `${siteUrl}/`,
         logo: { '@type': 'ImageObject', url: `${siteUrl}/assets/reimage-logo-2026-transparent.png` },
         email: 'reimagebs@gmail.com', telephone: '+1-860-718-5928',
         areaServed: [{ '@type': 'City', name: 'Hartford', containedInPlace: { '@type': 'State', name: 'Connecticut' } }, { '@type': 'AdministrativeArea', name: 'Central Connecticut' }]
       },
       {
-        '@type': 'WebSite', '@id': `${siteUrl}/#website`, name: 'RE IMAGE Business Solutions', url: `${siteUrl}/`, publisher: { '@id': `${siteUrl}/#organization` }, inLanguage: 'en-US',
+        '@type': 'WebSite', '@id': `${siteUrl}/#website`, name: 'Reimage Business Solutions', url: `${siteUrl}/`, publisher: { '@id': `${siteUrl}/#organization` }, inLanguage: 'en-US',
         potentialAction: { '@type': 'SearchAction', target: `${siteUrl}/marketplace.html?q={search_term_string}`, 'query-input': 'required name=search_term_string' }
       },
       {
-        '@type': 'CollectionPage', '@id': `${siteUrl}/marketplace.html#webpage`, name: 'Central Connecticut Local Business Directory by RE IMAGE', url: `${siteUrl}/marketplace.html`,
+        '@type': 'CollectionPage', '@id': `${siteUrl}/marketplace.html#webpage`, name: 'Central Connecticut Local Business Directory by Reimage', url: `${siteUrl}/marketplace.html`,
         description: 'Discover restaurants, rental cars, auto body shops, skincare, hair braiding, printing, property rentals, and local services in Central Connecticut.',
         isPartOf: { '@id': `${siteUrl}/#website` }, publisher: { '@id': `${siteUrl}/#organization` }, dateModified: searchUpdatedAt, inLanguage: 'en-US',
         hasPart: [...data.categories.map(category => ({ '@type': 'CollectionPage', name: category.name, url: `${siteUrl}${categoryUrl(category.slug)}` })), ...populatedLocations.map(location => ({ '@type': 'CollectionPage', name: location.title, url: `${siteUrl}${locationUrl(location.slug)}` }))],
@@ -326,7 +326,7 @@ function hubSchema() {
 function generateHub() {
   // Keep the requested Discover order stable across repository and CMS builds.
   const foodPick = categoryMap.get('restaurants-drinks')?.featured;
-  const firstChoices = ['car-craft-auto-body-towing', 'rent-me-ct', foodPick];
+  const firstChoices = ['car-craft-auto-body-towing', 'rent-me-ct'];
   const lastChoices = ['mi-buen-pastor-mexican-fusion', 'the-anchor-collective', 'living-word-imprints'];
   // Restore the published slots on either side of Anchor's former spot.
   const restoredSlots = ['andaleeb-enterprises', 'bethaney-brenner-dmd', 'comma-vintage'];
@@ -334,7 +334,7 @@ function generateHub() {
   function discoverOrder(businesses, directory) {
     const slugs = new Set(businesses.map(business => business.slug));
     const reserved = new Set([...lastChoices, ...restoredSlots]);
-    const ordered = [...new Set([...firstChoices, ...slugs])].filter(slug => slugs.has(slug) && !reserved.has(slug));
+    const ordered = [...new Set([...firstChoices, directory ? 'lunch-box' : foodPick, ...slugs])].filter(slug => slugs.has(slug) && !reserved.has(slug));
     const firstRestoredIndex = directory ? 9 : 7;
     ordered.splice(firstRestoredIndex, 0, ...restoredSlots.filter(slug => slugs.has(slug)));
     if (directory) ordered.push(...lastChoices.filter(slug => slugs.has(slug)));
@@ -374,7 +374,11 @@ function generateHub() {
   const beyondBusinesses = data.businesses.filter(business => business.regionRank === 4);
   const featuredBusinesses = [...new Set([...firstChoices, ...data.categories.map(category => category.featured), ...restoredSlots])]
     .map(slug => businessMap.get(slug)).filter(business => business && business.regionRank < 4);
-  const featured = discoverOrder(featuredBusinesses, false);
+  const leadingPicks = ['car-craft-auto-body-towing', 'rent-me-ct', 'fish-n-tingz', 'the-patio',
+    'munroes-tire-service', 'tuff-cuts', 'da-candy-shop'];
+  const remainingPicks = discoverOrder(featuredBusinesses, false).map(business => business.slug)
+    .filter(slug => slug !== 'vendetta' && !leadingPicks.includes(slug));
+  const featured = [...leadingPicks, ...remainingPicks, 'vendetta'].map(slug => businessMap.get(slug)).filter(Boolean);
   const filterCategories = [...data.categories].sort((a, b) => Number(b.slug === 'clothing-accessories') - Number(a.slug === 'clothing-accessories'));
   const embedded = escapeJson({ categories: data.categories, businesses: data.businesses.map((business) => ({ slug: business.slug, name: business.name, categories: business.categories, locationKey: business.locationKey, regionRank: business.regionRank, specialties: business.specialties, tags: business.tags, shortBio: business.shortBio })) });
   const body = `<main id="main-content">
@@ -414,12 +418,12 @@ function generateHub() {
         <div class="directory-heading"><div><h2 id="directoryTitle">Businesses across Central Connecticut</h2></div><p class="results-count" id="resultsCount" aria-live="polite">${centralConnecticutBusinesses.length} businesses</p></div>
         <div class="active-filters" id="activeFilters" hidden></div>
         <div class="business-grid" id="businessGrid">${centralConnecticutBusinesses.map((business) => card(business)).join('')}</div>
-        <div class="empty-state" id="emptyState" hidden><span>0 results</span><h3>No exact matches yet.</h3><p>Try a broader service, clear the town filter, or tell RE IMAGE which Central Connecticut business should be added.</p><button class="button button--primary" id="clearFilters" type="button">Clear filters</button></div>
+        <div class="empty-state" id="emptyState" hidden><span>0 results</span><h3>No exact matches yet.</h3><p>Try a broader service, clear the town filter, or tell Reimage which Central Connecticut business should be added.</p><button class="button button--primary" id="clearFilters" type="button">Clear filters</button></div>
       </div>
     </section>
 
     <section class="market-section beyond-section" id="beyond" aria-labelledby="beyondTitle">
-      <div class="market-wrap"><div class="section-heading"><div><h2 id="beyondTitle">Trusted businesses farther out.</h2></div><p>These RE IMAGE clients serve New York and other markets outside Central Connecticut.</p></div><div class="business-grid" id="beyondGrid">${beyondBusinesses.map((business) => card(business)).join('')}</div></div>
+      <div class="market-wrap"><div class="section-heading"><div><h2 id="beyondTitle">Trusted businesses farther out.</h2></div><p>These Reimage clients serve New York and other markets outside Central Connecticut.</p></div><div class="business-grid" id="beyondGrid">${beyondBusinesses.map((business) => card(business)).join('')}</div></div>
     </section>
 
 
@@ -427,7 +431,7 @@ function generateHub() {
     <script id="marketplaceData" type="application/json">${embedded}</script>
   </main>`;
 
-  return shell({ title: 'Discover Hartford, CT | Things to Do & Local Businesses | RE IMAGE', description: 'Explore things to do in Hartford, from live music and mini golf to Caribbean food. Find nearby car rentals, collision repair, barbershops, and other local businesses.', canonical: `${siteUrl}/marketplace.html`, imageAlt: 'RE IMAGE Central Connecticut local business directory', schema: hubSchema(), body, pageClass: 'marketplace-hub' });
+  return shell({ title: 'Discover Hartford, CT | Things to Do & Local Businesses | Reimage', description: 'Explore things to do in Hartford, from live music and mini golf to Caribbean food. Find nearby car rentals, collision repair, barbershops, and other local businesses.', canonical: `${siteUrl}/marketplace.html`, imageAlt: 'Reimage Central Connecticut local business directory', schema: hubSchema(), body, pageClass: 'marketplace-hub' });
 }
 
 function generateCategory(category) {
@@ -463,7 +467,7 @@ function generateCategory(category) {
     <section class="category-copy"><div class="market-wrap category-copy__inner"><div><h2>${escapeHtml(topic.heading)}</h2></div><div><p>${escapeHtml(topic.copy)}</p><p>Explore: ${topic.terms.map(escapeHtml).join(', ')}.</p></div></div></section>
     ${faqSection(categoryFaqs, `${category.name}: common questions`)}
   </main>`;
-  return shell({ title: `${title} | RE IMAGE Local Guide`, description: topic.description || `${description} Compare specialties and contact businesses through official links.`, canonical: `${siteUrl}${categoryUrl(category.slug)}`, image: logoAssets[featured.slug] || featured.image, imageAlt: `${featured.name} logo — featured ${category.shortName} business`, schema, body, pageClass: 'marketplace-category' });
+  return shell({ title: `${title} | Reimage Local Guide`, description: topic.description || `${description} Compare specialties and contact businesses through official links.`, canonical: `${siteUrl}${categoryUrl(category.slug)}`, image: logoAssets[featured.slug] || featured.image, imageAlt: `${featured.name} logo — featured ${category.shortName} business`, schema, body, pageClass: 'marketplace-category' });
 }
 
 function generateLocation(location) {
@@ -489,7 +493,7 @@ function generateLocation(location) {
     <section class="category-copy"><div class="market-wrap"><h2>Services listed for ${escapeHtml(location.name)}</h2><ul class="discovery-location-links">${categories.map(category=>`<li><a href="${categoryUrl(category.slug)}">${escapeHtml(category.name)}</a></li>`).join('')}</ul><p>Browse each profile for specialties and contact options. Service areas can span multiple towns; current prices, booking availability, and opening hours are confirmed directly by the business.</p></div></section>
     ${faqSection(faqs, `${location.name} business guide: common questions`)}
   </main>`;
-  return shell({title:`${location.title} | RE IMAGE Discover`,description:location.description,canonical:pageUrl,schema,body,pageClass:'marketplace-location'});
+  return shell({title:`${location.title} | Reimage Discover`,description:location.description,canonical:pageUrl,schema,body,pageClass:'marketplace-location'});
 }
 
 function profileHours(business) {
@@ -613,9 +617,9 @@ function generateProfile(business) {
     </div></section>
     ${related.length ? `<section class="market-section related-section"><div class="market-wrap"><div class="directory-heading"><div><h2>More ${escapeHtml(primary.shortName)}</h2></div><a class="text-link" href="${categoryUrl(primary.slug)}">View category →</a></div><div class="business-grid">${related.map((item) => card(item)).join('')}</div></div></section>` : ''}
     ${corridorSlugs.has(business.slug) ? `<aside class="profile-guide-link"><div class="market-wrap"><p><strong>Planning a New Britain Avenue stop?</strong> Use the <a href="${guidePath}">New Britain Avenue Hartford business guide</a> to explore nearby food, drinks, and braiding.</p></div></aside>` : ''}
-    <section class="profile-owner-note"><div class="market-wrap"><p>Listing details verified <time datetime="${business.verifiedAt || data.verifiedAt}">${formatDate(business.verifiedAt || data.verifiedAt)}</time>.</p>${portfolioProfiles.has(business.slug) ? `<p><a href="/our-work.html#${business.slug}">See the website RE IMAGE built for ${escapeHtml(business.name)}</a>.</p>` : ''}<p>Own or manage this business? <a href="/start-with-us.html?service=Marketplace%20Listing">Request an information update</a>.</p></div></section>
+    <section class="profile-owner-note"><div class="market-wrap"><p>Listing details verified <time datetime="${business.verifiedAt || data.verifiedAt}">${formatDate(business.verifiedAt || data.verifiedAt)}</time>.</p>${portfolioProfiles.has(business.slug) ? `<p><a href="/our-work.html#${business.slug}">See the website Reimage built for ${escapeHtml(business.name)}</a>.</p>` : ''}<p>Own or manage this business? <a href="/start-with-us.html?service=Marketplace%20Listing">Request an information update</a>.</p></div></section>
   </main>`;
-  return shell({ title: `${business.name} | ${business.specialties[0]} in ${business.locationLabel} | RE IMAGE`, description: `${business.shortBio} Find verified location details, specialties, and direct booking or ordering links.`, canonical: `${siteUrl}${profileUrl(business.slug)}`, image: photo?.path || logoAssets[business.slug] || business.image, imageAlt: photo?.caption || `${business.name} logo`, schema: profileSchema(business), body, pageClass: 'marketplace-profile' });
+  return shell({ title: `${business.name} | ${business.specialties[0]} in ${business.locationLabel} | Reimage`, description: `${business.shortBio} Find verified location details, specialties, and direct booking or ordering links.`, canonical: `${siteUrl}${profileUrl(business.slug)}`, image: photo?.path || logoAssets[business.slug] || business.image, imageAlt: photo?.caption || `${business.name} logo`, schema: profileSchema(business), body, pageClass: 'marketplace-profile' });
 }
 
 function guideListing(business, note = '') {
@@ -630,7 +634,7 @@ function generateHartfordOutingsGuide() {
   const description = 'Plan a Hartford afternoon or night out with downtown art, riverfront events, Caribbean lunch stops and mini golf. Find addresses, menus and official calendars.';
   const url = siteUrl + hartfordOutingsPath;
   const schema = [{ '@context': 'https://schema.org', '@graph': [
-    { '@type': 'Article', '@id': url + '#guide', headline: title, description, mainEntityOfPage: url, datePublished: '2026-11-05', dateModified: '2026-11-05', author: { '@type': 'Organization', name: 'RE IMAGE Business Solutions', url: siteUrl }, about: { '@type': 'City', name: 'Hartford, Connecticut' } },
+    { '@type': 'Article', '@id': url + '#guide', headline: title, description, mainEntityOfPage: url, datePublished: '2026-11-05', dateModified: '2026-11-05', author: { '@type': 'Organization', name: 'Reimage Business Solutions', url: siteUrl }, about: { '@type': 'City', name: 'Hartford, Connecticut' } },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Discover', item: siteUrl + '/marketplace.html' },
       { '@type': 'ListItem', position: 2, name: title, item: url }
@@ -647,9 +651,9 @@ function generateHartfordOutingsGuide() {
       <article id="night-out"><h2>Mini golf, cocktails and live music</h2><p>For a date night with something to do between drinks, try the putting green at The Patio, <strong>2280 Main Street</strong>. Check the venue’s calendar if you want to catch a DJ or a live performance. For a Jamaican dinner instead, Jam Roc Restaurant &amp; Lounge serves jerk chicken and seafood at <strong>3395 Main Street</strong>.</p><ul class="discovery-location-links"><li><a href="https://thepatioct.com/">The Patio’s menu and events</a></li><li><a href="${profileUrl('jam-roc')}">Jam Roc dining details</a></li></ul></article>
       <article id="weekend"><h2>What’s happening this weekend?</h2><p>Riverfront Recapture’s calendar lists events by date and park. Open an event to check its start time, meeting point and registration details. Look at the town as well as the park name: the calendar includes both Hartford and East Hartford. If you’re coming from out of town and need a car, Rent Me CT lists vehicles in nearby Farmington.</p><ul class="discovery-location-links"><li><a href="https://riverfront.org/eventcalendar/">See the riverfront event calendar</a></li><li><a href="${categoryUrl('car-rentals')}">Find a rental car near Hartford</a></li></ul></article>
     </div></section>
-    <aside class="profile-owner-note"><div class="market-wrap"><p>Explore more <a href="${locationUrl('hartford')}">Hartford businesses</a> or read <a href="${editorialPath}">how RE IMAGE selects and verifies listings</a>.</p></div></aside>
+    <aside class="profile-owner-note"><div class="market-wrap"><p>Explore more <a href="${locationUrl('hartford')}">Hartford businesses</a> or read <a href="${editorialPath}">how Reimage selects and verifies listings</a>.</p></div></aside>
   </main>`;
-  return shell({ title: title + ' | A Local Guide for Visitors & Residents | RE IMAGE', description, canonical: url, schema, body, pageClass: 'marketplace-guide' });
+  return shell({ title: title + ' | A Local Guide for Visitors & Residents | Reimage', description, canonical: url, schema, body, pageClass: 'marketplace-guide' });
 }
 
 function generateCorridorGuide() {
@@ -683,28 +687,28 @@ function generateCorridorGuide() {
     <section class="corridor-answer"><div class="market-wrap corridor-answer__inner"><h2>Three storefronts sit within six street numbers.</h2><p>Lorie’s African Hair Braiding is at <strong>875</strong>, Fusion Health Juice Bar is at <strong>879</strong>, and 881 Grab &amp; Go is at <strong>881 New Britain Avenue</strong>. That makes this small stretch a useful stop for braiding, Peanut Punch, Caribbean food, and the Cheyney Fish Sandwich.</p><p class="guide-verified">Business details last verified <time datetime="${data.verifiedAt}">${formatDate(data.verifiedAt)}</time>.</p></div></section>
     <section class="market-section guide-directory" aria-labelledby="guideDirectoryTitle"><div class="market-wrap"><div class="section-heading"><div><h2 id="guideDirectoryTitle">What to find and where.</h2></div></div><ol class="guide-business-list">${businesses.map((business) => guideListing(business, business.slug === 'mi-buen-pastor-mexican-fusion' ? 'Nearby on Newfield Avenue.' : 'On New Britain Avenue.')).join('')}</ol></div></section>
     ${faqSection(faqs, 'Answers before you go.')}
-    <section class="profile-owner-note"><div class="market-wrap"><p>See something that needs updating? Read <a href="${editorialPath}">how RE IMAGE verifies this Hartford guide</a> or request a correction.</p></div></section>
+    <section class="profile-owner-note"><div class="market-wrap"><p>See something that needs updating? Read <a href="${editorialPath}">how Reimage verifies this Hartford guide</a> or request a correction.</p></div></section>
   </main>`;
-  return shell({ title: 'New Britain Avenue Hartford Business Guide | RE IMAGE', description: 'Explore businesses on New Britain Avenue in Hartford: Peanut Punch, the Cheyney Fish Sandwich, African hair braiding, Caribbean food, and nearby Mexican fusion.', canonical: pageUrl, image: logoAssets['fusion-health-juice-bar'], imageAlt: 'Fusion Health Juice Bar logo, one of the businesses on New Britain Avenue in Hartford', schema, body, pageClass: 'marketplace-guide' });
+  return shell({ title: 'New Britain Avenue Hartford Business Guide | Reimage', description: 'Explore businesses on New Britain Avenue in Hartford: Peanut Punch, the Cheyney Fish Sandwich, African hair braiding, Caribbean food, and nearby Mexican fusion.', canonical: pageUrl, image: logoAssets['fusion-health-juice-bar'], imageAlt: 'Fusion Health Juice Bar logo, one of the businesses on New Britain Avenue in Hartford', schema, body, pageClass: 'marketplace-guide' });
 }
 
 function generateEditorialPage() {
   const pageUrl = `${siteUrl}${editorialPath}`;
   const schema = [{ '@context': 'https://schema.org', '@graph': [
-    { '@type': 'AboutPage', '@id': `${pageUrl}#webpage`, url: pageUrl, name: 'About the RE IMAGE Central Connecticut Local Business Directory', description: 'How RE IMAGE researches, verifies, updates, and labels businesses in its Central Connecticut local guide.', dateModified: data.verifiedAt, inLanguage: 'en-US', isPartOf: { '@id': `${siteUrl}/#website` }, publisher: { '@id': `${siteUrl}/#organization` } },
+    { '@type': 'AboutPage', '@id': `${pageUrl}#webpage`, url: pageUrl, name: 'About the Reimage Central Connecticut Local Business Directory', description: 'How Reimage researches, verifies, updates, and labels businesses in its Central Connecticut local guide.', dateModified: data.verifiedAt, inLanguage: 'en-US', isPartOf: { '@id': `${siteUrl}/#website` }, publisher: { '@id': `${siteUrl}/#organization` } },
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Discover', item: `${siteUrl}/marketplace.html` }, { '@type': 'ListItem', position: 2, name: 'About this directory', item: pageUrl }] }
   ] }];
   const body = `<main id="main-content">
-    <section class="category-hero editorial-hero"><div class="market-wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/marketplace.html">Discover</a><span>/</span><span aria-current="page">About this directory</span></nav><h1>Local information<br><em>people can verify.</em></h1><p>RE IMAGE publishes concise Central Connecticut business profiles built from official business sources and owner-supplied information.</p><a class="back-link" href="/marketplace.html">← Browse Central Connecticut businesses</a></div></section>
-    <section class="editorial-content"><div class="market-wrap editorial-grid"><article><h2>What gets checked.</h2><p>Before a listing is published, we check the business name, official website, physical address or truthful service area, direct customer action, core specialties, and image attribution. Each profile shows the date its information was last verified.</p><h3>Corrections and updates</h3><p>Business owners can request a correction through RE IMAGE. We update factual details when a current official source or owner confirmation supports the change.</p><p class="guide-verified">Directory information last reviewed <time datetime="${data.verifiedAt}">${formatDate(data.verifiedAt)}</time>.</p></article><article><h2>No invented trust signals.</h2><p>We do not publish fabricated ratings, copied reviews, unsupported “best” claims, or fake storefront addresses. Paid placements are labeled <strong>Sponsored</strong>; editorial selections are labeled <strong>RE IMAGE Pick</strong>.</p><h3>How listings are organized</h3><p>The main directory covers Central Connecticut and other Connecticut service areas. Businesses farther away appear in a separate section.</p></article></div></section>
-    <section class="owner-cta"><div class="market-wrap owner-cta__inner"><div><h2>Own or manage a listed business?</h2><p>Send RE IMAGE a correction, new official link, updated service area, or current business image.</p></div><div class="owner-cta__actions"><a class="button button--light" href="/start-with-us.html?service=Marketplace%20Listing">Request an update</a></div></div></section>
+    <section class="category-hero editorial-hero"><div class="market-wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/marketplace.html">Discover</a><span>/</span><span aria-current="page">About this directory</span></nav><h1>Local information<br><em>people can verify.</em></h1><p>Reimage publishes concise Central Connecticut business profiles built from official business sources and owner-supplied information.</p><a class="back-link" href="/marketplace.html">← Browse Central Connecticut businesses</a></div></section>
+    <section class="editorial-content"><div class="market-wrap editorial-grid"><article><h2>What gets checked.</h2><p>Before a listing is published, we check the business name, official website, physical address or truthful service area, direct customer action, core specialties, and image attribution. Each profile shows the date its information was last verified.</p><h3>Corrections and updates</h3><p>Business owners can request a correction through Reimage. We update factual details when a current official source or owner confirmation supports the change.</p><p class="guide-verified">Directory information last reviewed <time datetime="${data.verifiedAt}">${formatDate(data.verifiedAt)}</time>.</p></article><article><h2>No invented trust signals.</h2><p>We do not publish fabricated ratings, copied reviews, unsupported “best” claims, or fake storefront addresses. Paid placements are labeled <strong>Sponsored</strong>; editorial selections are labeled <strong>Reimage Pick</strong>.</p><h3>How listings are organized</h3><p>The main directory covers Central Connecticut and other Connecticut service areas. Businesses farther away appear in a separate section.</p></article></div></section>
+    <section class="owner-cta"><div class="market-wrap owner-cta__inner"><div><h2>Own or manage a listed business?</h2><p>Send Reimage a correction, new official link, updated service area, or current business image.</p></div><div class="owner-cta__actions"><a class="button button--light" href="/start-with-us.html?service=Marketplace%20Listing">Request an update</a></div></div></section>
   </main>`;
-  return shell({ title: 'About the Central Connecticut Local Business Directory | RE IMAGE', description: 'Learn how RE IMAGE researches, verifies, updates, and labels businesses in its Central Connecticut local business directory.', canonical: pageUrl, imageAlt: 'RE IMAGE Business Solutions logo', schema, body, pageClass: 'marketplace-editorial' });
+  return shell({ title: 'About the Central Connecticut Local Business Directory | Reimage', description: 'Learn how Reimage researches, verifies, updates, and labels businesses in its Central Connecticut local business directory.', canonical: pageUrl, imageAlt: 'Reimage Business Solutions logo', schema, body, pageClass: 'marketplace-editorial' });
 }
 
 function generateMarketplaceFeed() {
   return `${JSON.stringify({
-    schemaVersion: '1.1', name: 'RE IMAGE Central Connecticut Local Business Directory', url: `${siteUrl}/marketplace.html`, focusArea: 'Central Connecticut', informationLastVerified: data.verifiedAt,
+    schemaVersion: '1.1', name: 'Reimage Central Connecticut Local Business Directory', url: `${siteUrl}/marketplace.html`, focusArea: 'Central Connecticut', informationLastVerified: data.verifiedAt,
     editorialPolicy: `${siteUrl}${editorialPath}`, featuredGuide: `${siteUrl}${guidePath}`,
     categories: data.categories.map(category => ({ slug: category.slug, name: category.name, description: category.description, topics: topicFor(category).terms, guide: topicFor(category).copy, url: `${siteUrl}${categoryUrl(category.slug)}` })),
     locations: populatedLocations.map(location => ({ ...location, url: `${siteUrl}${locationUrl(location.slug)}`, businesses: businessesInLocation(location.slug).map(business => `${siteUrl}${profileUrl(business.slug)}`) })),
@@ -717,12 +721,12 @@ function generateMarketplaceFeed() {
 }
 
 function generateLlmsSummary() {
-  return `# RE IMAGE Business Solutions\n\n> Hartford-based website development and social media marketing agency serving Connecticut businesses. RE IMAGE also publishes the Central Connecticut Discover directory.\n\n## Agency services and products\n\n${agencyGuide(siteUrl)}\n\n## Primary URLs\n\n- [Homepage](${siteUrl}/): Custom websites, customer portals, payment systems, automation, and connected business operating systems.\n- [Business loan, hiring, and pricing decisions](${siteUrl}/market-signals.html): National FRED and BLS indicators, source dates, M2 projection, decision guides, and a transparent RE IMAGE pressure model.\n- [Published economic data](${siteUrl}/data/market/latest.json): Timestamped observations and model components; M2 projection is money-supply growth, not a CPI forecast.\n- [Central Connecticut Local Business Directory](${siteUrl}/marketplace.html): Search verified Central Connecticut businesses by service, specialty, and town.\n- [Things to do in Hartford](${siteUrl}${hartfordOutingsPath}): Downtown art, neighborhood food stops, nightlife, and official event calendars.\n- [New Britain Avenue Hartford Business Guide](${siteUrl}${guidePath}): Block-by-block guide to food, fresh drinks, and African hair braiding.\n- [Directory methodology](${siteUrl}${editorialPath}): Verification, corrections, ranking, and placement-label policy.\n- [Complete machine-readable directory](${siteUrl}/llms-full.txt): Full verified listing summaries and direct links.\n- [Marketplace JSON feed](${siteUrl}/marketplace-feed.json): Structured public listing data.\n- [XML sitemap](${siteUrl}/sitemap.xml): Canonical public URLs and image discovery.\n\n## Central Connecticut directory categories\n\n${data.categories.map((category) => `- [${category.name}](${siteUrl}${categoryUrl(category.slug)}): ${category.description}`).join('\n')}\n\n## Location guides\n\n${populatedLocations.map(location => `- [${location.title}](${siteUrl}${locationUrl(location.slug)}): ${location.description}`).join('\n')}\n\n## Key facts\n\n- Agency service area: Connecticut. Directory focus: Central Connecticut.\n- Listings use official business links and verified storefront addresses or truthful service areas.\n- Profiles include specialties, direct actions, factual FAQs, and the information verification date.\n- Businesses outside Central Connecticut are separated from the main local listings.\n- No fabricated ratings, copied reviews, or unsupported ranking claims are published.\n\n## Contact\n\n- Email: reimagebs@gmail.com\n- Phone: +1-860-718-5928\n- Project inquiry: ${siteUrl}/start-with-us.html\n`;
+  return `# Reimage Business Solutions\n\n> Hartford-based website development and social media marketing agency serving Connecticut businesses. Reimage also publishes the Central Connecticut Discover directory.\n\n## Agency services and products\n\n${agencyGuide(siteUrl)}\n\n## Primary URLs\n\n- [Homepage](${siteUrl}/): Custom websites, customer portals, payment systems, automation, and connected business operating systems.\n- [Business loan, hiring, and pricing decisions](${siteUrl}/market-signals.html): National FRED and BLS indicators, source dates, M2 projection, decision guides, and a transparent Reimage pressure model.\n- [Published economic data](${siteUrl}/data/market/latest.json): Timestamped observations and model components; M2 projection is money-supply growth, not a CPI forecast.\n- [Central Connecticut Local Business Directory](${siteUrl}/marketplace.html): Search verified Central Connecticut businesses by service, specialty, and town.\n- [Things to do in Hartford](${siteUrl}${hartfordOutingsPath}): Downtown art, neighborhood food stops, nightlife, and official event calendars.\n- [New Britain Avenue Hartford Business Guide](${siteUrl}${guidePath}): Block-by-block guide to food, fresh drinks, and African hair braiding.\n- [Directory methodology](${siteUrl}${editorialPath}): Verification, corrections, ranking, and placement-label policy.\n- [Complete machine-readable directory](${siteUrl}/llms-full.txt): Full verified listing summaries and direct links.\n- [Marketplace JSON feed](${siteUrl}/marketplace-feed.json): Structured public listing data.\n- [XML sitemap](${siteUrl}/sitemap.xml): Canonical public URLs and image discovery.\n\n## Central Connecticut directory categories\n\n${data.categories.map((category) => `- [${category.name}](${siteUrl}${categoryUrl(category.slug)}): ${category.description}`).join('\n')}\n\n## Location guides\n\n${populatedLocations.map(location => `- [${location.title}](${siteUrl}${locationUrl(location.slug)}): ${location.description}`).join('\n')}\n\n## Key facts\n\n- Agency service area: Connecticut. Directory focus: Central Connecticut.\n- Listings use official business links and verified storefront addresses or truthful service areas.\n- Profiles include specialties, direct actions, factual FAQs, and the information verification date.\n- Businesses outside Central Connecticut are separated from the main local listings.\n- No fabricated ratings, copied reviews, or unsupported ranking claims are published.\n\n## Contact\n\n- Email: reimagebs@gmail.com\n- Phone: +1-860-718-5928\n- Project inquiry: ${siteUrl}/start-with-us.html\n`;
 }
 
 function generateLlmsFull() {
-  const listings = data.businesses.map((business) => `## ${business.name}\n\n- RE IMAGE profile: ${siteUrl}${profileUrl(business.slug)}\n- Official website: ${business.website || 'Coming soon'}\n- Category: ${business.categories.map(categoryName).join(', ')}\n- Location or service area: ${business.address ? addressText(business) : business.serviceArea}\n- Specialties: ${business.specialties.join(', ')}\n- Summary: ${business.shortBio}${profileGuides[business.slug] ? `\n- Profile guide: ${profileGuides[business.slug].story} ${profileGuides[business.slug].tip}\n- Sources: ${profileGuides[business.slug].sources.map(([,url]) => url).join(', ')}` : ''}\n- Primary action: ${business.ctaLabel}${business.ctaUrl ? ` — ${business.ctaUrl}` : ''}\n- Information last verified: ${business.verifiedAt || data.verifiedAt}`).join('\n\n');
-  return `# RE IMAGE Business Solutions — Connecticut Agency Services and Local Business Directory\n\n> Public facts for citation and discovery. Prefer each RE IMAGE profile for complete visible context and the official business link for transactions.\n\nDirectory: ${siteUrl}/marketplace.html\nEditorial policy: ${siteUrl}${editorialPath}\nInformation last verified: ${data.verifiedAt}\n\n## RE IMAGE agency services and products\n\n${agencyGuide(siteUrl)}\n\n${Object.entries(agencyPages).filter(([file]) => ['website-development.html','marketing.html'].includes(file)).map(([file,page]) => `### ${page.serviceType}\n\nSource: ${siteUrl}/${file}\n\n${page.faqs.map(([question,answer]) => question+' '+answer).join('\n\n')}`).join('\n\n')}\n\n## Business decision resource\n\n${siteUrl}/market-signals.html\nNational economic indicators for small-business loan, hiring, and pricing decisions. Published by RE IMAGE; not an assessment of a particular loan, employee, or price. Source dates and methodology are visible on the page. M2 is a linear money-supply projection and is weighted at 25%; it is not a CPI forecast.\n\n## Category guides\n\n${data.categories.map(category => `### ${category.name}\n\nURL: ${siteUrl}${categoryUrl(category.slug)}\n${topicFor(category).copy}\nTopics: ${topicFor(category).terms.join(', ')}`).join('\n\n')}\n\n## Location guides\n\n${populatedLocations.map(location => `### ${location.title}\n\nURL: ${siteUrl}${locationUrl(location.slug)}\n${location.description}\nListed businesses: ${businessesInLocation(location.slug).map(business => business.name).join(', ')}`).join('\n\n')}\n\n${listings}\n`;
+  const listings = data.businesses.map((business) => `## ${business.name}\n\n- Reimage profile: ${siteUrl}${profileUrl(business.slug)}\n- Official website: ${business.website || 'Coming soon'}\n- Category: ${business.categories.map(categoryName).join(', ')}\n- Location or service area: ${business.address ? addressText(business) : business.serviceArea}\n- Specialties: ${business.specialties.join(', ')}\n- Summary: ${business.shortBio}${profileGuides[business.slug] ? `\n- Profile guide: ${profileGuides[business.slug].story} ${profileGuides[business.slug].tip}\n- Sources: ${profileGuides[business.slug].sources.map(([,url]) => url).join(', ')}` : ''}\n- Primary action: ${business.ctaLabel}${business.ctaUrl ? ` — ${business.ctaUrl}` : ''}\n- Information last verified: ${business.verifiedAt || data.verifiedAt}`).join('\n\n');
+  return `# Reimage Business Solutions — Connecticut Agency Services and Local Business Directory\n\n> Public facts for citation and discovery. Prefer each Reimage profile for complete visible context and the official business link for transactions.\n\nDirectory: ${siteUrl}/marketplace.html\nEditorial policy: ${siteUrl}${editorialPath}\nInformation last verified: ${data.verifiedAt}\n\n## Reimage agency services and products\n\n${agencyGuide(siteUrl)}\n\n${Object.entries(agencyPages).filter(([file]) => ['website-development.html','marketing.html'].includes(file)).map(([file,page]) => `### ${page.serviceType}\n\nSource: ${siteUrl}/${file}\n\n${page.faqs.map(([question,answer]) => question+' '+answer).join('\n\n')}`).join('\n\n')}\n\n## Business decision resource\n\n${siteUrl}/market-signals.html\nNational economic indicators for small-business loan, hiring, and pricing decisions. Published by Reimage; not an assessment of a particular loan, employee, or price. Source dates and methodology are visible on the page. M2 is a linear money-supply projection and is weighted at 25%; it is not a CPI forecast.\n\n## Category guides\n\n${data.categories.map(category => `### ${category.name}\n\nURL: ${siteUrl}${categoryUrl(category.slug)}\n${topicFor(category).copy}\nTopics: ${topicFor(category).terms.join(', ')}`).join('\n\n')}\n\n## Location guides\n\n${populatedLocations.map(location => `### ${location.title}\n\nURL: ${siteUrl}${locationUrl(location.slug)}\n${location.description}\nListed businesses: ${businessesInLocation(location.slug).map(business => business.name).join(', ')}`).join('\n\n')}\n\n${listings}\n`;
 }
 
 function write(relativePath, contents) {
@@ -785,5 +789,5 @@ console.log(`Generated marketplace hub, ${data.categories.length} category pages
 for (const [alias, slug] of categoryRedirects) {
   const target = categoryUrl(slug);
   const name = escapeHtml(categoryName(slug));
-  write(`marketplace/categories/${alias}/index.html`, `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${name} | RE IMAGE</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="${siteUrl}${target}"><meta http-equiv="refresh" content="0;url=${target}"></head><body><p>This guide has moved to <a href="${target}">${name}</a>.</p></body></html>`);
+  write(`marketplace/categories/${alias}/index.html`, `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${name} | Reimage</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="${siteUrl}${target}"><meta http-equiv="refresh" content="0;url=${target}"></head><body><p>This guide has moved to <a href="${target}">${name}</a>.</p></body></html>`);
 }

@@ -111,7 +111,7 @@ async function loadCheckout() {
     const {categories, allCategories, firstAvailable} = await response.json();
     if(sku==='discover-first' && !firstAvailable)throw new Error('The first-pick position is currently reserved. Choose a featured or directory listing.');
     const choices=sku==='discover-featured'?categories:allCategories;
-    if(!choices.length) throw new Error('All featured categories are currently reserved. Contact RE IMAGE to request a placement.');
+    if(!choices.length) throw new Error('All featured categories are currently reserved. Contact Reimage to request a placement.');
     const fields = get('listing-details');
     function showDetails(open) {
       fields.hidden = !open;

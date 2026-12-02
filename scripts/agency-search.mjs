@@ -1,12 +1,12 @@
 // Public summaries are shared by page metadata, the sitemap, and machine-readable guides.
 export const agencyPages = {
   'index.html': {
-    title: 'Connecticut Web Design & Social Media Marketing Agency | RE IMAGE',
-    description: 'RE IMAGE builds business websites, designs digital menu screens for restaurants, and produces weekly social media content for Connecticut businesses.',
+    title: 'Connecticut Web Design & Social Media Marketing Agency | Reimage',
+    description: 'Reimage builds business websites, designs digital menu screens for restaurants, and produces weekly social media content for Connecticut businesses.',
     type: 'WebPage'
   },
   'website-development.html': {
-    title: 'Connecticut Web Design & Website Development Packages | RE IMAGE',
+    title: 'Connecticut Web Design & Website Development Packages | Reimage',
     description: 'Compare Foundation, Business Hub, Operations, and Enterprise websites. See setup and monthly pricing, customer portals, and Connecticut projects from Munroe’s to RentMeCT.',
     type: 'Service', serviceType: 'Website design and development',
     faqTitle: 'Website package questions',
@@ -18,8 +18,8 @@ export const agencyPages = {
     ]
   },
   'marketing.html': {
-    title: 'Connecticut Social Media Marketing & Weekly Content Packages | RE IMAGE',
-    description: 'Compare weekly social media marketing from $399. RE IMAGE scripts, films, edits, and posts for Connecticut businesses, with a website included in each package.',
+    title: 'Connecticut Social Media Marketing & Weekly Content Packages | Reimage',
+    description: 'Compare weekly social media marketing from $399. Reimage scripts, films, edits, and posts for Connecticut businesses, with a website included in each package.',
     type: 'Service', serviceType: 'Social media marketing and on-site content production',
     faqTitle: 'Weekly marketing questions',
     faqs: [
@@ -30,47 +30,47 @@ export const agencyPages = {
     ]
   },
   'restaurant-menu-screens.html': {
-    title: "Digital menu board design for Connecticut restaurants | RE IMAGE",
-    description: "See how RE IMAGE organized digital menu screens for Fusion Health Juice Bar and Las Tortas MX, from drink categories to a step-by-step ordering guide.",
+    title: "Digital menu board design for Connecticut restaurants | Reimage",
+    description: "See how Reimage organized digital menu screens for Fusion Health Juice Bar and Las Tortas MX, from drink categories to a step-by-step ordering guide.",
     type: 'WebPage'
   },
   'food-truck-websites.html': {
-    title: "Website design for food trucks and catering | RE IMAGE",
+    title: "Website design for food trucks and catering | Reimage",
     description: "Explore the Lunch Box food truck website, where guests can find the truck, browse food and catering menus, and start an online order.",
     type: 'WebPage'
   },
   'auto-shop-estimate-systems.html': {
-    title: "Online estimate systems for Connecticut auto shops | RE IMAGE",
+    title: "Online estimate systems for Connecticut auto shops | Reimage",
     description: "Compare Car Craft’s photo estimate intake with Action Audio’s installation requests and vehicle updates. See how the website supports the shop’s next step.",
     type: 'WebPage'
   },
   'rental-fleet-portals.html': {
-    title: "Customer and staff portals for vehicle rental businesses | RE IMAGE",
+    title: "Customer and staff portals for vehicle rental businesses | Reimage",
     description: "Use RentMeCT’s live fleet, rental manager and customer portal to plan the public, renter and staff views of a vehicle rental website.",
     type: 'WebPage'
   },
   'restaurant-social-media.html': {
-    title: "Social media content for Connecticut restaurants | RE IMAGE",
-    description: "Connect restaurant reels to menus, reservations and catering pages. See Fish N Tingz and Lunch Box examples from RE IMAGE’s Connecticut portfolio.",
+    title: "Social media content for Connecticut restaurants | Reimage",
+    description: "Connect restaurant reels to menus, reservations and catering pages. See Fish N Tingz and Lunch Box examples from Reimage’s Connecticut portfolio.",
     type: 'WebPage'
   },
   'local-service-websites.html': {
-    title: "Local service website design for Connecticut businesses | RE IMAGE",
+    title: "Local service website design for Connecticut businesses | Reimage",
     description: "See how Munroe’s Tire Service and Action Audio organize service information, location details and contact options for Connecticut customers.",
     type: 'WebPage'
   },
   'car-craft-website.html': {
     title: 'Auto Body Shop Website Design in West Hartford | Car Craft Case Study',
-    description: 'See the photo estimate form and lead dashboard RE IMAGE built for Car Craft Auto Body & Towing in West Hartford, Connecticut.',
+    description: 'See the photo estimate form and lead dashboard Reimage built for Car Craft Auto Body & Towing in West Hartford, Connecticut.',
     type: 'WebPage'
   },
   'rentmect-booking-website.html': {
     title: 'Connecticut Rental Booking Website Design | RentMeCT Case Study',
-    description: 'Explore the Connecticut vehicle rental website RE IMAGE built for RentMeCT, from fleet availability to bookings, rental status, and signed agreements.',
+    description: 'Explore the Connecticut vehicle rental website Reimage built for RentMeCT, from fleet availability to bookings, rental status, and signed agreements.',
     type: 'WebPage'
   },
   'products.html': {
-    title: 'Restaurant Menu Screens, QR Stands, Business Cards & Time Stations | RE IMAGE',
+    title: 'Restaurant Menu Screens, QR Stands, Business Cards & Time Stations | Reimage',
     description: 'Restaurant menu screen design is $499, with an optional $199 photo or video shoot. Explore QR stands, custom business cards, and employee Time Stations.',
     type: 'CollectionPage',
     items: [
@@ -81,7 +81,7 @@ export const agencyPages = {
     ]
   },
   'discover-plans.html': {
-    title: 'Central Connecticut Business Directory Listing & Featured Plans | RE IMAGE',
+    title: 'Central Connecticut Business Directory Listing & Featured Plans | Reimage',
     description: 'List your business on Discover for $4.99 per month, get featured for $14.99, or choose first pick for $29.99. Compare placements in the Central Connecticut directory.',
     type: 'Service', serviceType: 'Business directory listing and featured placement',
     faqTitle: 'Discover listing questions',
@@ -97,6 +97,6 @@ export function agencyGuide(siteUrl) {
   return pages.map(([file, page]) => `- [${page.title.split(' | ')[0]}](${siteUrl}/${file}): ${page.description}`).concat(
     `- [Client portfolio](${siteUrl}/our-work.html): Explore The Patio in Hartford, Fish N Tingz in Manchester, and Action Audio in Hartford and Wethersfield, with screenshots of the websites and examples of filmed content.`,
     `- [Growth Foundation](${siteUrl}/growth-foundation.html) and [Full Scale](${siteUrl}/full-scale-system.html): Weekly filming and social media plans with six-month contracts.`,
-    `- [Start a project](${siteUrl}/start-with-us.html): Contact RE IMAGE about a website or marketing project.`
+    `- [Start a project](${siteUrl}/start-with-us.html): Contact Reimage about a website or marketing project.`
   ).join('\n');
 }

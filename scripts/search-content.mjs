@@ -1,6 +1,6 @@
 // Shared visible copy and structured-data content. Keep claims tied to published sources.
 export const marketSearch = {
-  title: 'Business Loan, Hiring & Pricing Decisions | Market Signals | RE IMAGE',
+  title: 'Business Loan, Hiring & Pricing Decisions | Market Signals | Reimage',
   description: 'Compare economic indicators for small-business loan, hiring, and pricing decisions. Track interest rates, labor costs, inflation, fuel, and projected M2 growth.',
   reviewed: '2026-10-06',
   topics: ['Small business loan decisions', 'Small business hiring decisions', 'Small business pricing decisions', 'Business cost pressure', 'M2 money supply growth'],
@@ -34,8 +34,8 @@ export const marketSearch = {
     ['Which economic indicators help with small-business loan decisions?', 'Interest rates provide borrowing-cost context, while labor, producer prices, and fuel show pressures on operating cash flow. Compare those signals with actual lender terms, existing debt payments, and your own cash-flow forecast. This dashboard does not determine loan eligibility.'],
     ['How can market data help with hiring decisions?', 'Use wage trends to inform the cost assumptions in a hiring budget, then compare them with local compensation, expected workload, and available cash. National labor data cannot tell you whether one specific role will pay for itself.'],
     ['How do inflation and supplier costs affect pricing decisions?', 'Rising input costs can reduce contribution per sale if your selling price stays fixed. Review actual invoices, payroll, and delivery costs before testing a price change. Customer demand and competitors also matter; an inflation reading is not an automatic price-increase rule.'],
-    ['Does the M2 projection predict inflation or tell me how much to raise prices?', 'No. M2 measures money supply, while CPI measures consumer prices. RE IMAGE extends current-year M2 growth at a linear pace and includes it at 25% of the pressure model. That projection is neither a CPI forecast nor a recommended price increase.'],
-    ['Is the Market Signals dashboard only for Hartford businesses?', 'The dashboard is published by Hartford-based RE IMAGE for small-business owners in Connecticut and across the United States. Its economic series are national. Use local conditions and your own business figures alongside them.'],
+    ['Does the M2 projection predict inflation or tell me how much to raise prices?', 'No. M2 measures money supply, while CPI measures consumer prices. Reimage extends current-year M2 growth at a linear pace and includes it at 25% of the pressure model. That projection is neither a CPI forecast nor a recommended price increase.'],
+    ['Is the Market Signals dashboard only for Hartford businesses?', 'The dashboard is published by Hartford-based Reimage for small-business owners in Connecticut and across the United States. Its economic series are national. Use local conditions and your own business figures alongside them.'],
     ['How often is the small-business economic data updated?', 'The data pipeline checks FRED and BLS every 12 hours. Observation dates vary by series and are displayed separately from the refresh time. Missing required inputs make the pressure score unavailable, and a notice appears after 48 hours without a refresh.']
   ]
 };
@@ -49,7 +49,7 @@ export const locationFilters = [
   { slug: 'farmington', name: 'Farmington', title: 'Farmington, CT Local Businesses', description: 'Find businesses listed for Farmington, including car rentals. Check vehicle options through the provider and confirm current availability, pricing, and pickup details.' },
   { slug: 'new-britain', name: 'New Britain', title: 'Local Businesses in New Britain, CT', description: 'Explore businesses in New Britain, including Mexican food on Main Street.' },
   { slug: 'other-connecticut', name: 'Other Connecticut', title: 'More Connecticut Businesses & Services', description: 'Explore businesses with additional Connecticut locations or service areas, including Wethersfield and Clinton. Check individual profiles for the precise areas and services offered.' },
-  { slug: 'beyond', name: 'Beyond Central Connecticut', title: 'Businesses Beyond Central Connecticut', description: 'Explore RE IMAGE directory listings outside Central Connecticut, including New York auto services and private transportation, plus a Chicago-based healthcare initiative.' }
+  { slug: 'beyond', name: 'Beyond Central Connecticut', title: 'Businesses Beyond Central Connecticut', description: 'Explore Reimage directory listings outside Central Connecticut, including New York auto services and private transportation, plus a Chicago-based healthcare initiative.' }
 ];
 
 export const categoryTopics = {

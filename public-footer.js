@@ -43,7 +43,7 @@ export function footerContent(directory = '') {
     discover = links(resources) + [['Business categories', categories], ['Locations', places]].map(([label, entries]) =>
       `<details><summary>${label}</summary><div class="foot-links">${links(entries)}</div></details>`).join('');
   }
-  return `<div class="foot-brand"><a href="/index.html#home" aria-label="RE IMAGE homepage"><img src="/assets/reimage-logo-2026-transparent.png" alt="" width="40" height="40"><strong>RE IMAGE</strong></a>
+  return `<div class="foot-brand"><a href="/index.html#home" aria-label="Reimage homepage"><img src="/assets/reimage-logo-2026-transparent.png" alt="" width="40" height="40"><strong>Reimage</strong></a>
     <p>Custom business operating systems, built around you.</p></div>
     <nav class="foot-columns" aria-label="Footer navigation">
       ${group('services', 'Services', links(services))}
@@ -51,6 +51,6 @@ export function footerContent(directory = '') {
       ${group('work', 'Our work', links(work))}
       <div id="browse-guides">${group('discover', 'Discover', discover)}</div>
     </nav>
-    <div class="foot-base"><small>© ${new Date().getUTCFullYear()} RE IMAGE Business Solutions. All rights reserved.</small>
+    <div class="foot-base"><small>© ${new Date().getUTCFullYear()} Reimage Business Solutions. All rights reserved.</small>
     <nav aria-label="Legal and accessibility">${links(policies)}</nav></div>`;
 }
