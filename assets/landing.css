@@ -55,7 +55,7 @@ h1 span { color: var(--blue); }
   border-radius: 11px;
   background: white;
   color: var(--blue);
-  box-shadow: 0 6px 16px #076fd909;
+  box-shadow: none;
   text-decoration: none;
   font-size: 14px;
   font-weight: 750;
@@ -67,7 +67,7 @@ h1 span { color: var(--blue); }
 .save-contact .link-icon { color: white; background: #ffffff24; }
 .discover .link-icon { color: var(--blue); background: var(--soft); }
 .quick-link:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-@media (hover: hover) { .quick-link:hover { transform: translateY(-2px); box-shadow: 0 10px 22px #076fd920; } }
+@media (hover: hover) { .quick-link:hover { border-color: var(--blue); } }
 .quick-link:active { transform: translateY(1px); }
 .frame-footer { margin-top: 22px; padding-top: 17px; border-top: 1px solid var(--line); }
 .frame-footer p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
