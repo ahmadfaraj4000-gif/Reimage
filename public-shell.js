@@ -179,49 +179,42 @@
     installMobileMenu(navigation, button, navLinks.children);
   }
 
-  if (document.querySelector('footer[data-built-footer]')) return;
-  let footer = document.querySelector('footer');
-  if (!footer) {
-    footer = document.createElement('footer');
-    document.body.appendChild(footer);
+  function setupFooter(footer) {
+    const groups = footer.querySelectorAll('.foot-group');
+    if (!groups.length) return;
+    const mobile = window.matchMedia('(max-width: 700px)');
+    for (const group of groups) {
+      const heading = group.querySelector('h2 span');
+      const button = group.querySelector('button');
+      const list = group.querySelector('.foot-links');
+      function expand(open) {
+        button.setAttribute('aria-expanded', String(open));
+        list.hidden = !open;
+      }
+      function layout() {
+        button.hidden = !mobile.matches;
+        heading.hidden = mobile.matches;
+        expand(!mobile.matches || (location.hash === '#browse-guides' && !!group.closest('#browse-guides')));
+      }
+      button.addEventListener('click', () => expand(list.hidden));
+      mobile.addEventListener('change', layout);
+      layout();
+    }
   }
 
-  const directory = footer.querySelector('.footer-directory');
-  footer.className = 'minimal-footer public-site-footer';
-  footer.innerHTML = `
-    <a class="new-brand" href="/index.html#home" aria-label="RE IMAGE homepage">
-      <img src="/assets/reimage-logo-2026-transparent.png" alt="RE IMAGE">
-    </a>
-    <p>Custom business operating systems, built around you.</p>
-    <nav class="footer-navigation" aria-label="Footer navigation">
-      <a href="/website-development.html">Systems</a>
-      <a href="/products.html">Products</a>
-      <a href="/marketplace.html">Discover</a>
-      <a href="/our-work.html">Portfolio</a>
-      <a href="/start-with-us.html">Contact</a>
-      <a href="https://login.reimagebs.com">Client Login</a>
-      <a href="/accessibility.html">Accessibility</a><a href="/privacy.html">Privacy</a>
-      <a href="/terms.html">Terms &amp; Billing</a><a href="/cookie-settings.html">Cookie Settings</a>
-    </nav>
-    <nav class="footer-guides" aria-label="Service guides"><h2>Service guides</h2>
-      <a href="/restaurant-menu-screens.html">Restaurant menu screens</a>
-      <a href="/food-truck-websites.html">Food truck websites</a>
-      <a href="/auto-shop-estimate-systems.html">Auto shop estimate systems</a>
-      <a href="/rental-fleet-portals.html">Rental fleet portals</a>
-      <a href="/restaurant-social-media.html">Restaurant social media</a>
-      <a href="/local-service-websites.html">Local service websites</a>
-      <a href="/car-craft-website.html">Car Craft case study</a>
-      <a href="/rentmect-booking-website.html">RentMeCT case study</a>
-    </nav>
-    ${directory?.outerHTML || `<details class="footer-directory"><summary>Discover categories</summary><nav class="footer-guides" aria-label="Discover categories"><a href="/marketplace/categories/restaurants-drinks/">Restaurants &amp; drinks</a>
-        <a href="/marketplace/categories/automobile-services/">Automobile services</a>
-        <a href="/marketplace/categories/skincare-esthetics/">Beauty &amp; skincare</a>
-        <a href="/marketplace/categories/printing-apparel/">Printing &amp; apparel</a></nav></details>`}
-    <small>© <span data-public-year></span> RE IMAGE Business Solutions. All rights reserved.</small>
-  `;
-
-  const year = footer.querySelector('[data-public-year]');
-  if (year) year.textContent = new Date().getFullYear();
+  const builtFooter = document.querySelector('footer[data-built-footer]');
+  if (builtFooter) {
+    setupFooter(builtFooter);
+    return;
+  }
+  import('/public-footer.js?v=footer3').then(({footerContent}) => {
+    const footer = document.querySelector('footer') || document.body.appendChild(document.createElement('footer'));
+    const directory = footer.querySelector('.footer-directory')?.outerHTML;
+    footer.id = 'site-footer';
+    footer.className = '';
+    footer.innerHTML = footerContent(directory);
+    setupFooter(footer);
+  });
   };
 
   // Some older pages attach their own menu handlers during DOMContentLoaded or
