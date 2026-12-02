@@ -617,6 +617,8 @@ body.marketplace-page a.back-link { color: var(--market-blue); }
   font-weight: 700;
 }
 
+.active-filters[hidden] { display: none; }
+
 .active-filters button {
   border: 0;
   padding: 0;
