@@ -3064,8 +3064,8 @@
     const style = document.createElement("style");
 
     style.textContent = `
-      .reibot-launch{position:fixed;right:22px;bottom:22px;z-index:5000;width:66px;height:66px;border:0;border-radius:50%;cursor:pointer;background:linear-gradient(135deg,#0877e8,#0348bf);color:#fff;box-shadow:0 18px 46px rgba(0,0,0,.42),0 0 0 7px rgba(8,185,238,.13);font-family:Barlow,Arial,sans-serif;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px;transition:transform .22s ease,box-shadow .22s ease}
-      .reibot-launch:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 22px 58px rgba(0,0,0,.48),0 0 0 9px rgba(8,185,238,.17)}
+      .reibot-launch{position:fixed;right:22px;bottom:22px;z-index:5000;width:66px;height:66px;border:0;border-radius:50%;cursor:pointer;background:linear-gradient(135deg,#0877e8,#0348bf);color:#fff;box-shadow:0 1px 2px rgba(7,20,38,.10);font-family:Barlow,Arial,sans-serif;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px;transition:transform .22s ease,box-shadow .22s ease}
+      .reibot-launch:hover{transform:translateY(-1px)}
       .reibot-launch b{font-family:'Barlow Condensed',Barlow,Arial,sans-serif;font-size:21px;letter-spacing:.04em;line-height:1}
       .reibot-launch span{font-size:9px;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
 
