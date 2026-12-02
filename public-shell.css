@@ -237,8 +237,9 @@ body nav#navbar .nav-more-links a[aria-current="page"] { background: #f1f6fb !im
     background: transparent !important; box-shadow: none !important;
     -webkit-tap-highlight-color: transparent;
   }
+  #mobile-navigation .mobile-menu-bar button :is(svg,path) { outline: none !important; box-shadow: none !important; }
   #mobile-navigation.keyboard-navigation .mobile-menu-bar button:focus svg {
-    outline: 2px solid var(--shell-blue); outline-offset: 4px; border-radius: 50%;
+    outline: 2px solid var(--shell-blue) !important; outline-offset: 4px; border-radius: 50%;
   }
   #mobile-navigation .mobile-menu-social { display: flex; justify-content: center; margin-top: 12px; }
   #mobile-navigation .mobile-menu-social a { display: grid; place-items: center; width: 44px; height: 44px; }
