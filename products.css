@@ -111,8 +111,8 @@
 .hero-price b { margin: 0 4px; color: #b4becb; font-weight: 500; }
 .product-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
 .product-button { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 999px; padding: 0 22px; font-size: .88rem; font-weight: 750; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
-.product-button.primary { background: var(--product-blue); color: #fff; box-shadow: 0 15px 34px rgba(8,119,232,.24); }
-.product-button.primary:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(8,119,232,.3); }
+.product-button.primary { background: var(--product-blue); color: #fff; box-shadow: none; }
+.product-button.primary:hover { transform: translateY(-2px); box-shadow: none; }
 .product-button.text { color: var(--product-ink); background: transparent; }
 .product-button.text:hover { background: var(--product-pearl); }
 .hero-product-visual { position: relative; width: min(520px, 100%); margin: 0; justify-self: end; border: 1px solid #dce4ec; border-radius: 30px; padding: 12px; background: #fff; box-shadow: 0 32px 90px rgba(7,20,38,.14); }

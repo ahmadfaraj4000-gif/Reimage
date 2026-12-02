@@ -328,7 +328,7 @@ body nav#navbar .nav-more-links a[aria-current="page"] { background: #f1f6fb !im
 }
 .marketplace-home-copy > div { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
 .marketplace-home-copy > div a { color: #0877e8; font: 750 .85rem/1 var(--site-font-apple); text-decoration: none; }
-.marketplace-home-copy > div a.marketplace-home-primary { display: inline-flex; align-items: center; gap: 12px; min-height: 50px; border-radius: 999px; padding: 0 22px; background: #0877e8; color: #fff; box-shadow: 0 14px 30px rgba(8,119,232,.2); }
+.marketplace-home-copy > div a.marketplace-home-primary { display: inline-flex; align-items: center; gap: 12px; min-height: 50px; border-radius: 999px; padding: 0 22px; background: #0877e8; color: #fff; box-shadow: none; }
 .marketplace-home-categories { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
 .marketplace-home-categories a { display: flex; min-height: 190px; flex-direction: column; justify-content: flex-end; border: 1px solid #d9e8f8; border-radius: 22px; padding: 24px; background: linear-gradient(145deg,#fff,#f1f7ff); color: #071426; box-shadow: 0 18px 50px rgba(7,20,38,.06); text-decoration: none; transition: transform .25s ease, box-shadow .25s ease; }
 .marketplace-home-categories a:nth-child(even) { background: linear-gradient(145deg,#edf6ff,#fff); }
