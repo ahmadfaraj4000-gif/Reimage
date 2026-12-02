@@ -943,3 +943,15 @@ body.marketplace-page a.back-link { color: var(--market-blue); }
   .discover-directory .business-card__meta { flex-wrap: wrap; gap: 4px; }
   .discover-directory .feature-badge, .discover-directory .area-badge { top: 5px; left: 5px; right: auto; padding: 3px 6px; font-size: .61rem; }
 }
+
+.discover-directory .feature-badge {
+  background: #eaf3ff;
+  color: var(--market-navy);
+  border: 1px solid #b9d6fa;
+  box-shadow: none;
+}
+.discover-directory .business-card__body > .feature-badge {
+  position: static;
+  align-self: flex-start;
+  margin-bottom: 10px;
+}

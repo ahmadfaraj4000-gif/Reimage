@@ -43,6 +43,14 @@
         if(!listing)continue;
         existing.set(slug,listing);
       }
+      if(featured && !listing.querySelector('.feature-badge')){
+        const badge=document.createElement('span');
+        badge.className='feature-badge';
+        badge.textContent='Reimage Pick';
+        const media=listing.querySelector('.business-card__media');
+        if(media)media.append(badge);
+        else listing.querySelector('.business-card__body').prepend(badge);
+      }
       const anchor=featured?grid.querySelector('[data-slug="vendetta"]'):grid.querySelector('[data-rank="4"]');
       grid.insertBefore(listing,anchor);
     }
