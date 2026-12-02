@@ -350,10 +350,6 @@ function generateHub() {
         [ordered[firstIndex], ordered[secondIndex]] = [ordered[secondIndex], ordered[firstIndex]];
       }
     }
-    if (ordered.includes('vendetta') && ordered.includes('jam-roc')) {
-      ordered.splice(ordered.indexOf('vendetta'), 1);
-      ordered.splice(ordered.indexOf('jam-roc'), 0, 'vendetta');
-    }
     for (const [listing, nextListing] of [
       ['da-candy-shop', 'fusion-health-juice-bar'],
       ['las-tortas-mx', 'mi-buen-pastor-mexican-fusion']
@@ -366,6 +362,11 @@ function generateHub() {
     if (directory && ordered.includes('jam-roc') && ordered.includes('mi-buen-pastor-mexican-fusion')) {
       ordered.splice(ordered.indexOf('jam-roc'), 1);
       ordered.splice(ordered.indexOf('mi-buen-pastor-mexican-fusion') + 1, 0, 'jam-roc');
+    }
+    if (directory && ordered.includes('las-tortas-mx')) {
+      const neighbors = ['andaleeb-enterprises', 'vendetta'].filter(slug => ordered.includes(slug));
+      for (const slug of neighbors) ordered.splice(ordered.indexOf(slug), 1);
+      ordered.splice(ordered.indexOf('las-tortas-mx'), 0, ...neighbors);
     }
     return ordered.map(slug => businessMap.get(slug));
   }
