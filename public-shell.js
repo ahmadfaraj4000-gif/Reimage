@@ -11,9 +11,6 @@
     const closeButton = bar.querySelector('button');
     const brand = logo.cloneNode(true);
     brand.className = 'mobile-menu-brand';
-    const wordmark = document.createElement('span');
-    wordmark.textContent = 'REIMAGE';
-    brand.append(wordmark);
     bar.prepend(brand);
     const column = dialog.querySelector('nav');
 
