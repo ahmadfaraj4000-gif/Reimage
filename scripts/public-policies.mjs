@@ -19,7 +19,7 @@ function integrateFooter(html) {
 }
 const banner = `<section id="privacy-banner" aria-labelledby="privacy-heading" hidden>
 <div><h2 id="privacy-heading">Cookie choices</h2>
-<p>Count Discover views and clicks? <a href="/cookie-settings.html">Cookie settings</a></p></div>
+<p>Allow optional measurement of views and clicks on Discover? <a href="/cookie-settings.html">Cookie settings</a></p></div>
 <div class="privacy-actions"><button type="button" data-choice="rejected">Reject optional</button><button type="button" data-choice="accepted">Accept optional</button></div></section>`;
 
 export function addPublicPolicies(directory) {
@@ -38,7 +38,7 @@ export function addPublicPolicies(directory) {
     const output = integrateFooter(html)
       .replace(/public-shell\.(css|js)(?:\?v=[\w.-]+)?/g, 'public-shell.$1?v=footer3')
       .replace(/marketplace\.js(?:\?v=[\w.-]+)?/g, 'marketplace.js?v=consent1')
-      .replace(/<\/head>/i, '<link rel="stylesheet" href="/privacy-controls.css?v=2"><script defer src="/privacy-controls.js?v=2"></script>' + campaign + '</head>')
+      .replace(/<\/head>/i, '<link rel="stylesheet" href="/privacy-controls.css?v=3"><script defer src="/privacy-controls.js?v=2"></script>' + campaign + '</head>')
       .replace(/<\/body>/i, banner + '</body>');
     fs.writeFileSync(file, output);
   }
