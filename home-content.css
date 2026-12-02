@@ -231,19 +231,31 @@ body.home-page #home .funnel-hero .hero-btns .hero-marketing-link {
   width: 88.89% !important;
 }
 
-body.home-page #home .home-resource-link {
+body.home-page #home .btn.home-resource-button {
+  --button-fill: #173652;
+  --button-ink: #fff;
+  --button-border: #173652;
+  --button-hover: #0d253b;
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  color: #0755a6;
-  font-weight: 500;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  background: var(--button-fill) !important;
+  color: var(--button-ink) !important;
+  border: 1px solid var(--button-border) !important;
   text-decoration: none;
-  text-underline-offset: .4em;
 }
-@media (hover: hover) {
-  body.home-page #home .home-resource-link:hover { text-decoration: underline; }
+body.home-page #home .discover-intro .home-resource-button {
+  --button-fill: #eaf3fe;
+  --button-ink: #173652;
+  --button-border: #9cbad6;
+  --button-hover: #d8e9fa;
 }
-body.home-page #home .home-resource-link:focus-visible {
-  outline: 2px solid currentColor;
+body.home-page #home .btn.home-resource-button:hover {
+  background: var(--button-hover) !important;
+}
+body.home-page #home .btn.home-resource-button:focus-visible {
+  outline: 2px solid #0755a6;
   outline-offset: 3px;
 }
