@@ -65,7 +65,8 @@
       button.focus({preventScroll: true});
       window.scrollTo({left: x, top: y, behavior: 'instant'});
     }
-    button.addEventListener('click', () => {
+    button.addEventListener('click', event => {
+      dialog.classList.toggle('keyboard-navigation', event.detail === 0);
       x = window.scrollX;
       y = window.scrollY;
       root.classList.add('public-menu-open');
@@ -89,8 +90,10 @@
       if (url.hash !== location.hash) history.pushState(null, '', url);
       window.scrollTo({top: window.scrollY + section.getBoundingClientRect().top - header.offsetHeight, behavior: 'instant'});
     });
+    dialog.addEventListener('pointerdown', () => dialog.classList.remove('keyboard-navigation'));
     dialog.addEventListener('keydown', event => {
       if (event.key !== 'Tab') return;
+      dialog.classList.add('keyboard-navigation');
       const controls = [...dialog.querySelectorAll('a[href], button')].filter(el => el.getClientRects().length);
       const index = controls.indexOf(document.activeElement);
       const next = (index + (event.shiftKey ? -1 : 1) + controls.length) % controls.length;

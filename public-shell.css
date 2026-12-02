@@ -232,6 +232,14 @@ body nav#navbar .nav-more-links a[aria-current="page"] { background: #f1f6fb !im
   #mobile-navigation details[open] summary::after { transform: rotate(225deg); }
   #mobile-navigation nav :is(a, button, summary):hover { text-decoration: underline; text-underline-offset: .18em; }
   #mobile-navigation :focus-visible, body nav#navbar :focus-visible { outline: 2px solid var(--shell-blue); outline-offset: 2px; }
+  #mobile-navigation .mobile-menu-bar button {
+    appearance: none; border: 0 !important; outline: 0 !important;
+    background: transparent !important; box-shadow: none !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #mobile-navigation.keyboard-navigation .mobile-menu-bar button:focus svg {
+    outline: 2px solid var(--shell-blue); outline-offset: 4px; border-radius: 50%;
+  }
   #mobile-navigation .mobile-menu-social { display: flex; justify-content: center; margin-top: 12px; }
   #mobile-navigation .mobile-menu-social a { display: grid; place-items: center; width: 44px; height: 44px; }
 }
