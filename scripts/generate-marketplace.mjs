@@ -64,9 +64,6 @@ function faqSection(faqs, title) {
   return `<section class="agency-faq" id="faq" aria-labelledby="agency-faq-title"><h2 id="agency-faq-title">${escapeHtml(title)}</h2>${rows}</section>`;
 }
 
-function browseGuides() {
-  return `<section class="market-section discovery-guides" id="browse-guides"><div class="market-wrap"><div class="section-heading"><div><p class="eyebrow">Explore by service or place</p><h2>Find the local business you need.</h2></div></div><p>Browse a dedicated guide for every service filter, with business specialties, locations, and official links.</p><div class="discovery-guide-grid">${data.categories.map(category => `<article><h3><a href="${categoryUrl(category.slug)}">${escapeHtml(category.name)}</a></h3><p>${escapeHtml(category.description)}</p></article>`).join('')}</div><h3>Browse businesses by area</h3><p>Choose a Central Connecticut town, other Connecticut service areas, or the clearly marked listings beyond Central Connecticut.</p><ul class="discovery-location-links">${populatedLocations.map(location => `<li><a href="${locationUrl(location.slug)}">${escapeHtml(location.name)} businesses</a></li>`).join('')}</ul><p class="directory-owner-resource">Planning your next business move? Read <a href="/market-signals.html">economic signals for business loan, hiring, and pricing decisions</a>.</p></div></section>`;
-}
 
 const logoAssets = {
   'da-candy-shop': 'assets/marketplace/logos/da-candy-shop.webp',
@@ -161,12 +158,13 @@ function footer() {
     <a class="new-brand" href="/index.html#home" aria-label="RE IMAGE homepage"><img src="/assets/reimage-logo-2026-transparent.png" alt="RE IMAGE"></a>
     <p>Custom business operating systems, built around you.</p>
     <div><a href="/website-development.html">Systems</a><a href="/products.html">Products</a><a href="/marketplace.html">Discover</a><a href="/our-work.html">Portfolio</a><a href="/start-with-us.html">Contact</a><a href="https://login.reimagebs.com">Client Login</a></div>
+    ${categoryDirectory()}
     <small>© ${new Date().getFullYear()} RE IMAGE Business Solutions. All rights reserved.</small>
   </footer>`;
 }
 
 function categoryDirectory() {
-  return `<nav class="marketplace-category-directory" aria-label="Central Connecticut business categories"><div class="market-wrap"><strong>Browse local businesses</strong><div><a href="/marketplace.html">All businesses</a>${data.categories.map((category) => `<a href="${categoryUrl(category.slug)}">${escapeHtml(category.name)}</a>`).join('')}${populatedLocations.map(location => `<a href="${locationUrl(location.slug)}">${escapeHtml(location.name)}</a>`).join('')}<a href="${hartfordOutingsPath}">Things to do in Hartford</a><a href="${guidePath}">New Britain Avenue guide</a><a href="${editorialPath}">About this directory</a></div></div></nav>`;
+  return `<details class="footer-directory" id="browse-guides"><summary>Discover categories and places</summary><nav class="footer-guides" aria-label="Discover categories and places"><a href="/marketplace.html">All businesses</a>${data.categories.map((category) => `<a href="${categoryUrl(category.slug)}">${escapeHtml(category.name)}</a>`).join('')}${populatedLocations.map(location => `<a href="${locationUrl(location.slug)}">${escapeHtml(location.name)}</a>`).join('')}<a href="${hartfordOutingsPath}">Things to do in Hartford</a><a href="${guidePath}">New Britain Avenue guide</a><a href="${editorialPath}">About this directory</a><a href="/market-signals.html">Market Signals</a></nav></details>`;
 }
 
 function absoluteAsset(value) {
@@ -289,7 +287,6 @@ function shell({ title, description, canonical, image, imageAlt, schema, body, p
   <a class="skip-link" href="#main-content">Skip to marketplace content</a>
   ${navigation()}
   ${body}
-  ${categoryDirectory()}
   ${footer()}
   <script src="/public-shell.js?v=20261007-3" defer></script>
   <script src="/marketplace.js?v=20261105-3" defer></script>
@@ -425,7 +422,7 @@ function generateHub() {
       <div class="market-wrap"><div class="section-heading"><div><p class="eyebrow">Beyond Central Connecticut</p><h2 id="beyondTitle">Trusted businesses farther out.</h2></div><p>These RE IMAGE clients serve New York and other markets outside Central Connecticut.</p></div><div class="business-grid" id="beyondGrid">${beyondBusinesses.map((business) => card(business)).join('')}</div></div>
     </section>
 
-    ${browseGuides()}
+
 
     <script id="marketplaceData" type="application/json">${embedded}</script>
   </main>`;

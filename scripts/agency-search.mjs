@@ -29,6 +29,36 @@ export const agencyPages = {
       ['How does the website work with the marketing?', 'Growth Foundation includes a Business Hub website. Full Scale includes an Operations website with a customer portal. For example, a Car Craft reel can show drivers how to request an estimate, then send them to the form that delivers the request to staff.']
     ]
   },
+  'restaurant-menu-screens.html': {
+    title: "Digital menu board design for Connecticut restaurants | RE IMAGE",
+    description: "See how RE IMAGE organized digital menu screens for Fusion Health Juice Bar and Las Tortas MX, from drink categories to a step-by-step ordering guide.",
+    type: 'WebPage'
+  },
+  'food-truck-websites.html': {
+    title: "Website design for food trucks and catering | RE IMAGE",
+    description: "Explore the Lunch Box food truck website, where guests can find the truck, browse food and catering menus, and start an online order.",
+    type: 'WebPage'
+  },
+  'auto-shop-estimate-systems.html': {
+    title: "Online estimate systems for Connecticut auto shops | RE IMAGE",
+    description: "Compare Car Craft’s photo estimate intake with Action Audio’s installation requests and vehicle updates. See how the website supports the shop’s next step.",
+    type: 'WebPage'
+  },
+  'rental-fleet-portals.html': {
+    title: "Customer and staff portals for vehicle rental businesses | RE IMAGE",
+    description: "Use RentMeCT’s live fleet, rental manager and customer portal to plan the public, renter and staff views of a vehicle rental website.",
+    type: 'WebPage'
+  },
+  'restaurant-social-media.html': {
+    title: "Social media content for Connecticut restaurants | RE IMAGE",
+    description: "Connect restaurant reels to menus, reservations and catering pages. See Fish N Tingz and Lunch Box examples from RE IMAGE’s Connecticut portfolio.",
+    type: 'WebPage'
+  },
+  'local-service-websites.html': {
+    title: "Local service website design for Connecticut businesses | RE IMAGE",
+    description: "See how Munroe’s Tire Service and Action Audio organize service information, location details and contact options for Connecticut customers.",
+    type: 'WebPage'
+  },
   'car-craft-website.html': {
     title: 'Auto Body Shop Website Design in West Hartford | Car Craft Case Study',
     description: 'See the photo estimate form and lead dashboard RE IMAGE built for Car Craft Auto Body & Towing in West Hartford, Connecticut.',

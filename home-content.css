@@ -216,3 +216,17 @@ body.home-page.new-blue-home #home :is(#work .section-heading h2, #marketing-tit
     font-size: clamp(1.5rem, 6.7vw, 1.75rem) !important;
   }
 }
+
+body.home-page #home .funnel-hero .hero-btns {
+  width: min(100%, 15.75rem);
+  margin-inline: auto;
+}
+body.home-page #home .funnel-hero .hero-btns .btn {
+  box-sizing: border-box;
+  width: 100% !important;
+  min-width: 0 !important;
+  padding-inline: .75rem !important;
+}
+body.home-page #home .funnel-hero .hero-btns .hero-marketing-link {
+  width: 88.89% !important;
+}

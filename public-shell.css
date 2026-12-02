@@ -167,86 +167,73 @@ body nav#navbar .nav-more-links a[aria-current="page"] { background: #f1f6fb !im
 }
 
 @media (max-width: 980px) {
-  body nav#navbar,
-  body nav#navbar.scrolled {
+  :root {
+    --mobile-bar-height: calc(56px + env(safe-area-inset-top, 0px));
+    --mobile-bar-padding: calc(6px + env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right)) 6px max(12px, env(safe-area-inset-left));
+    scroll-padding-top: var(--mobile-bar-height) !important;
+  }
+  html.public-menu-open, html.public-menu-open body {
+    overflow: hidden !important;
+    overscroll-behavior: none;
+  }
+  body nav#navbar, body nav#navbar.scrolled, #mobile-navigation .mobile-menu-bar {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
     justify-content: space-between !important;
-    width: 100% !important;
-    min-height: 56px !important;
-    padding: 5px 12px !important;
-    overflow: visible !important;
-    clip-path: none !important;
-    box-shadow: 0 1px 0 rgba(7,20,38,.08) !important;
+    height: var(--mobile-bar-height) !important;
+    padding: var(--mobile-bar-padding) !important;
   }
-
-  body nav#navbar .menu-btn {
-    position: relative !important;
-    z-index: 2301 !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 40px !important;
-    height: 40px !important;
-    border: 0 !important;
-    border-radius: 10px !important;
-    padding: 0 !important;
-    background: transparent !important;
-    color: var(--shell-ink) !important;
-    cursor: pointer !important;
-    pointer-events: auto !important;
-    touch-action: manipulation !important;
-    -webkit-appearance: none !important;
+  body nav#navbar .nav-links { display: none !important; }
+  body nav#navbar .nav-logo, #mobile-navigation .mobile-menu-brand {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 44px; min-height: 44px;
   }
-
-  body nav#navbar .menu-btn svg {
-    display: block !important;
-    width: 24px !important;
-    height: 24px !important;
-    pointer-events: none !important;
+  body nav#navbar .menu-btn, #mobile-navigation .mobile-menu-bar button {
+    display: inline-grid !important; place-items: center;
+    width: 44px !important; height: 44px !important;
+    border: 0; padding: 0; background: transparent; color: var(--shell-ink);
+    cursor: pointer; touch-action: manipulation;
   }
+  body nav#navbar .menu-btn svg { display: block; width: 24px; height: 24px; }
+  body[data-contact-menu] { padding-top: calc(var(--mobile-bar-height) + 12px) !important; }
+  body nav#navbar.contact-mobile-header { position: fixed !important; }
 
-  body nav#navbar .menu-btn rect {
-    transform-box: fill-box;
-    transform-origin: center;
-    transition: transform .18s ease, opacity .18s ease;
+  #mobile-navigation[open] {
+    position: fixed; inset: 0; box-sizing: border-box; display: flex; flex-direction: column;
+    width: 100%; height: 100vh; height: 100dvh; max-width: none; max-height: none;
+    margin: 0; padding: 0; border: 0; border-radius: 0; overflow: hidden;
+    background: white; color: var(--shell-ink); font-family: var(--site-font-apple, inherit);
   }
-
-  body nav#navbar .menu-btn[aria-expanded="true"] rect:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  body nav#navbar .menu-btn[aria-expanded="true"] rect:nth-child(2) { opacity: 0; }
-  body nav#navbar .menu-btn[aria-expanded="true"] rect:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-  body nav#navbar .nav-links {
-    position: absolute !important;
-    z-index: 10001 !important;
-    top: calc(100% + 1px) !important;
-    left: 0 !important;
-    right: 0 !important;
-    display: none !important;
-    width: 100% !important;
-    max-height: calc(100dvh - 57px) !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 3px !important;
-    overflow-y: auto !important;
-    border: 1px solid var(--shell-line) !important;
-    border-radius: 0 0 16px 16px !important;
-    padding: 10px 12px 14px !important;
-    background: #fff !important;
-    box-shadow: 0 22px 60px rgba(7,20,38,.16) !important;
+  #mobile-navigation::backdrop { background: white; }
+  #mobile-navigation .mobile-menu-bar { flex: none; }
+  #mobile-navigation .mobile-menu-brand img { display: block; width: 34px; height: 34px; object-fit: cover; border-radius: 9px; }
+  #mobile-navigation .mobile-menu-scroll {
+    flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+    display: flex; flex-direction: column;
+    padding: 16px max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
   }
-
-  body nav#navbar .nav-links.open { display: flex !important; }
-
-  body nav#navbar .nav-links a {
-    justify-content: flex-start !important;
-    width: 100% !important;
-    min-height: 44px !important;
-    border-radius: 10px !important;
-    padding: 0 13px !important;
+  #mobile-navigation nav {
+    position: static; flex: none; display: grid; justify-items: center; gap: .35rem;
+    margin: auto; padding: 0; width: 100%; text-align: center; background: transparent;
   }
-
-  body nav#navbar .nav-links a.nav-cta { justify-content: center !important; }
-
-  body.public-menu-open { overflow: hidden !important; }
+  #mobile-navigation nav :is(a, button, summary) {
+    display: flex; align-items: center; justify-content: center;
+    width: fit-content; min-width: 44px; min-height: 44px; margin-inline: auto;
+    padding: 0 .5rem; border: 0; background: transparent; color: inherit;
+    font: 500 clamp(1.35rem, 4.5vw, 1.85rem)/1.25 var(--site-font-apple, system-ui) !important;
+    letter-spacing: -.025em; text-decoration: none; list-style: none; cursor: pointer;
+  }
+  #mobile-navigation summary::-webkit-details-marker { display: none; }
+  #mobile-navigation summary::after {
+    content: ''; width: .3em; height: .3em; margin-left: .45em;
+    border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
+  }
+  #mobile-navigation details[open] summary::after { transform: rotate(225deg); }
+  #mobile-navigation nav :is(a, button, summary):hover { text-decoration: underline; text-underline-offset: .18em; }
+  #mobile-navigation :focus-visible, body nav#navbar :focus-visible { outline: 2px solid var(--shell-blue); outline-offset: 2px; }
+  #mobile-navigation .mobile-menu-social { display: flex; justify-content: center; margin-top: 12px; }
+  #mobile-navigation .mobile-menu-social a { display: grid; place-items: center; width: 44px; height: 44px; }
 }
 
 body footer.public-site-footer {
@@ -481,9 +468,39 @@ body :is(.agency-faq, .method-notes) details[open] summary::after { transform: r
   body.start-page main :is(input.form-input, textarea.form-textarea, select.form-select) { font-size: 16px !important; }
   body.start-page main :is(input.form-input, textarea.form-textarea) { width: 100%; box-sizing: border-box; }
   body footer.public-site-footer a { display: inline-flex; align-items: center; min-height: 44px; }
-  body nav#navbar .nav-links.open { overscroll-behavior: contain; padding-bottom: max(14px, env(safe-area-inset-bottom)) !important; }
 }
 
 @media (max-width:700px) {
   body footer.public-site-footer > .footer-navigation {display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));justify-content:start}
+}
+
+body footer.public-site-footer .footer-guides {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0 1rem;
+}
+body footer.public-site-footer .footer-guides h2 {
+  grid-column: 1 / -1;
+  margin: 0 0 .4rem;
+  color: white;
+  font: 600 1rem/1.4 var(--site-font-apple, system-ui);
+}
+body footer.public-site-footer .footer-guides a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+body footer.public-site-footer .footer-directory { grid-column: 1 / -1; }
+body footer.public-site-footer .footer-directory summary {
+  width: fit-content; min-height: 44px; padding-block: 12px; cursor: pointer;
+  color: white; font: 600 1rem/1.4 var(--site-font-apple, system-ui);
+}
+
+@layer reimage-typography {
+  #mobile-navigation nav summary {
+    font-weight: 500 !important;
+    letter-spacing: .02em !important;
+  }
 }

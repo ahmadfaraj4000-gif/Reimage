@@ -11,6 +11,7 @@ class Element extends EventTarget {
     this.attributes = new Map();
     const classes = new Set();
     this.classList = {
+      add: value => classes.add(value),
       remove: value => classes.delete(value),
       contains: value => classes.has(value),
       toggle(value, force = !classes.has(value)) {
@@ -24,6 +25,12 @@ class Element extends EventTarget {
   removeAttribute(name) { this.attributes.delete(name); }
   querySelector() { return null; }
   querySelectorAll() { return []; }
+  hasAttribute(name) { return this.attributes.has(name); }
+  append(...elements) { this.children.push(...elements); }
+  prepend(element) { this.children.unshift(element); }
+  matches() { return false; }
+  showModal() { this.open = true; }
+  close() { this.open = false; }
   cloneNode() { return this; }
   replaceWith() {}
   focus() { this.focused = true; }
@@ -51,13 +58,24 @@ function fixture() {
   document.querySelector = selector => selector === '.navbar' ? navbar : footer;
   document.getElementById = id => id === 'menuBtn' ? button : nav;
   document.body = new Element();
+  const dialog = new Element();
+  const bar = new Element(), close = new Element(), column = new Element();
+  column.parentElement = new Element();
+  dialog.firstElementChild = bar;
+  dialog.querySelector = () => column;
+  bar.querySelector = () => close;
+  navbar.querySelector = () => new Element();
+  document.createElement = tag => tag === 'dialog' ? dialog : new Element();
+  document.documentElement = new Element();
+  window.matchMedia = () => new Element();
+  window.scrollTo = ({top}) => { window.scrollY = top; };
   document.readyState = 'complete';
   window.location = {href: 'https://reimagebs.com/', pathname: '/'};
   vm.runInNewContext(fs.readFileSync(new URL('../public-shell.js', import.meta.url), 'utf8'), {
     document, window, URL, Date, setTimeout: callback => timers.push(callback),
   });
   menu.open = true;
-  return {document, window, menu, summary, button, nav, links, timers};
+  return {document, window, menu, summary, button, nav, links, timers, dialog, close};
 }
 
 function focusout(element, relatedTarget) {
@@ -115,43 +133,20 @@ test('touch focus changes cannot dismiss the submenu before a tap activates', ()
   assert.equal(menu.open, true);
 });
 
-test('mobile cross-page links remain available until pagehide, then Back restores a closed menu', () => {
-  for (const index of [0, 1]) {
-    const {window, menu, nav, links, timers} = fixture();
-    nav.classList.toggle('open', true);
-    links[index].dispatchEvent(new Event('click'));
-    timers.forEach(callback => callback());
-    assert.equal(nav.classList.contains('open'), true);
-    assert.equal(menu.open, true);
-    window.dispatchEvent(new Event('pagehide'));
-    assert.equal(nav.classList.contains('open'), false);
-    assert.equal(menu.open, false);
-    nav.classList.toggle('open', true);
-    menu.open = true;
-    const restored = new Event('pageshow');
-    Object.defineProperty(restored, 'persisted', {value: true});
-    window.dispatchEvent(restored);
-    assert.equal(nav.classList.contains('open'), false);
-    assert.equal(menu.open, false);
+test('mobile dismissal releases the scroll lock and restores position and focus', () => {
+  for (const event of ['cancel', 'click', 'pagehide']) {
+    const {document, window, button, dialog, close} = fixture();
+    window.scrollY = 640;
+    button.dispatchEvent(new Event('click'));
+    assert.equal(dialog.open, true);
+    assert.equal(close.focused, true);
+    assert.equal(document.documentElement.classList.contains('public-menu-open'), true);
+    window.scrollY = 0;
+    const target = {cancel: dialog, click: close, pagehide: window}[event];
+    target.dispatchEvent(new Event(event, {cancelable: true}));
+    assert.equal(dialog.open, false);
+    assert.equal(document.documentElement.classList.contains('public-menu-open'), false);
+    assert.equal(window.scrollY, 640);
+    assert.equal(button.focused, true);
   }
-});
-
-test('same-page anchors still dismiss the mobile menu after click activation', () => {
-  const {menu, nav, links, timers} = fixture();
-  nav.classList.toggle('open', true);
-  links[0].href = 'https://reimagebs.com/#home';
-  links[0].dispatchEvent(new Event('click'));
-  assert.equal(menu.open, true);
-  timers.forEach(callback => callback());
-  assert.equal(menu.open, false);
-  assert.equal(nav.classList.contains('open'), false);
-});
-
-
-test('finishing the initial page load does not close a menu already opened by the visitor', () => {
-  const {window, menu, nav} = fixture();
-  nav.classList.toggle('open', true);
-  window.dispatchEvent(new Event('pageshow'));
-  assert.equal(menu.open, true);
-  assert.equal(nav.classList.contains('open'), true);
 });
