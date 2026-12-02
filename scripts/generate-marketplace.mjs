@@ -274,7 +274,7 @@ function card(business, options = {}) {
       <h3><a href="${escapeHtml(cardHref)}">${escapeHtml(business.name)}</a></h3>
       <p>${escapeHtml(business.shortBio)}</p>
       <ul class="specialty-list" aria-label="Specialties">${business.specialties.slice(0, 3).map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
-      <div class="business-card__actions">${primaryAction(business)}<a class="text-link" href="${profileUrl(business.slug)}">View profile <span aria-hidden="true">→</span></a></div>
+      <div class="business-card__actions">${primaryAction(business)}<a class="text-link" href="${profileUrl(business.slug)}">View profile</a></div>
     </div>
   </article>`;
 }

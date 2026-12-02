@@ -578,7 +578,7 @@ body.marketplace-page a.button--light { background: var(--market-blue); color: #
 }
 
 .business-card__actions .button { width: 100%; min-height: 44px; padding: 11px 16px; font-size: .75rem; line-height: 1.15; text-align: center; }
-.business-card__actions .text-link { text-align: center; }
+.business-card__actions .text-link { align-self: center; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; text-align: center; }
 
 .text-link,
 .back-link {
@@ -828,7 +828,6 @@ body.marketplace-page a.back-link { color: var(--market-blue); }
   .business-grid--two { grid-template-columns: 1fr; }
   .business-card__actions { align-items: stretch; flex-direction: column; }
   .business-card__actions .button { width: 100%; }
-  .business-card__actions .text-link { text-align: center; }
   .featured-rail { grid-auto-columns: min(88vw, 350px); }
   .owner-cta__inner { align-items: flex-start; flex-direction: column; }
   .owner-cta__actions { width: 100%; flex-direction: column; }
