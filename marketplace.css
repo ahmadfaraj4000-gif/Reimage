@@ -919,7 +919,7 @@ body.marketplace-page a.back-link { color: var(--market-blue); }
 .discover-filters { position: relative; }
 .discover-filters summary { display: flex; align-items: center; min-height: 46px; padding-inline: 16px; cursor: pointer; border: 1px solid var(--market-line); border-radius: 14px; color: var(--market-navy); font-weight: 650; }
 .discover-filters summary::-webkit-details-marker { display:none; }
-.discover-filters .directory-filters { position: absolute; right: 0; top: calc(100% + 5px); z-index: 4; display: grid; width: min(260px,85vw); padding: 12px; background: white; border: 1px solid var(--market-line); border-radius: 12px; }
+.discover-filters .directory-filters { position: absolute; right: 0; top: calc(100% + 5px); z-index: 4; display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; box-sizing: border-box; width: min(320px,calc(100vw - 40px)); padding: 12px; background: white; border: 1px solid var(--market-line); border-radius: 12px; }
 .marketplace-hub .discover-directory .directory-section { padding: 0 0 36px; }
 .discover-directory .active-filters { margin: 0 0 14px; }
 .discover-directory .business-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; }
@@ -954,4 +954,19 @@ body.marketplace-page a.back-link { color: var(--market-blue); }
   position: static;
   align-self: flex-start;
   margin-bottom: 10px;
+}
+
+.discover-feature-invite {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 24px; margin-bottom: clamp(32px,5vw,64px); padding: clamp(24px,4vw,48px);
+  color: var(--market-navy); background: #f2f6fb; border-radius: 16px;
+}
+.discover-feature-invite h2 { margin: 0; font-size: clamp(1.5rem,3vw,2.25rem); line-height: 1.15; }
+.discover-feature-invite p { max-width: 58ch; margin: 10px 0 0; line-height: 1.55; }
+.discover-feature-invite .button { flex: none; }
+@media(max-width:700px) {
+  .discover-feature-invite { flex-direction: column; align-items: flex-start; gap: 18px; }
+}
+@media (max-width:360px) {
+  .discover-filters .directory-filters { padding:4px; }
 }

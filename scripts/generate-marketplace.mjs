@@ -203,7 +203,7 @@ function head({ pageClass, title, description, canonical, image = `${siteUrl}/as
   <meta name="twitter:image" content="${absoluteImage}">
   <meta name="twitter:image:alt" content="${escapeHtml(imageAlt)}">
   <link rel="stylesheet" href="/public-shell.css?v=20261128-1">
-  <link rel="stylesheet" href="/marketplace.css?v=${pageClass === 'marketplace-hub' ? '20261202-directory' : '20261116-hero-logo'}">
+  <link rel="stylesheet" href="/marketplace.css?v=${pageClass === 'marketplace-hub' ? '20261202-directory-filters' : '20261116-hero-logo'}">
   ${schema.map((item) => `<script type="application/ld+json">${escapeJson(item)}</script>`).join('\n  ')}
   <link rel="stylesheet" href="/public-typography.css?v=20260914-1">
   <link rel="stylesheet" href="/agency-faq.css?v=20261128-3">${canonical.includes('/marketplace/businesses/') ? '\n  <link rel="stylesheet" href="/profile-guides.css?v=20261128-3">' : ''}
@@ -403,7 +403,13 @@ function generateHub() {
       <div class="active-filters" id="activeFilters" hidden></div>
       <div class="business-grid" id="businessGrid">${listings.map(business => card(business, { featured: picked.has(business.slug) })).join('')}</div>
         <div class="empty-state" id="emptyState" hidden><span>0 results</span><h3>No exact matches yet.</h3><p>Try a broader service, clear the town filter, or tell Reimage which Central Connecticut business should be added.</p><button class="button button--primary" id="clearFilters" type="button">Clear filters</button></div>
-      <a class="button button--primary market-hero__featured-cta" href="/discover-plans.html">Get featured</a>
+    </section>
+    <section class="discover-feature-invite" aria-labelledby="feature-invite-heading">
+      <div>
+        <h2 id="feature-invite-heading">Want more people to find your business?</h2>
+        <p>Put your business on Reimage Discover so local customers can find what you offer and plan their next visit.</p>
+      </div>
+      <a class="button button--primary" href="/discover-plans.html">Get Featured</a>
     </section>
     <script id="marketplaceData" type="application/json">${embedded}</script>
   </main>`;

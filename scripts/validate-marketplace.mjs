@@ -85,8 +85,9 @@ for (const [offer,monthly] of [['discover','4.99'],['discover-featured','14.99']
 for (const phrase of ['Peanut Punch', 'Cheyney Fish Sandwich', 'hyperpigmentation', 'Online photo estimates', 'Custom apparel']) {
   if (!hub.toLowerCase().includes(phrase.toLowerCase())) errors.push(`Hub search content is missing ${phrase}`);
 }
-if (!hub.includes('class="button button--primary market-hero__featured-cta"') || !hub.includes('href="/discover-plans.html">Get featured</a>')) {
-  errors.push('Discover hero is missing the Get Featured CTA below search');
+const invitation = hub.match(/<section class="discover-feature-invite"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
+if (!invitation.includes('id="feature-invite-heading"') || !invitation.includes('href="/discover-plans.html">Get Featured</a>')) {
+  errors.push('Discover needs a dedicated Get Featured section linking to the listing plans');
 }
 
 const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
