@@ -171,7 +171,7 @@ function absoluteAsset(value) {
   return value.startsWith('http') ? value : `${siteUrl}/${value.replace(/^\//, '')}`;
 }
 
-function head({ pageClass, title, description, canonical, image = `${siteUrl}/assets/reimage-logo-2026-transparent.png`, imageAlt = 'Reimage Central Connecticut local business guide', schema = [] }) {
+function head({ title, description, canonical, image = `${siteUrl}/assets/reimage-logo-2026-transparent.png`, imageAlt = 'Reimage Central Connecticut local business guide', schema = [] }) {
   const absoluteImage = absoluteAsset(image);
   return `<head>
   <meta charset="utf-8">
@@ -203,7 +203,7 @@ function head({ pageClass, title, description, canonical, image = `${siteUrl}/as
   <meta name="twitter:image" content="${absoluteImage}">
   <meta name="twitter:image:alt" content="${escapeHtml(imageAlt)}">
   <link rel="stylesheet" href="/public-shell.css?v=20261128-1">
-  <link rel="stylesheet" href="/marketplace.css?v=${pageClass === 'marketplace-hub' ? '20261202-directory' : '20261116-hero-logo'}">
+  <link rel="stylesheet" href="/marketplace.css?v=20261116-hero-logo">
   ${schema.map((item) => `<script type="application/ld+json">${escapeJson(item)}</script>`).join('\n  ')}
   <link rel="stylesheet" href="/public-typography.css?v=20260914-1">
   <link rel="stylesheet" href="/agency-faq.css?v=20261128-3">${canonical.includes('/marketplace/businesses/') ? '\n  <link rel="stylesheet" href="/profile-guides.css?v=20261128-3">' : ''}
@@ -282,7 +282,7 @@ function card(business, options = {}) {
 function shell({ title, description, canonical, image, imageAlt, schema, body, pageClass = '' }) {
   return `<!doctype html>
 <html lang="en">
-  ${head({ pageClass, title, description, canonical, image, imageAlt, schema })}
+  ${head({ title, description, canonical, image, imageAlt, schema })}
 <body class="marketplace-page ${pageClass}">
   <a class="skip-link" href="#main-content">Skip to marketplace content</a>
   ${navigation()}
@@ -382,29 +382,53 @@ function generateHub() {
   const featured = [...leadingPicks, ...remainingPicks, 'vendetta'].map(slug => businessMap.get(slug)).filter(Boolean);
   const filterCategories = [...data.categories].sort((a, b) => Number(b.slug === 'clothing-accessories') - Number(a.slug === 'clothing-accessories'));
   const embedded = escapeJson({ categories: data.categories, businesses: data.businesses.map((business) => ({ slug: business.slug, name: business.name, categories: business.categories, locationKey: business.locationKey, regionRank: business.regionRank, specialties: business.specialties, tags: business.tags, shortBio: business.shortBio })) });
-  const picked = new Set(featured.map(business => business.slug));
-  const listings = [...featured, ...centralConnecticutBusinesses.filter(business => !picked.has(business.slug)), ...beyondBusinesses];
-  const body = `<main id="main-content" class="discover-directory market-wrap">
-    <div class="discover-toolbar">
-      <div class="discover-title"><h1>Discover</h1><span>Central Connecticut</span></div>
+  const body = `<main id="main-content">
+    <section class="market-hero">
+      <div class="market-wrap market-hero__inner">
+        <h1>Discover Central Connecticut’s <em>local businesses.</em></h1>
         <form class="market-search" id="marketSearchForm" role="search">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.35-4.35m1.35-5.65a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
           <label class="visually-hidden" for="marketSearch">Search Central Connecticut businesses</label>
-          <input id="marketSearch" name="q" type="search" autocomplete="off" placeholder="Search businesses…">
-          <button type="submit" aria-label="Search businesses"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.35-4.35m1.35-5.65a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg></button>
+          <input id="marketSearch" name="q" type="search" autocomplete="off" placeholder="Search food, cars, skincare, printing…">
+          <button type="submit">Search</button>
         </form>
-      <details class="discover-filters" hidden><summary>Filters</summary><div class="directory-filters">
+        <a class="button button--primary market-hero__featured-cta" href="/discover-plans.html">Get featured</a>
+      </div>
+    </section>
+
+    <section class="discovery-bar" aria-label="Marketplace filters">
+      <div class="market-wrap">
+        <div class="directory-filters" hidden>
           <label class="filter-select"><span class="visually-hidden">Business category</span><select id="categoryFilter"><option value="all">All categories</option>${filterCategories.map(category => `<option value="${category.slug}"${category.slug === 'restaurants-drinks' ? ` data-featured-pick="${escapeHtml(foodPick)}"` : ''}>${escapeHtml(category.shortName)}</option>`).join('')}</select></label>
           <label class="filter-select"><span class="visually-hidden">Location</span><select id="locationFilter"><option value="all">All locations</option>${locationFilters.map(location => `<option value="${location.slug}">${escapeHtml(location.name)}</option>`).join('')}</select></label>
-      </div></details>
-    </div>
-    <script defer src="/discover-sponsors.js?v=directory2"></script>
-    <section class="directory-section" aria-label="Business listings">
-      <p class="visually-hidden" id="resultsCount" aria-live="polite">${listings.length} businesses</p>
-      <div class="active-filters" id="activeFilters" hidden></div>
-      <div class="business-grid" id="businessGrid">${listings.map(business => card(business, { featured: picked.has(business.slug) })).join('')}</div>
-        <div class="empty-state" id="emptyState" hidden><span>0 results</span><h3>No exact matches yet.</h3><p>Try a broader service, clear the town filter, or tell Reimage which Central Connecticut business should be added.</p><button class="button button--primary" id="clearFilters" type="button">Clear filters</button></div>
-      <a class="button button--primary market-hero__featured-cta" href="/discover-plans.html">Get featured</a>
+        </div>
+        <noscript><a href="#browse-guides">Browse categories and locations</a></noscript>
+      </div>
     </section>
+
+    <script defer src="/discover-sponsors.js"></script>
+    <section class="market-section featured-section" aria-labelledby="featuredTitle">
+      <div class="market-wrap">
+        <div class="section-heading"><div><h2 id="featuredTitle">Local standouts.</h2></div></div>
+        <div class="featured-rail" id="featuredRail">${featured.map((business) => card(business, { featured: true })).join('')}</div>
+      </div>
+    </section>
+
+    <section class="market-section directory-section" aria-labelledby="directoryTitle">
+      <div class="market-wrap">
+        <div class="directory-heading"><div><h2 id="directoryTitle">Businesses across Central Connecticut</h2></div><p class="results-count" id="resultsCount" aria-live="polite">${centralConnecticutBusinesses.length} businesses</p></div>
+        <div class="active-filters" id="activeFilters" hidden></div>
+        <div class="business-grid" id="businessGrid">${centralConnecticutBusinesses.map((business) => card(business)).join('')}</div>
+        <div class="empty-state" id="emptyState" hidden><span>0 results</span><h3>No exact matches yet.</h3><p>Try a broader service, clear the town filter, or tell Reimage which Central Connecticut business should be added.</p><button class="button button--primary" id="clearFilters" type="button">Clear filters</button></div>
+      </div>
+    </section>
+
+    <section class="market-section beyond-section" id="beyond" aria-labelledby="beyondTitle">
+      <div class="market-wrap"><div class="section-heading"><div><h2 id="beyondTitle">Trusted businesses farther out.</h2></div><p>These Reimage clients serve New York and other markets outside Central Connecticut.</p></div><div class="business-grid" id="beyondGrid">${beyondBusinesses.map((business) => card(business)).join('')}</div></div>
+    </section>
+
+
+
     <script id="marketplaceData" type="application/json">${embedded}</script>
   </main>`;
 

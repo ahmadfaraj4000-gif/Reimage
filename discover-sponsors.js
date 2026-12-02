@@ -1,6 +1,7 @@
 (async()=>{
   const grid=document.getElementById('businessGrid');
-  if(!grid)return;
+  const rail=document.getElementById('featuredRail');
+  if(!grid || !rail)return;
   const categoryAliases={'auto-body-towing':'automobile-services','car-audio-detailing':'automobile-services','hair-braiding':'hair-services'};
   function card(item,featured) {
     const link=URL.canParse(item.website) ? new URL(item.website) : new URL('/marketplace/businesses/'+encodeURIComponent(item.business_slug)+'/',location.origin);
@@ -24,28 +25,30 @@
     const response=await fetch('https://uybcjtigyujoyrunecto.supabase.co/functions/v1/storefront/sponsors');
     if(!response.ok)return;
     const paid=await response.json();
-    const existing=new Map([...grid.children].map(el=>[el.dataset.slug,el]));
+    const featured=document.createDocumentFragment();
+    const shown=new Set();
+    const existing=new Set([...grid.querySelectorAll('[data-slug]')].map(el=>el.dataset.slug));
     for(const item of paid){
-      const slug=item.business_slug||item.listing_id;
-      const featured=item.tier!=='discover';
-      let listing=existing.get(slug);
-      if(listing?.dataset.paidListing)continue;
-      if(listing){
-        if(!featured)continue;
-        listing.dataset.paidListing='true';
-        const disclosure=document.createElement('span');
-        disclosure.textContent=item.tier==='system-feature'?'System client':'Sponsored';
-        listing.querySelector('.business-card__meta').append(disclosure);
-        if(listing.classList.contains('business-card--featured'))continue;
-        listing.classList.add('business-card--featured');
-      }else{
-        listing=card(item,featured);
-        if(!listing)continue;
-        existing.set(slug,listing);
+      if(!existing.has(item.business_slug||item.listing_id)){
+        const listing=card(item,false);if(listing)grid.insertBefore(listing,grid.querySelector('[data-slug="andaleeb-enterprises"]') || grid.querySelector('[data-slug="las-tortas-mx"]') || grid.querySelector('[data-slug="mi-buen-pastor-mexican-fusion"]'));
+        existing.add(item.business_slug||item.listing_id);
       }
-      const anchor=featured?grid.querySelector('[data-slug="vendetta"]'):grid.querySelector('[data-rank="4"]');
-      grid.insertBefore(listing,anchor);
+      const slug=item.business_slug||item.listing_id;
+      if(item.tier!=='discover' && !shown.has(slug)){
+        const listing=card(item,true);
+        if(listing){
+          const existingPick=[...rail.children].find(el=>el.dataset.slug===slug);
+          if(existingPick){
+            existingPick.dataset.paidListing='true';
+            const disclosure=document.createElement('span');
+            disclosure.textContent=item.tier==='system-feature'?' · System client':' · Sponsored';
+            existingPick.querySelector('.business-card__meta').append(disclosure);
+          }else featured.append(listing);
+          shown.add(slug);
+        }
+      }
     }
+    rail.insertBefore(featured,rail.querySelector('[data-slug="vendetta"]'));
     document.dispatchEvent(new Event('discover-listings-loaded'));
   }catch{/* The static directory works independently of membership availability. */}
 })();

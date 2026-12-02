@@ -72,9 +72,12 @@
   const categoryFilter = document.getElementById('categoryFilter');
   const locationFilter = document.getElementById('locationFilter');
   const businessGrid = document.getElementById('businessGrid');
+  const beyondGrid = document.getElementById('beyondGrid');
+  const featuredRail = document.getElementById('featuredRail');
   const resultsCount = document.getElementById('resultsCount');
   const emptyState = document.getElementById('emptyState');
   const activeFilters = document.getElementById('activeFilters');
+  const beyondSection = document.getElementById('beyond');
 
   if (!searchInput || !categoryFilter || !locationFilter || !businessGrid) return;
 
@@ -121,16 +124,32 @@
   function renderFilters() {
     categoryFilter.value = state.category;
 
+    const organicCards = [...businessGrid.querySelectorAll('[data-business-card]'), ...(beyondGrid ? [...beyondGrid.querySelectorAll('[data-business-card]')] : [])];
     let visible = 0;
-    let sawRegular = false;
-    for (const card of businessGrid.querySelectorAll('[data-business-card]')) {
-      card.hidden = !cardMatches(card);
-      const regular = !card.classList.contains('business-card--featured');
-      card.classList.toggle('starts-regular-list', !card.hidden && regular && !sawRegular);
-      if (card.hidden) continue;
-      visible++;
-      if (regular) sawRegular = true;
+    let visibleBeyond = 0;
+    organicCards.forEach((card) => {
+      const matches = cardMatches(card);
+      card.hidden = !matches;
+      if (matches) {
+        visible += 1;
+        if (card.closest('#beyondGrid')) visibleBeyond += 1;
+      }
+    });
+
+    if (featuredRail) {
+      const featuredPick = categoryFilter.selectedOptions[0]?.dataset.featuredPick;
+      let visibleFeatured = 0;
+      featuredRail.querySelectorAll('[data-business-card]').forEach((card) => {
+        const categoryMatch = state.category === 'all' || card.dataset.categories.split(' ').includes(state.category);
+        const locationMatch = state.location === 'all' || card.dataset.location.split(' ').includes(state.location);
+        card.hidden = !(categoryMatch && locationMatch) || Boolean(featuredPick && !card.dataset.paidListing && card.dataset.slug !== featuredPick);
+        if (!card.hidden) visibleFeatured += 1;
+      });
+      const featuredSection = featuredRail.closest('.featured-section');
+      if (featuredSection) featuredSection.hidden = Boolean(state.query) || visibleFeatured === 0;
     }
+
+    if (beyondSection) beyondSection.hidden = visibleBeyond === 0;
     if (resultsCount) resultsCount.textContent = `${visible} ${visible === 1 ? 'business' : 'businesses'}`;
     if (emptyState) emptyState.hidden = visible !== 0;
     if (businessGrid) businessGrid.hidden = visible === 0 || !businessGrid.querySelector('[data-business-card]:not([hidden])');
@@ -163,21 +182,12 @@
     event.preventDefault();
     state.query = searchInput.value.trim();
     renderFilters();
+    document.querySelector('.directory-section')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   });
 
   searchInput.addEventListener('input', () => {
     state.query = searchInput.value.trim();
     renderFilters();
-  });
-
-  const filters = categoryFilter.closest('.discover-filters');
-  document.addEventListener('click', event => {
-    if (filters.open && !filters.contains(event.target)) filters.open = false;
-  });
-  filters.addEventListener('keydown', event => {
-    if (event.key !== 'Escape') return;
-    filters.open = false;
-    filters.querySelector('summary').focus();
   });
 
   categoryFilter.addEventListener('change', () => {
@@ -195,10 +205,11 @@
       state.query = button.dataset.quickSearch;
       searchInput.value = state.query;
       renderFilters();
+      document.querySelector('.directory-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
 
   document.getElementById('clearFilters')?.addEventListener('click', clearAll);
   renderFilters();
-  filters.hidden = false;
+  categoryFilter.closest('.directory-filters').hidden = false;
 })();
