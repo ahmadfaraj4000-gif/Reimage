@@ -36,7 +36,7 @@ export function addPublicPolicies(directory) {
     const campaign = directory.split(path.sep).includes('marketplace') || !/^(checkout|accessibility|privacy|terms|cookie-settings|terminal.*|landing-page-.*)\.html$/.test(entry.name)
       ? '<link rel="stylesheet" href="/systems-offer.css?v=4"><script defer src="/systems-offer.js?v=4"></script>' : '';
     const output = integrateFooter(html)
-      .replace(/public-shell\.(css|js)(?:\?v=[\w.-]+)?/g, 'public-shell.$1?v=mobile-menu4')
+      .replace(/public-shell\.(css|js)(?:\?v=[\w.-]+)?/g, 'public-shell.$1?v=mobile-menu5')
       .replace(/marketplace\.js(?:\?v=[\w.-]+)?/g, 'marketplace.js?v=directory2')
       .replace(/<\/head>/i, '<link rel="stylesheet" href="/privacy-controls.css?v=3"><script defer src="/privacy-controls.js?v=2"></script>' + campaign + '</head>')
       .replace(/<\/body>/i, banner + '</body>');
