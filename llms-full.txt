@@ -8,16 +8,16 @@ Information last verified: 2026-09-04
 
 ## Reimage agency services and products
 
-- [Connecticut Web Design & Website Development Packages](https://reimagebs.com/website-development.html): Compare Foundation, Business Hub, Operations, and Enterprise websites. See setup and monthly pricing, customer portals, and Connecticut projects from Munroe’s to RentMeCT.
-- [Connecticut Social Media Marketing & Weekly Content Packages](https://reimagebs.com/marketing.html): Compare weekly social media marketing from $399. Reimage scripts, films, edits, and posts for Connecticut businesses, with a website included in each package.
-- [Digital menu board design for Connecticut restaurants](https://reimagebs.com/restaurant-menu-screens.html): See how Reimage organized digital menu screens for Fusion Health Juice Bar and Las Tortas MX, from drink categories to a step-by-step ordering guide.
-- [Food Truck POS & Online Ordering in Connecticut](https://reimagebs.com/food-truck-websites.html): See the Lunch Box food truck POS with Square Reader, online pickup orders, a shared kitchen board, staff-published stops, and live order status.
-- [Online estimate systems for Connecticut auto shops](https://reimagebs.com/auto-shop-estimate-systems.html): Compare Car Craft’s photo estimate form, automated email replies and staff phone alerts with Action Audio’s installation requests and vehicle status lookup.
-- [Car Rental Management Software in Connecticut](https://reimagebs.com/rental-fleet-portals.html): Rental software for Connecticut fleets with TollSpot toll tracking, ticket-to-rental matching, speed incident logs, SMS and email, Stripe payments, and maintenance updates.
-- [Social media content for Connecticut restaurants](https://reimagebs.com/restaurant-social-media.html): Connect restaurant reels to menus, reservations and catering pages. See Fish N Tingz and Lunch Box examples from Reimage’s Connecticut portfolio.
-- [Local service website design for Connecticut businesses](https://reimagebs.com/local-service-websites.html): See how Munroe’s Tire Service and Action Audio organize service information, location details and contact options for Connecticut customers.
+- [Web Design & Website Development Packages](https://reimagebs.com/website-development.html): Compare Foundation, Business Hub, Operations, and Enterprise websites. See setup and monthly pricing, customer portals, and client projects from Munroe’s to RentMeCT.
+- [Social Media Marketing & Weekly Content Packages](https://reimagebs.com/marketing.html): Compare weekly social media marketing from $499. Reimage scripts, films, edits, and posts for businesses, with a website included in each package.
+- [Digital menu board design for restaurants](https://reimagebs.com/restaurant-menu-screens.html): See how Reimage organized digital menu screens for Fusion Health Juice Bar and Las Tortas MX, from drink categories to a step-by-step ordering guide.
+- [Food Truck POS & Online Ordering](https://reimagebs.com/food-truck-websites.html): See the Lunch Box food truck POS with Square Reader, online pickup orders, a shared kitchen board, staff-published stops, and live order status.
+- [Online estimate systems for auto shops](https://reimagebs.com/auto-shop-estimate-systems.html): Compare Car Craft’s photo estimate form, automated email replies and staff phone alerts with Action Audio’s installation requests and vehicle status lookup.
+- [Car Rental Management Software](https://reimagebs.com/rental-fleet-portals.html): Rental software for fleets with TollSpot toll tracking, ticket-to-rental matching, speed incident logs, SMS and email, Stripe payments, and maintenance updates.
+- [Social media content for restaurants](https://reimagebs.com/restaurant-social-media.html): Connect restaurant reels to menus, reservations and catering pages. See Fish N Tingz and Lunch Box examples from Reimage’s portfolio.
+- [Local service website design for businesses](https://reimagebs.com/local-service-websites.html): See how Munroe’s Tire Service and Action Audio organize service information, location details and contact options for customers.
 - [Auto Body Shop Website Design in West Hartford](https://reimagebs.com/car-craft-website.html): See how Car Craft collects damage photos, emails drivers an automatic confirmation, alerts shop phones, and sends repair estimates from the lead dashboard.
-- [Connecticut Rental Booking Website Design](https://reimagebs.com/rentmect-booking-website.html): Explore the Connecticut vehicle rental website Reimage built for RentMeCT, from fleet availability to bookings, rental status, and signed agreements.
+- [Rental Booking Website Design](https://reimagebs.com/rentmect-booking-website.html): Explore the Connecticut vehicle rental website Reimage built for RentMeCT, from fleet availability to bookings, rental status, and signed agreements.
 - [Restaurant Menu Screens, QR Stands, Business Cards & Time Stations](https://reimagebs.com/products.html): Restaurant menu screen design is $499, with an optional $199 photo or video shoot. Explore QR stands, custom business cards, and employee Time Stations.
 - [Central Connecticut Business Directory Listing & Featured Plans](https://reimagebs.com/discover-plans.html): List your business on Discover for $4.99 per month, get featured for $14.99, or choose first pick for $29.99. Compare placements in the Central Connecticut directory.
 - [Client portfolio](https://reimagebs.com/our-work.html): Explore The Patio in Hartford, Fish N Tingz in Manchester, and Action Audio in Hartford and Wethersfield, with screenshots of the websites and examples of filmed content.
@@ -30,7 +30,7 @@ Source: https://reimagebs.com/website-development.html
 
 What does a business website cost? Foundation is $999 to set up and $49.99 per month. Business Hub is $1,899 plus $129 per month. Operations is $2,699 plus $159 per month. Enterprise pricing depends on the project.
 
-Where can I see your Connecticut website development work? At Munroe’s Tire Service in Hartford, drivers can check repair and mounting services, get directions, and call the shop with their tire size. RentMeCT gives renters access to their rental status and signed agreements. The portfolio includes screenshots of the customer and staff views.
+Where can I see your website development work? At Munroe’s Tire Service in Hartford, drivers can check repair and mounting services, get directions, and call the shop with their tire size. RentMeCT gives renters access to their rental status and signed agreements. The portfolio includes screenshots of the customer and staff views.
 
 Which website includes a customer portal? Operations adds a customer portal. At RentMeCT, renters can check their rental status and access signed agreements. Business Hub includes an admin portal for staff, while Foundation sends contact form inquiries to your inbox.
 
@@ -40,7 +40,7 @@ Does a website package include local promotion? Every system includes featured p
 
 Source: https://reimagebs.com/marketing.html
 
-How much content do you produce each week? Growth Foundation includes one filming visit, two scripted videos, and three images or flyers for $399 per week. Full Scale includes two filming visits, three scripted videos, and four picture posts for $699 per week.
+How much content do you produce each week? Growth Foundation includes one filming visit, two scripted videos, and three images or flyers for $499 per week. Full Scale includes two filming visits, three scripted videos, and four picture posts for $699 per week.
 
 How long is the marketing contract? Growth Foundation and Full Scale each run for six months from purchase and are billed weekly. Billing stops at the end of the term. Continuing requires a new contract.
 

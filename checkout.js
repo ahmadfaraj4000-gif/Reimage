@@ -149,6 +149,10 @@ form.onsubmit=async event=>{
   if (button.disabled || button.hidden) return;
   button.disabled=true;get('feedback').textContent='Opening secure checkout…';
   try {
+    if (sku === 'growth-foundation') {
+      location.assign('https://buy.stripe.com/fZu3cx0oqe3G00HaSj5Ne0K');
+      return;
+    }
     const response=await fetch(endpoint+'/checkout',{signal:AbortSignal.timeout(30000),method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({offer:sku,...Object.fromEntries(new FormData(form))})});
     const result=await response.json();

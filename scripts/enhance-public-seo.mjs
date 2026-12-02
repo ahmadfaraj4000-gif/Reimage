@@ -20,23 +20,23 @@ const pages = {
     type: 'WebPage'
   },
   'ai-receptionists.html': {
-    title: 'AI Receptionist Services in Hartford, CT | Reimage',
-    description: 'AI receptionist systems for Hartford businesses that answer questions, capture leads, route requests, and reduce missed opportunities.',
+    title: 'AI Receptionist Services | Reimage',
+    description: 'AI receptionist systems for businesses that answer questions, capture leads, route requests, and reduce missed opportunities.',
     type: 'Service', serviceType: 'AI receptionist systems'
   },
   'ai-automation.html': {
-    title: 'AI Automation for Connecticut Businesses | Reimage',
-    description: 'Practical AI automation for Connecticut businesses, including lead intake, follow-up, reminders, notifications, and connected workflows.',
+    title: 'AI Automation for Businesses | Reimage',
+    description: 'Practical AI automation for businesses, including lead intake, follow-up, reminders, notifications, and connected workflows.',
     type: 'Service', serviceType: 'Small-business AI automation'
   },
   'business-funding.html': {
-    title: 'Business Funding Guidance in Connecticut | Reimage',
-    description: 'Funding-readiness guidance for Connecticut business owners planning working capital, equipment, marketing, stabilization, or expansion.',
+    title: 'Business Funding Guidance | Reimage',
+    description: 'Funding-readiness guidance for business owners planning working capital, equipment, marketing, stabilization, or expansion.',
     type: 'Service', serviceType: 'Business funding readiness guidance'
   },
   'growth-foundation.html': {
-    title: 'Small Business Growth Foundation | Hartford, CT | Reimage',
-    description: 'One weekly filming visit, two scripted videos, three image or flyer posts, and a Business Hub website for $399 per week.',
+    title: 'Small Business Growth Foundation | Reimage',
+    description: 'One weekly filming visit, two scripted videos, three image or flyer posts, and a Business Hub website for $499 per week.',
     type: 'Service', serviceType: 'Small business growth foundation package'
   },
   'full-scale-system.html': {
@@ -45,23 +45,23 @@ const pages = {
     type: 'Service', serviceType: 'Weekly marketing with an Operations website'
   },
   'social-media-management.html': {
-    title: 'Social Media Management in Hartford, CT | Reimage',
-    description: 'Social media planning, content systems, and conversion-focused support for Hartford and Connecticut small businesses.',
+    title: 'Social Media Management | Reimage',
+    description: 'Social media planning, content systems, and conversion-focused support for small businesses.',
     type: 'Service', serviceType: 'Social media management'
   },
   'our-work.html': {
-    title: 'Connecticut Web Design, Restaurant Menu Screens & Content Portfolio | Reimage',
-    description: 'See Connecticut websites for The Patio, Fish N Tingz, and Action Audio, plus rental portals, restaurant menu screens, and reels created by Reimage.',
+    title: 'Web Design, Business Systems & Content Portfolio | Reimage',
+    description: 'Explore the websites Reimage built for The Patio, Fish N Tingz, and Action Audio, along with rental portals and original social videos.',
     type: 'CollectionPage'
   },
   'careers.html': {
-    title: 'Careers at Reimage Business Solutions | Hartford, CT',
+    title: 'Careers at Reimage Business Solutions',
     description: 'Explore opportunities to work with Reimage Business Solutions on websites, business systems, automation, sales, and client growth.',
     type: 'WebPage'
   },
   'start-with-us.html': {
-    title: 'Start a Business Systems Project | Reimage Hartford',
-    description: 'Tell Reimage what your business needs and start a Hartford website, portal, automation, marketing, or connected business systems project.',
+    title: 'Start a Business Systems Project | Reimage',
+    description: 'Tell Reimage what your business needs and start a website, portal, automation, marketing, or connected business systems project.',
     type: 'ContactPage'
   },
   'map.html': {
@@ -80,12 +80,7 @@ const organization = {
   logo: { '@type': 'ImageObject', url: logo },
   email: 'reimagebs@gmail.com',
   telephone: '+1-860-718-5928',
-  areaServed: [
-    { '@type': 'City', name: 'Hartford', containedInPlace: { '@type': 'State', name: 'Connecticut' } },
-    { '@type': 'AdministrativeArea', name: 'Greater Hartford' },
-    { '@type': 'State', name: 'Connecticut' }
-  ],
-  knowsAbout: ['Connecticut website development', 'Social media marketing', 'On-site video production', 'Business operating systems', 'Client portals', 'Restaurant digital menu screen design', 'AI receptionists', 'Workflow automation', 'Local business discovery']
+  knowsAbout: ['Website development', 'Social media marketing', 'On-site video production', 'Business operating systems', 'Client portals', 'Restaurant digital menu screen design', 'AI receptionists', 'Workflow automation', 'Local business discovery']
 };
 
 function escapeAttribute(value) {
@@ -120,8 +115,7 @@ for (const [file, config] of Object.entries(pages)) {
       name: config.serviceType,
       description: config.description,
       url: canonical,
-      provider: { '@id': `${siteUrl}/#organization` },
-      areaServed: [{ '@type': 'City', name: 'Hartford' }, { '@type': 'State', name: 'Connecticut' }]
+      provider: { '@id': `${siteUrl}/#organization` }
     });
   }
 

@@ -11,6 +11,9 @@
     const closeButton = bar.querySelector('button');
     const brand = logo.cloneNode(true);
     brand.className = 'mobile-menu-brand';
+    const wordmark = document.createElement('span');
+    wordmark.textContent = 'REIMAGE';
+    brand.append(wordmark);
     bar.prepend(brand);
     const column = dialog.querySelector('nav');
 
@@ -38,6 +41,25 @@
       }
     }
     column.append(...moreLinks);
+    if (!document.body.hasAttribute('data-contact-menu')) {
+      dialog.classList.add('directory-menu');
+      const secondary = document.createElement('div');
+      secondary.className = 'menu-secondary';
+      secondary.append(...moreLinks);
+      const login = column.querySelector('a[href*="login.reimagebs.com"]');
+      if (login) {
+        login.classList.add('menu-login');
+        secondary.append(login);
+      }
+      column.parentElement.append(secondary);
+      const start = column.querySelector('a[href$="start-with-us.html"]');
+      if (start) {
+        const actions = document.createElement('div');
+        actions.className = 'menu-bottom';
+        actions.append(start);
+        dialog.append(actions);
+      }
+    }
     if (socialSources.length) {
       const row = document.createElement('div');
       row.className = 'mobile-menu-social';

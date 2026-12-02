@@ -8,7 +8,7 @@ export const offers = {
   "business-cards": { title: "Customized Business Cards", once: 4999, stages: physical, ship: true },
   "qr-stand": { title: "Single-link QR Display Stand", once: 2999, stages: physical, ship: true },
   "qr-landing": { title: "QR Stand with Custom Landing Page", once: 9999, stages: physical, ship: true },
-  "growth-foundation": { title: "Growth Foundation", weekly: 39900, stages: ["Purchased"] },
+  "growth-foundation": { title: "Growth Foundation", weekly: 49900, stages: ["Purchased"] },
   "full-scale": { title: "Full Scale System", weekly: 69900, stages: ["Purchased"] },
   discover: { title: "Discover Directory Listing", monthly: 499, stages: ["Pending approval", "Approved", "Listing preparation", "Listed on Discover"] },
   "discover-featured": { title: "Discover Featured Placement", monthly: 1499, stages: ["Pending approval", "Approved", "Listing preparation", "Featured on Discover"] },
