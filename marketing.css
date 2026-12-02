@@ -17,11 +17,24 @@ body.marketing-page .bundle-price + .bundle-primary {
   margin-block-start: clamp(24px, 2.5vw, 36px);
 }
 
-.project-story {padding:clamp(32px,5vw,72px) 0}
-.project-story .wrap {max-width:1024px}
-.project-story header {margin:28px 0}
-.project-story header p {max-width:66ch;line-height:1.6}
-body .project-story h1 {font-size:clamp(1.65rem,3vw,2.4rem)!important;line-height:1.15!important;margin:8px 0 16px}
-body .project-story h2 {font-size:1.3rem!important}
-.project-story .marketing-example {margin-top:32px}
-.project-story .btns {display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+#project-guide { padding: clamp(32px, 5vw, 76px) 0; }
+#project-guide .guide-wrap { width: min(1200px, calc(100% - 40px)); margin-inline: auto; }
+#project-guide .guide-intro {
+  display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: center; gap: clamp(28px, 5vw, 76px); padding: 20px 0 clamp(30px, 4vw, 60px);
+}
+#project-guide :is(h1,h2,p,figcaption) { text-align: left !important; text-transform: none !important; }
+#project-guide h1 { width: auto !important; max-width: none !important; margin: 0 !important; font-size: clamp(2.1rem, 3.4vw, 3.5rem) !important; text-wrap: balance; }
+#project-guide h2 { max-width: none !important; margin: 0 !important; font-size: clamp(1.25rem, 1.8vw, 1.55rem) !important; }
+#project-guide p { margin: 14px 0 0; max-width: 65ch; line-height: 1.65; color: #374c61; }
+#project-guide .guide-intro p { font-size: clamp(1.05rem, 1.45vw, 1.2rem); }
+#project-guide figure { min-width: 0; margin: 0; }
+#project-guide figure img { display: block; width: 100%; height: auto; border: 1px solid #ced9e3; border-radius: 12px; }
+#project-guide figcaption { margin-top: 9px; font-size: .9rem; color: #435970; }
+#project-guide .guide-details { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: clamp(28px,5vw,76px); }
+#project-guide .guide-details > * { border-top: 1px solid #c5d3df; padding-block: clamp(20px,3vw,36px); }
+#project-guide .btns { display: flex; justify-content: flex-start; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+@media (max-width: 760px) {
+  #project-guide .guide-intro, #project-guide .guide-details { grid-template-columns: 1fr; }
+  #project-guide .guide-intro { padding-top: 8px; }
+}

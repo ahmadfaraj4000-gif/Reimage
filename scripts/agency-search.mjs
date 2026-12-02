@@ -45,9 +45,9 @@ export const agencyPages = {
     type: 'WebPage'
   },
   'rental-fleet-portals.html': {
-    title: "Customer and staff portals for vehicle rental businesses | Reimage",
-    description: "Use RentMeCT’s live fleet, rental manager and customer portal to plan the public, renter and staff views of a vehicle rental website.",
-    type: 'WebPage'
+    title: "Car Rental Management Software in Connecticut | Reimage",
+    description: "Rental software for Connecticut fleets with TollSpot toll tracking, ticket-to-rental matching, speed incident logs, SMS and email, Stripe payments, and maintenance updates.",
+    type: 'Service', serviceType: 'Car rental management software for independent fleets'
   },
   'restaurant-social-media.html': {
     title: "Social media content for Connecticut restaurants | Reimage",

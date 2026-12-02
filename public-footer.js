@@ -5,7 +5,7 @@ const services = [
 ];
 const guides = [
   ['/restaurant-menu-screens.html', 'Restaurant menu screens'], ['/food-truck-websites.html', 'Food truck websites'],
-  ['/auto-shop-estimate-systems.html', 'Auto shop estimate systems'], ['/rental-fleet-portals.html', 'Rental fleet portals'],
+  ['/auto-shop-estimate-systems.html', 'Auto shop estimate systems'], ['/rental-fleet-portals.html', 'Car rental management software'],
   ['/restaurant-social-media.html', 'Restaurant social media'], ['/local-service-websites.html', 'Local service websites']
 ];
 const work = [
