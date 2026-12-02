@@ -8,6 +8,7 @@ class Element extends EventTarget {
   constructor() {
     super();
     this.children = [];
+    this.textContent = '';
     this.attributes = new Map();
     const classes = new Set();
     this.classList = {

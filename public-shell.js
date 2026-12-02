@@ -23,28 +23,21 @@
       return link;
     }
 
-    let moreDisclosure;
+    const moreLinks = [];
     for (const item of sources) {
-      const group = item.querySelector('summary, .services-toggle');
-      if (group) {
-        const details = document.createElement('details');
-        const summary = document.createElement('summary');
-        summary.textContent = group.firstChild.textContent.trim();
-        details.append(summary, ...Array.from(item.querySelectorAll('a'), copyLink));
-        if (group.closest('.nav-more')) moreDisclosure = details;
-        else column.append(details);
-      } else if (item.matches('button')) {
+      if (item.matches('button')) {
         const action = document.createElement('button');
         action.type = 'button';
         action.textContent = item.textContent.trim();
         action.addEventListener('click', () => { dismiss(); item.click(); });
         column.append(action);
       } else {
-        const link = item.matches('a') ? item : item.querySelector('a');
-        if (link) column.append(copyLink(link));
+        const links = item.matches('a') ? [copyLink(item)] : Array.from(item.querySelectorAll('a'), copyLink);
+        if (item.querySelector('.nav-more')) moreLinks.push(...links);
+        else column.append(...links);
       }
     }
-    if (moreDisclosure) column.append(moreDisclosure);
+    column.append(...moreLinks);
     if (socialSources.length) {
       const row = document.createElement('div');
       row.className = 'mobile-menu-social';
@@ -76,7 +69,6 @@
       x = window.scrollX;
       y = window.scrollY;
       root.classList.add('public-menu-open');
-      for (const details of column.querySelectorAll('details')) details.open = false;
       dialog.showModal();
       button.setAttribute('aria-expanded', 'true');
       closeButton.focus({preventScroll: true});
@@ -99,7 +91,7 @@
     });
     dialog.addEventListener('keydown', event => {
       if (event.key !== 'Tab') return;
-      const controls = [...dialog.querySelectorAll('a[href], button, summary')].filter(el => el.getClientRects().length && !el.closest('details:not([open]) a'));
+      const controls = [...dialog.querySelectorAll('a[href], button')].filter(el => el.getClientRects().length);
       const index = controls.indexOf(document.activeElement);
       const next = (index + (event.shiftKey ? -1 : 1) + controls.length) % controls.length;
       event.preventDefault();
