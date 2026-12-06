@@ -6130,6 +6130,8 @@ body:not(#reimage-systems-lock).public-unified main > .service-intro .section-he
 
 body:not(#reimage-systems-lock).public-unified main > .service-intro .section-head h1 {
 	max-width: 30ch !important;
+	min-block-size: 2lh;
+	align-content: center;
 	margin: 0 auto 18px !important;
 	color: var(--site-ink) !important;
 	font-size: clamp(1.625rem, 2.6vw, 2.25rem) !important;
@@ -6141,6 +6143,7 @@ body:not(#reimage-systems-lock).public-unified main > .service-intro .section-he
 
 body:not(#reimage-systems-lock).public-unified main > .service-intro .section-head p {
 	max-width: 680px !important;
+	min-block-size: var(--intro-copy-height, 2lh);
 	margin: 0 auto !important;
 	color: var(--site-muted) !important;
 	font-size: clamp(.88rem, .95vw, 1rem) !important;
@@ -6162,6 +6165,13 @@ body:not(#reimage-systems-lock).public-unified main > .service-intro .bundle-sel
 	body:not(#reimage-systems-lock).public-unified main > .service-intro .section-head {
 		margin-bottom: 28px !important;
 	}
+}
+
+@media (max-width: 600px) {
+  .service-intro { --intro-copy-height: 3lh; }
+}
+@media (max-width: 359px) {
+  .service-intro { --intro-copy-height: 4lh; }
 }
 
 /* Let the work heading sit at the bottom of the first mobile screen. */
