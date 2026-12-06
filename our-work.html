@@ -20,7 +20,6 @@
 			margin-top: 0;
 		}
 		.case-study {
-			order: 60;
 			border-radius: 20px;
 			padding: 1.25rem;
 			overflow: hidden;
@@ -32,6 +31,7 @@
 			margin: 2rem 0 .1rem;
 			padding: .2rem .2rem .55rem;
 		}
+		.portfolio-category:first-child { margin-top: 0; }
 		.portfolio-category::after {
 			content: "";
 			flex: 1;
@@ -46,23 +46,6 @@
 			letter-spacing: .04em;
 			text-transform: uppercase;
 		}
-		.category-automotive { order: 10; margin-top: 0; }
-		.case-carcraft { order: 11; }
-		.case-action-audio { order: 12; }
-		.case-fish-n-tingz { order: 32; }
-		.category-rentals { order: 1; }
-		.case-rentme { order: 2; }
-		.case-empire { order: 3; }
-		.category-food { order: 30; }
-		.case-patio { order: 31; }
-		.case-fusion { order: 33; }
-		.case-grab-go { order: 34; }
-		.case-lunch-box { order: 35; }
-		.category-real-estate { order: 40; }
-		.case-andaleeb { order: 41; }
-		.category-other { order: 50; }
-		.case-anchor { order: 51; }
-		.case-living-word { order: 52; }
 		.case-study-top {
 			display: grid;
 			grid-template-columns: minmax(0, 1fr);
@@ -783,6 +766,7 @@ body.gallery-open {
 			<div class="section-inner">
 				<div class="case-study-list">
 					<div class="portfolio-category category-rentals"><h2>Rental &amp; Transportation</h2></div>
+
 					<article class="case-study case-rentme fade-up" id="rent-me-ct">
 						<div class="case-study-top">
 							<div class="case-copy">
@@ -826,11 +810,6 @@ body.gallery-open {
 						</div>
 					</article>
 
-					<div class="portfolio-category category-automotive"><h2>Automotive &amp; Body Shops</h2></div>
-					<div class="portfolio-category category-food"><h2>Food &amp; Hospitality</h2></div>
-					<div class="portfolio-category category-real-estate"><h2>Real Estate</h2></div>
-					<div class="portfolio-category category-other"><h2>Other Business Systems</h2></div>
-
 					<article class="case-study case-empire fade-up" id="empire-elite-rides">
 						<div class="case-study-top">
 							<div class="case-copy">
@@ -869,42 +848,7 @@ body.gallery-open {
 						</div>
 					</article>
 
-					<article class="case-study case-fusion fade-up" id="fusion-health">
-						<div class="case-study-top">
-							<div class="case-copy">
-								<div class="case-kicker">Juice Bar &amp; Online Ordering Website</div>
-								<div class="case-title-row">
-									<h3>Fusion Health Juice Bar</h3>
-									<a class="case-link" href="https://fusionhealthjuicebar.com" rel="noopener" target="_blank">Visit Site ↗</a>
-								</div>
-								<p class="case-desc">
-									A modern, mobile-friendly food website that presents the menu clearly and connects customers with online ordering.
-								</p>
-								<div class="case-highlights">
-									<div class="case-highlight"><strong>Modern Food Website</strong><span>A clean, visual experience built around the brand and its menu.</span></div>
-									<div class="case-highlight"><strong>Delivery App Connections</strong><span>Customers can move directly from featured food to delivery ordering.</span></div>
-								</div>
-								<details class="project-features" open><summary>Project features</summary><ul class="case-features">
-									<li>Menu and product showcase</li>
-									<li>Customer stories and social proof</li>
-									<li>Mobile-friendly design</li>
-									<li>Search engine optimization</li>
-									<li>AI optimization</li>
-									<li>Google indexing</li>
-									<li>Bing indexing</li>
-								</ul></details>
-							</div>
-							<div class="shot-strip-wrap">
-								<div class="shot-scroll-label"><span>Project Screens</span><span>Scroll →</span></div>
-								<div class="shot-strip" aria-label="Fusion Health Juice Bar website screenshots">
-									<div class="shot-card wide-shot"><img src="assets/fusion-health-home.png?v=ec2c8b8f93c4" alt="Fusion Health Juice Bar homepage"><div class="shot-caption">Homepage</div></div>
-									<div class="shot-card wide-shot"><img src="assets/fusion-health-menu.png?v=4b253853b8b0" alt="Fusion Health Juice Bar menu"><div class="shot-caption">Full Menu</div></div>
-									<div class="shot-card wide-shot"><img src="assets/fusion-health-delivery-apps.png?v=a0709f41662b" alt="Fusion Health Juice Bar delivery platform chooser"><div class="shot-caption">Delivery Options</div></div>
-									<div class="shot-card wide-shot"><img src="assets/fusion-health-reactions.png?v=f99b4f3d89cd" alt="Fusion Health Juice Bar customer reactions"><div class="shot-caption">Customer Reactions</div></div>
-								</div>
-							</div>
-						</div>
-					</article>
+					<div class="portfolio-category category-food"><h2>Food &amp; Hospitality</h2></div>
 
 					<article class="case-study case-patio fade-up" id="the-patio">
 						<div class="case-study-top">
@@ -943,25 +887,40 @@ body.gallery-open {
 						</div>
 					</article>
 
-					<article class="case-study case-andaleeb fade-up" id="andaleeb-enterprises">
+					<article class="case-study case-fish-n-tingz fade-up" id="fish-n-tingz">
+  <div class="case-study-top">
+    <div class="case-copy">
+      <div class="case-kicker">Restaurant &amp; Event Venue</div>
+      <div class="case-title-row"><h3>Fish N Tingz</h3><a class="case-link" href="https://www.fishntingz.com/" rel="noopener" target="_blank">Visit Site ↗</a></div>
+      <p class="case-desc">The Manchester restaurant serves two audiences on one website. Diners browse the Jamaican food and drinks menu, while event hosts explore the Legacy Events space before making an inquiry.</p>
+      <div class="case-highlights"><div class="case-highlight"><strong>Food and drinks</strong><span>Guests can explore the menu before deciding what to order.</span></div><div class="case-highlight"><strong>Venue inquiries</strong><span>Hosts can tour the space online and review the venue details.</span></div></div>
+      <a class="case-link" href="#fish-reel">Watch the restaurant reel →</a>
+    </div>
+    <div class="shot-strip-wrap">
+      <div class="shot-scroll-label"><span>Project Screens</span><span>Scroll →</span></div>
+      <div class="shot-strip" aria-label="Fish N Tingz website screenshots"><div class="shot-card wide-shot"><img loading="lazy" src="assets/fish-n-tingz-homepage.jpg?v=9bd4e7cec9a0" alt="Fish N Tingz restaurant homepage"><div class="shot-caption">Homepage</div></div><div class="shot-card wide-shot"><img loading="lazy" src="assets/project-fish-menu.jpg?v=7c27f7ceba8f" alt="Jamaican food and drinks menu at Fish N Tingz"><div class="shot-caption">Food &amp; Drinks Menu</div></div><div class="shot-card wide-shot"><img loading="lazy" src="assets/project-fish-venue.jpg?v=b3047e06b26a" alt="Legacy Events venue at Fish N Tingz in Manchester"><div class="shot-caption">Legacy Events Venue</div></div></div>
+    </div>
+  </div>
+</article>
+
+					<article class="case-study case-fusion fade-up" id="fusion-health">
 						<div class="case-study-top">
 							<div class="case-copy">
-								<div class="case-kicker">Real Estate Portfolio Website</div>
+								<div class="case-kicker">Juice Bar &amp; Online Ordering Website</div>
 								<div class="case-title-row">
-									<h3>Andaleeb Enterprises</h3>
-									<a class="case-link" href="https://reimage-demo.github.io/Andaleeb-Enterprises/" rel="noopener" target="_blank">Visit Site ↗</a>
+									<h3>Fusion Health Juice Bar</h3>
+									<a class="case-link" href="https://fusionhealthjuicebar.com" rel="noopener" target="_blank">Visit Site ↗</a>
 								</div>
 								<p class="case-desc">
-									A modern luxury real estate website created to present the portfolio clearly to banks, development partners, and the surrounding community.
+									A modern, mobile-friendly food website that presents the menu clearly and connects customers with online ordering.
 								</p>
 								<div class="case-highlights">
-									<div class="case-highlight"><strong>Investor-Ready Portfolio</strong><span>Properties are organized and presented for lenders and development partnerships.</span></div>
-									<div class="case-highlight"><strong>Visual Brand Story</strong><span>Strong photography and precise writing communicate the company's vision.</span></div>
+									<div class="case-highlight"><strong>Modern Food Website</strong><span>A clean, visual experience built around the brand and its menu.</span></div>
+									<div class="case-highlight"><strong>Delivery App Connections</strong><span>Customers can move directly from featured food to delivery ordering.</span></div>
 								</div>
 								<details class="project-features" open><summary>Project features</summary><ul class="case-features">
-									<li>Property categories and listings</li>
-									<li>Company news and press coverage</li>
-									<li>Lender and partner positioning</li>
+									<li>Menu and product showcase</li>
+									<li>Customer stories and social proof</li>
 									<li>Mobile-friendly design</li>
 									<li>Search engine optimization</li>
 									<li>AI optimization</li>
@@ -971,11 +930,11 @@ body.gallery-open {
 							</div>
 							<div class="shot-strip-wrap">
 								<div class="shot-scroll-label"><span>Project Screens</span><span>Scroll →</span></div>
-								<div class="shot-strip" aria-label="Andaleeb Enterprises website screenshots">
-									<div class="shot-card wide-shot"><img src="assets/andaleeb-home-2026.png" alt="Andaleeb Enterprises real estate investment homepage"><div class="shot-caption">Homepage</div></div>
-									<div class="shot-card wide-shot"><img src="assets/andaleeb-properties-2026.png" alt="Andaleeb Enterprises property portfolio"><div class="shot-caption">Property Portfolio</div></div>
-									<div class="shot-card wide-shot"><img src="assets/andaleeb-news-2026.png" alt="Andaleeb Enterprises company news and press coverage"><div class="shot-caption">News &amp; Press</div></div>
-									<div class="shot-card wide-shot"><img src="assets/andaleeb-contact-2026.png" alt="Andaleeb Enterprises contact page"><div class="shot-caption">Contact</div></div>
+								<div class="shot-strip" aria-label="Fusion Health Juice Bar website screenshots">
+									<div class="shot-card wide-shot"><img src="assets/fusion-health-home.png?v=ec2c8b8f93c4" alt="Fusion Health Juice Bar homepage"><div class="shot-caption">Homepage</div></div>
+									<div class="shot-card wide-shot"><img src="assets/fusion-health-menu.png?v=4b253853b8b0" alt="Fusion Health Juice Bar menu"><div class="shot-caption">Full Menu</div></div>
+									<div class="shot-card wide-shot"><img src="assets/fusion-health-delivery-apps.png?v=a0709f41662b" alt="Fusion Health Juice Bar delivery platform chooser"><div class="shot-caption">Delivery Options</div></div>
+									<div class="shot-card wide-shot"><img src="assets/fusion-health-reactions.png?v=f99b4f3d89cd" alt="Fusion Health Juice Bar customer reactions"><div class="shot-caption">Customer Reactions</div></div>
 								</div>
 							</div>
 						</div>
@@ -1057,6 +1016,105 @@ body.gallery-open {
 							</div>
 						</div>
 					</article>
+
+					<div class="portfolio-category category-automotive"><h2>Automotive &amp; Body Shops</h2></div>
+
+					<article class="case-study case-carcraft fade-up" id="car-craft">
+						<div class="case-study-top">
+							<div class="case-copy">
+								<div class="case-kicker">Lead-Generating Auto Body Platform</div>
+								<div class="case-title-row">
+									<h3>Car Craft Auto Body &amp; Towing</h3>
+									<a class="case-link" href="https://carcraftautobodytowing.com/" rel="noopener" target="_blank">Visit Site ↗</a>
+								</div>
+								<p class="case-desc">
+									Car Craft’s photo estimate form emails drivers a confirmation and alerts the shop’s phones. Staff review the photos and email the repair estimate from the lead record.
+								</p>
+
+<div class="case-highlights">
+									<div class="case-highlight"><strong>Online Estimate Leads</strong><span>Customers can submit vehicle details and damage photos online.</span></div>
+									<div class="case-highlight"><strong>Admin Time Clock</strong><span>Employees can clock in and out through the business admin system.</span></div>
+								</div>
+								<details class="project-features" open><summary>Project features</summary><ul class="case-features">
+									<li>Phone notifications for new leads</li>
+									<li>Appointment and lead management</li>
+									<li>Inventory management</li>
+									<li>Private admin portal</li>
+									<li>Search engine optimization</li>
+									<li>AI optimization</li>
+									<li>Google indexing</li>
+									<li>Bing indexing</li>
+								</ul></details>
+							</div>
+							<div class="shot-strip-wrap">
+								<div class="shot-scroll-label"><span>Project Screens</span><span>Scroll →</span></div>
+								<div class="shot-strip" aria-label="Car Craft Auto Body and Towing website and admin screenshots">
+									<div class="shot-card wide-shot"><img src="assets/carcraft-photo-estimate.png?v=4155bb25826a" alt="Car Craft vehicle damage photo estimate form"><div class="shot-caption">Photo Estimate Flow</div></div>
+									<div class="shot-card wide-shot"><img src="assets/carcraft-home-new.png?v=44bc7940c1ea" alt="Car Craft Auto Body and Towing homepage"><div class="shot-caption">Homepage</div></div>
+									<div class="shot-card wide-shot"><img src="assets/carcraft-admin-dashboard.png" alt="Car Craft lead and operations dashboard"><div class="shot-caption">Lead Dashboard</div></div>
+									<div class="shot-card wide-shot"><img src="assets/carcraft-admin-inventory.png" alt="Car Craft vehicle inventory administration"><div class="shot-caption">Inventory Admin</div></div>
+									</div>
+							</div>
+						</div>
+					</article>
+
+					<article class="case-study case-action-audio fade-up" id="action-audio">
+  <div class="case-study-top">
+    <div class="case-copy">
+      <div class="case-kicker">Car Electronics &amp; Detailing</div>
+      <div class="case-title-row"><h3>Action Audio</h3><a class="case-link" href="https://www.actionaudiostorellc.com/" rel="noopener" target="_blank">Visit Site ↗</a></div>
+      <p class="case-desc">For Action Audio’s Hartford and Wethersfield customers, the website connects service research, estimate requests, and vehicle updates. Drivers can see what the shop installs before describing the work they need.</p>
+      <div class="case-highlights"><div class="case-highlight"><strong>Estimate requests</strong><span>Drivers choose a service and share their vehicle details.</span></div><div class="case-highlight"><strong>Vehicle tracking</strong><span>Customers can look up the status of work already in progress.</span></div></div>
+      <a class="case-link" href="/website-development.html">Compare website packages →</a>
+    </div>
+    <div class="shot-strip-wrap">
+      <div class="shot-scroll-label"><span>Project Screens</span><span>Scroll →</span></div>
+      <div class="shot-strip" aria-label="Action Audio website screenshots"><div class="shot-card wide-shot"><img loading="lazy" src="assets/action-audio-homepage.jpg?v=1da1ee14eed1" alt="Action Audio service website"><div class="shot-caption">Homepage</div></div><div class="shot-card wide-shot"><img loading="lazy" src="assets/project-action-estimate.jpg?v=41c5aa176ead" alt="Action Audio vehicle service estimate page"><div class="shot-caption">Request an Estimate</div></div><div class="shot-card wide-shot"><img loading="lazy" src="assets/project-action-tracking.jpg?v=4efae47c3ddc" alt="Action Audio service tracking page"><div class="shot-caption">Vehicle Status</div></div></div>
+    </div>
+  </div>
+</article>
+
+					<div class="portfolio-category category-real-estate"><h2>Real Estate</h2></div>
+
+					<article class="case-study case-andaleeb fade-up" id="andaleeb-enterprises">
+						<div class="case-study-top">
+							<div class="case-copy">
+								<div class="case-kicker">Real Estate Portfolio Website</div>
+								<div class="case-title-row">
+									<h3>Andaleeb Enterprises</h3>
+									<a class="case-link" href="https://reimage-demo.github.io/Andaleeb-Enterprises/" rel="noopener" target="_blank">Visit Site ↗</a>
+								</div>
+								<p class="case-desc">
+									A modern luxury real estate website created to present the portfolio clearly to banks, development partners, and the surrounding community.
+								</p>
+								<div class="case-highlights">
+									<div class="case-highlight"><strong>Investor-Ready Portfolio</strong><span>Properties are organized and presented for lenders and development partnerships.</span></div>
+									<div class="case-highlight"><strong>Visual Brand Story</strong><span>Strong photography and precise writing communicate the company's vision.</span></div>
+								</div>
+								<details class="project-features" open><summary>Project features</summary><ul class="case-features">
+									<li>Property categories and listings</li>
+									<li>Company news and press coverage</li>
+									<li>Lender and partner positioning</li>
+									<li>Mobile-friendly design</li>
+									<li>Search engine optimization</li>
+									<li>AI optimization</li>
+									<li>Google indexing</li>
+									<li>Bing indexing</li>
+								</ul></details>
+							</div>
+							<div class="shot-strip-wrap">
+								<div class="shot-scroll-label"><span>Project Screens</span><span>Scroll →</span></div>
+								<div class="shot-strip" aria-label="Andaleeb Enterprises website screenshots">
+									<div class="shot-card wide-shot"><img src="assets/andaleeb-home-2026.png" alt="Andaleeb Enterprises real estate investment homepage"><div class="shot-caption">Homepage</div></div>
+									<div class="shot-card wide-shot"><img src="assets/andaleeb-properties-2026.png" alt="Andaleeb Enterprises property portfolio"><div class="shot-caption">Property Portfolio</div></div>
+									<div class="shot-card wide-shot"><img src="assets/andaleeb-news-2026.png" alt="Andaleeb Enterprises company news and press coverage"><div class="shot-caption">News &amp; Press</div></div>
+									<div class="shot-card wide-shot"><img src="assets/andaleeb-contact-2026.png" alt="Andaleeb Enterprises contact page"><div class="shot-caption">Contact</div></div>
+								</div>
+							</div>
+						</div>
+					</article>
+
+					<div class="portfolio-category category-other"><h2>Other Business Systems</h2></div>
 
 					<article class="case-study case-anchor fade-up" id="anchor-collective">
 						<div class="case-study-top">
@@ -1157,76 +1215,6 @@ body.gallery-open {
 							</div>
 						</div>
 					</article>
-
-					<article class="case-study case-carcraft fade-up" id="car-craft">
-						<div class="case-study-top">
-							<div class="case-copy">
-								<div class="case-kicker">Lead-Generating Auto Body Platform</div>
-								<div class="case-title-row">
-									<h3>Car Craft Auto Body &amp; Towing</h3>
-									<a class="case-link" href="https://carcraftautobodytowing.com/" rel="noopener" target="_blank">Visit Site ↗</a>
-								</div>
-								<p class="case-desc">
-									Car Craft’s photo estimate form emails drivers a confirmation and alerts the shop’s phones. Staff review the photos and email the repair estimate from the lead record.
-								</p>
-
-<div class="case-highlights">
-									<div class="case-highlight"><strong>Online Estimate Leads</strong><span>Customers can submit vehicle details and damage photos online.</span></div>
-									<div class="case-highlight"><strong>Admin Time Clock</strong><span>Employees can clock in and out through the business admin system.</span></div>
-								</div>
-								<details class="project-features" open><summary>Project features</summary><ul class="case-features">
-									<li>Phone notifications for new leads</li>
-									<li>Appointment and lead management</li>
-									<li>Inventory management</li>
-									<li>Private admin portal</li>
-									<li>Search engine optimization</li>
-									<li>AI optimization</li>
-									<li>Google indexing</li>
-									<li>Bing indexing</li>
-								</ul></details>
-							</div>
-							<div class="shot-strip-wrap">
-								<div class="shot-scroll-label"><span>Project Screens</span><span>Scroll →</span></div>
-								<div class="shot-strip" aria-label="Car Craft Auto Body and Towing website and admin screenshots">
-									<div class="shot-card wide-shot"><img src="assets/carcraft-photo-estimate.png?v=4155bb25826a" alt="Car Craft vehicle damage photo estimate form"><div class="shot-caption">Photo Estimate Flow</div></div>
-									<div class="shot-card wide-shot"><img src="assets/carcraft-home-new.png?v=44bc7940c1ea" alt="Car Craft Auto Body and Towing homepage"><div class="shot-caption">Homepage</div></div>
-									<div class="shot-card wide-shot"><img src="assets/carcraft-admin-dashboard.png" alt="Car Craft lead and operations dashboard"><div class="shot-caption">Lead Dashboard</div></div>
-									<div class="shot-card wide-shot"><img src="assets/carcraft-admin-inventory.png" alt="Car Craft vehicle inventory administration"><div class="shot-caption">Inventory Admin</div></div>
-									</div>
-							</div>
-						</div>
-					</article>
-
-					<article class="case-study case-action-audio fade-up" id="action-audio">
-  <div class="case-study-top">
-    <div class="case-copy">
-      <div class="case-kicker">Car Electronics &amp; Detailing</div>
-      <div class="case-title-row"><h3>Action Audio</h3><a class="case-link" href="https://www.actionaudiostorellc.com/" rel="noopener" target="_blank">Visit Site ↗</a></div>
-      <p class="case-desc">For Action Audio’s Hartford and Wethersfield customers, the website connects service research, estimate requests, and vehicle updates. Drivers can see what the shop installs before describing the work they need.</p>
-      <div class="case-highlights"><div class="case-highlight"><strong>Estimate requests</strong><span>Drivers choose a service and share their vehicle details.</span></div><div class="case-highlight"><strong>Vehicle tracking</strong><span>Customers can look up the status of work already in progress.</span></div></div>
-      <a class="case-link" href="/website-development.html">Compare website packages →</a>
-    </div>
-    <div class="shot-strip-wrap">
-      <div class="shot-scroll-label"><span>Project Screens</span><span>Scroll →</span></div>
-      <div class="shot-strip" aria-label="Action Audio website screenshots"><div class="shot-card wide-shot"><img loading="lazy" src="assets/action-audio-homepage.jpg?v=1da1ee14eed1" alt="Action Audio service website"><div class="shot-caption">Homepage</div></div><div class="shot-card wide-shot"><img loading="lazy" src="assets/project-action-estimate.jpg?v=41c5aa176ead" alt="Action Audio vehicle service estimate page"><div class="shot-caption">Request an Estimate</div></div><div class="shot-card wide-shot"><img loading="lazy" src="assets/project-action-tracking.jpg?v=4efae47c3ddc" alt="Action Audio service tracking page"><div class="shot-caption">Vehicle Status</div></div></div>
-    </div>
-  </div>
-</article>
-<article class="case-study case-fish-n-tingz fade-up" id="fish-n-tingz">
-  <div class="case-study-top">
-    <div class="case-copy">
-      <div class="case-kicker">Restaurant &amp; Event Venue</div>
-      <div class="case-title-row"><h3>Fish N Tingz</h3><a class="case-link" href="https://www.fishntingz.com/" rel="noopener" target="_blank">Visit Site ↗</a></div>
-      <p class="case-desc">The Manchester restaurant serves two audiences on one website. Diners browse the Jamaican food and drinks menu, while event hosts explore the Legacy Events space before making an inquiry.</p>
-      <div class="case-highlights"><div class="case-highlight"><strong>Food and drinks</strong><span>Guests can explore the menu before deciding what to order.</span></div><div class="case-highlight"><strong>Venue inquiries</strong><span>Hosts can tour the space online and review the venue details.</span></div></div>
-      <a class="case-link" href="#fish-reel">Watch the restaurant reel →</a>
-    </div>
-    <div class="shot-strip-wrap">
-      <div class="shot-scroll-label"><span>Project Screens</span><span>Scroll →</span></div>
-      <div class="shot-strip" aria-label="Fish N Tingz website screenshots"><div class="shot-card wide-shot"><img loading="lazy" src="assets/fish-n-tingz-homepage.jpg?v=9bd4e7cec9a0" alt="Fish N Tingz restaurant homepage"><div class="shot-caption">Homepage</div></div><div class="shot-card wide-shot"><img loading="lazy" src="assets/project-fish-menu.jpg?v=7c27f7ceba8f" alt="Jamaican food and drinks menu at Fish N Tingz"><div class="shot-caption">Food &amp; Drinks Menu</div></div><div class="shot-card wide-shot"><img loading="lazy" src="assets/project-fish-venue.jpg?v=b3047e06b26a" alt="Legacy Events venue at Fish N Tingz in Manchester"><div class="shot-caption">Legacy Events Venue</div></div></div>
-    </div>
-  </div>
-</article>
 
 				</div>
 			</div>
