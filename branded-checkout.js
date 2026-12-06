@@ -1,4 +1,4 @@
-import {signAgreement} from './system-signature.js';
+import {signAgreement} from './system-signature.js?v=2';
 let loading;
 export async function stripeClient(key){
   if(!key?.startsWith('pk_'))throw new Error('Secure payment is unavailable.');
