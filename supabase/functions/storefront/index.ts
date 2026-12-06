@@ -81,7 +81,9 @@ async function webhook(event:Stripe.Event) {
   if(!email) throw new Error("Missing buyer email");
   const offer=offers[sku];
   const authorized=session.custom_fields?.find(f=>f.key==="balancecard")?.dropdown?.value==="staff";
-  const accepted=session.custom_fields?.find(f=>f.key==="authorization")?.dropdown?.value==="accepted";
+  const accepted=session.custom_fields?.some(f=>
+    (f.key==="authorization" || f.key==="contract") && f.dropdown?.value==="accepted" ||
+    f.key==="balancecard" && ["self","staff"].includes(f.dropdown?.value || ""));
   const receipt=meta.authorization_version==="checkout-v1" && accepted?{version:meta.authorization_version,offer:sku,
     system_terms:meta.system_terms||null,admin_balance_charge:authorized,accepted_at:new Date(event.created*1000).toISOString()}:null;
   checked(await db.from("store_orders").upsert({
@@ -190,13 +192,11 @@ Deno.serve(async req=>{
       line_items:split?[{price:installmentPrice(sku,"deposit"),quantity:1}]:prices[sku as keyof typeof prices].map(price=>({price,quantity:1})),
       ...(offer.ship?{shipping_address_collection:{allowed_countries:["US"]}}:{}),
       automatic_tax:{enabled:!sku.startsWith("discover")},billing_address_collection:"required",
-      custom_fields:[{key:"buyer",label:{type:"custom",custom:"Your full name"},type:"text",optional:false},
-        {key:"authorization",label:{type:"custom",custom:"Purchase authorization"},type:"dropdown",optional:false,
-         dropdown:{options:[{label:split?"I agree to the setup split and monthly service from launch":recurring?"I authorize the displayed recurring payments":"I authorize this one-time purchase",value:"accepted"}]}},
-        ...(split?[{key:"balancecard",label:{type:"custom" as const,custom:"Who may pay the approved final 60% plus tax?"},type:"dropdown" as const,optional:false,
-          dropdown:{options:[{label:"I will pay from my account",value:"self"},{label:"I authorize RE IMAGE to charge my saved deposit card after my approval",value:"staff"}]}}]:[]),
-        ...(offer.weekly ? [{key:"contract",label:{type:"custom" as const,custom:"Six-month marketing contract"},type:"dropdown" as const,
-          dropdown:{options:[{label:"I agree to the six-month term",value:"accepted"}]},optional:false}] : [])],
+      custom_fields:split?[{key:"balancecard",label:{type:"custom",custom:"Final balance payment authorization"},type:"dropdown",optional:false,
+        dropdown:{options:[{label:"I accept the terms and will pay the final balance myself",value:"self"},
+          {label:"I accept the terms and authorize RE IMAGE to charge my saved card after approval",value:"staff"}]}}]:
+        [{key:offer.weekly?"contract":"authorization",label:{type:"custom",custom:offer.weekly?"Six-month marketing contract":"Purchase authorization"},type:"dropdown",optional:false,
+          dropdown:{options:[{label:offer.weekly?"I agree to six months of the displayed weekly payments":recurring?"I authorize the displayed recurring payments":"I authorize this one-time purchase",value:"accepted"}]}}],
       custom_text:{submit:{message:terms+" By authorizing this purchase you accept the [RE IMAGE billing terms](https://reimagebs.com/terms.html)."}},
       expires_at:Math.floor(Date.now()/1000)+1860,
       success_url:site+"/checkout.html?paid=1",cancel_url:site+"/checkout.html?offer="+encodeURIComponent(sku)
