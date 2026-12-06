@@ -208,6 +208,12 @@ body.home-page #home .final-cta .btn { flex-shrink: 0; margin: 0; }
   body.home-page #home .final-cta { flex-direction: column; align-items: flex-start; gap: 16px; padding: 26px 20px; }
 }
 
+body.home-page #home #work {
+  padding-top: clamp(20px, 2.5vw, 36px);
+}
+body.home-page #home #work .section-heading h2 {
+  max-width: none;
+}
 body.home-page.new-blue-home #home :is(#work .section-heading h2, #marketing-title) {
   font-size: clamp(2.55rem, 4vw, 3.75rem) !important;
 }
