@@ -65,6 +65,14 @@ export async function settleInvoice(invoice:Stripe.Invoice){
      invoice.currency!=="usd" || invoice.amount_remaining!==0)throw new Error("Invoice requires reconciliation");
   const paidAt=invoice.status_transitions.paid_at;
   if(!paidAt || !invoice.id)throw new Error("Paid invoice timestamp missing");
+  const stripe=new Stripe(Deno.env.get("STOREFRONT_STRIPE_KEY")!);
+  let collected=0;
+  for await(const payment of stripe.invoicePayments.list({invoice:invoice.id,status:"paid",expand:["data.payment.payment_intent"]})){
+    const intent=payment.payment.payment_intent;
+    if(typeof intent==="object" && intent?.status==="succeeded" && intent.customer===invoice.customer &&
+       intent.currency===invoice.currency && intent.amount_received>=(payment.amount_paid??0))collected+=payment.amount_paid??0;
+  }
+  if(collected!==invoice.total || invoice.amount_paid!==invoice.total || collected<=0)throw new Error("Awaiting verified Stripe collection");
   await recordInvoice(db,p.order_id,midpoint?"Second payment":"Final payment",invoice.id,invoice.amount_paid,invoice.subtotal,paidAt);
   if(midpoint){
     value(await db.from("system_projects").update({step:3,midpoint_paid_at:new Date(paidAt*1000).toISOString()})
@@ -80,20 +88,27 @@ export async function settleInvoice(invoice:Stripe.Invoice){
     first_monthly_charge_at:order.checkout_authorization?.monthly_autopay?firstCharge.toInstant().toString():null}).eq("id",p.id).eq("step",5));
 }
 
-export async function projectPayment(req:Request, body:{project:string,action:string,total?:number,installment?:string}){
+export async function projectPayment(req:Request, body:{project:string,action:string,total?:number,installment?:string,liveUrl?:string}){
   const token=req.headers.get("authorization")?.replace(/^Bearer /i,"") || "";
   const {data:{user}}=await db.auth.getUser(token);
   if(!user) throw new Error("Sign in first");
   const stripe=new Stripe(Deno.env.get("STOREFRONT_STRIPE_KEY")!);
   const p=value(await db.from("system_projects").select("*,store_orders!inner(*)").eq("id",body.project).single());
   const o=p.store_orders;
-  if(p.demo || !isSystem(o.offer)) throw new Error("Unavailable");
+  if(p.demo || o.checkout_id.startsWith("preview_") || !isSystem(o.offer)) throw new Error("Unavailable");
   const caller=createClient(Deno.env.get("SUPABASE_URL")!,Deno.env.get("SUPABASE_ANON_KEY")!,{global:{headers:{Authorization:"Bearer "+token}}});
   const staff=value(await caller.rpc("is_admin"))===true;
   const buyer=o.customer_id===user.id;
   if(!staff && !buyer)throw new Error("Project unavailable");
   if(body.action==="launch"){
     if(!staff || p.step!==6 || !p.paid_at) throw new Error("Launch unavailable");
+    let liveUrl=p.live_url;
+    if(body.liveUrl){
+      const url=new URL(body.liveUrl);
+      if(url.protocol!=="https:" || url.username || url.password || !/^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(url.hostname))throw new Error("Enter the live HTTPS website address");
+      liveUrl=url.href;
+    }
+    if(!liveUrl)throw new Error("Enter the live HTTPS website address before launch");
     if(p.setup_plan==="full"){
       if(!o.checkout_authorization?.monthly_autopay)throw new Error("Monthly authorization missing");
       if(!p.launched_at) value(await db.from("system_projects").update({launched_at:new Date().toISOString()}).eq("id",p.id).eq("step",6).is("launched_at",null));
@@ -101,7 +116,7 @@ export async function projectPayment(req:Request, body:{project:string,action:st
       if(!launch?.launched_at)throw new Error("Missing domain launch timestamp");
       const first=Temporal.Instant.from(launch.launched_at).toZonedDateTimeISO("America/New_York").add({days:30});
       await scheduleMaintenance(o,p.id,first);
-      value(await db.from("system_projects").update({step:7,first_monthly_charge_at:first.toInstant().toString()}).eq("id",p.id).eq("step",6));
+      value(await db.from("system_projects").update({step:7,live_url:liveUrl,first_monthly_charge_at:first.toInstant().toString()}).eq("id",p.id).eq("step",6));
       return {ok:true};
     }
     if(!o.checkout_authorization?.monthly_autopay){
@@ -116,7 +131,7 @@ export async function projectPayment(req:Request, body:{project:string,action:st
         {idempotencyKey:"system-launch-"+p.id});
       value(await db.from("store_orders").update({subscription_id:subscription.id,subscription_status:subscription.status}).eq("id",o.id));
     }
-    value(await db.from("system_projects").update({step:7,launched_at:new Date().toISOString()}).eq("id",p.id).eq("step",6));
+    value(await db.from("system_projects").update({step:7,live_url:liveUrl,launched_at:new Date().toISOString()}).eq("id",p.id).eq("step",6));
     return {ok:true};
   }
   const action=body.action;

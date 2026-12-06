@@ -60,6 +60,22 @@ async function deliver(order: any, kind:"push"|"email") {
 
 async function webhook(event:Stripe.Event) {
   if(!event.livemode) return;
+  if(event.type==="invoice.payment_failed"){
+    const inv=event.data.object;
+    const project=inv.metadata?.system_project || inv.parent?.subscription_details?.metadata?.system_project;
+    if(!project || !inv.id)return;
+    const p=checked(await db.from("system_projects").select("id,step,waiting_since,midpoint_invoice_id,invoice_id,store_orders!inner(stripe_customer)").eq("id",project).single());
+    if(!p)throw new Error("Missing invoiced project");
+    const o=Array.isArray(p.store_orders)?p.store_orders[0]:p.store_orders;
+    if(o.stripe_customer!==inv.customer)throw new Error("Invoice customer mismatch");
+    const setup=!!inv.metadata?.purpose;
+    if(setup && (p.step!==5 || ![p.midpoint_invoice_id,p.invoice_id].includes(inv.id)))return;
+    const current=await new Stripe(env("STOREFRONT_STRIPE_KEY")).invoices.retrieve(inv.id);
+    if(current.status!=="open" || !current.amount_remaining)return;
+    checked(await db.from("system_updates").upsert({project_id:project,channel:"both",mail_kind:"failed",action_since:setup?p.waiting_since:null,
+      mail_key:"failed-"+inv.id,body:setup?"We couldn’t collect your installment. Open your project to pay with an updated card.":"We couldn’t collect your maintenance payment. In Billing & documents, open your billing account to update your payment method."},{onConflict:"mail_key",ignoreDuplicates:true}));
+    return;
+  }
   if(event.type==="invoice.paid" && ["setup-midpoint","setup-balance"].includes(event.data.object.metadata?.purpose || "")){await settleInvoice(event.data.object);return;}
   if(event.type==="invoice.paid"){
     const inv=event.data.object;
@@ -110,7 +126,7 @@ async function webhook(event:Stripe.Event) {
     session.amount_subtotal!==(meta.setup_plan==="full"?setupTotal:Math.round(setupTotal!*.4))))throw new Error("Discounted deposit mismatch");
   if(meta.setup_plan==="full" && (session.amount_subtotal!==setupTotal || !monthlyAutopay || authorized))throw new Error("Full setup payment mismatch");
   const receipt=(branded || meta.authorization_version==="checkout-v1") && accepted?{version:meta.authorization_version,offer:sku,
-    system_terms:meta.system_terms||null,setup_plan:meta.setup_plan||"40-60",...(meta.discount_code?{discount_code:meta.discount_code,setup_cents:setupTotal,list_setup_cents:Number(meta.list_setup_cents)}:{}),...(monthlyAutopay?{monthly_autopay:true,monthly_price:meta.monthly_price}:{}),admin_balance_charge:authorized,accepted_at:new Date(event.created*1000).toISOString()}:null;
+    ...(isSystem(sku) && meta.system_terms==="split-v4"?{email_sequence:"milestones-v1"}:{}),system_terms:meta.system_terms||null,setup_plan:meta.setup_plan||"40-60",...(meta.discount_code?{discount_code:meta.discount_code,setup_cents:setupTotal,list_setup_cents:Number(meta.list_setup_cents)}:{}),...(monthlyAutopay?{monthly_autopay:true,monthly_price:meta.monthly_price}:{}),admin_balance_charge:authorized,accepted_at:new Date(event.created*1000).toISOString()}:null;
   checked(await db.from("store_orders").upsert({
     checkout_authorization:receipt,
     checkout_id:session.id,subscription_id:session.subscription || null,stripe_customer:session.customer || null,
@@ -135,7 +151,7 @@ async function webhook(event:Stripe.Event) {
       cancel_at:Math.floor(Date.parse(order.contract_ends_at)/1000)
     },{idempotencyKey:"contract-end-"+session.id});
   }
-  const deliveries=await Promise.allSettled([deliver(order,"push"),deliver(order,"email")]);
+  const deliveries=await Promise.allSettled(isSystem(sku) && meta.system_terms==="split-v4"?[]:[deliver(order,"push"),deliver(order,"email")]);
   if(deliveries.some(d=>d.status==="rejected")) throw new Error("Order saved; notification pending");
 }
 
