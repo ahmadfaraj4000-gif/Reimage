@@ -19,6 +19,11 @@ Deno.serve(async req => {
     if(!row)break;
     let delivered=false, result='network';
     try {
+      if (row.event==='purchase' && ['foundation','business-hub','operations'].includes(row.offer)){
+        const {data,error}=await db.from('store_orders').select('stages').eq('id',row.order_id).single();
+        if(error)throw error;
+        row.split=data?.stages?.[0]==='System project tracker';
+      }
       if (row.offer==='growth-foundation' || row.offer==='full-scale') {
         const {data,error}=await db.from('store_orders').select('contract_ends_at').eq('id',row.order_id).single();
         if(error) throw error;

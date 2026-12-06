@@ -9,11 +9,11 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
 
 function value<T>(result:{data:T,error:unknown}):T { if(result.error) throw result.error; return result.data; }
 
-export async function installment(stripe:Stripe, sku:string, amount:number, label:string) {
-  const setup=await stripe.prices.retrieve(prices[sku as keyof typeof prices][0],{expand:["product"]});
-  const product=setup.product as Stripe.Product;
+export async function installment(stripe:Stripe, sku:string, amount:number) {
+  const setup=await stripe.prices.retrieve(prices[sku as keyof typeof prices][0]);
+
   return {quantity:1,price_data:{currency:setup.currency,unit_amount:amount,tax_behavior:setup.tax_behavior || "unspecified",
-    product_data:{name:offers[sku].title+" · "+label,...(typeof product.tax_code==="string"?{tax_code:product.tax_code}:{})}}};
+    product:String(setup.product)}};
 }
 
 export async function registerProject(orderId:string, sku:string, authorized:boolean){

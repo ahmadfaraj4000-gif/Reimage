@@ -187,7 +187,7 @@ Deno.serve(async req=>{
       ...(recurring?{subscription_data:{metadata}}:{}),
       ...(promoCode ? {discounts:[{promotion_code:"promo_1UgrWUPKw66Pd4QD4PoySsyS"}]} : {}),
       ...(split?{customer_creation:"always",payment_intent_data:{setup_future_usage:"off_session"}}:{}),
-      line_items:split?[await installment(stripe,sku,Math.round(offer.once!*.4),"40% setup deposit")]:prices[sku as keyof typeof prices].map(price=>({price,quantity:1})),
+      line_items:split?[await installment(stripe,sku,Math.round(offer.once!*.4))]:prices[sku as keyof typeof prices].map(price=>({price,quantity:1})),
       ...(offer.ship?{shipping_address_collection:{allowed_countries:["US"]}}:{}),
       automatic_tax:{enabled:!sku.startsWith("discover")},billing_address_collection:"required",
       custom_fields:[{key:"buyer",label:{type:"custom",custom:"Your full name"},type:"text",optional:false},
