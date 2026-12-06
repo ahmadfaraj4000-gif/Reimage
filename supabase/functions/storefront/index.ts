@@ -141,6 +141,13 @@ Deno.serve(async req=>{
     if(!Object.hasOwn(offers,sku)) return json({error:"Choose an available offer."},400);
     const offer=offers[sku], key=env("STOREFRONT_STRIPE_KEY");
     if(!/^(sk|rk)_live_/.test(key)) return json({error:"Checkout is unavailable. Please try again shortly."},503);
+    let accountEmail:string|undefined;
+    if(body.portalPurchase===true){
+      const token=req.headers.get("authorization")?.replace(/^Bearer /i,"") || "";
+      const {data:{user},error}=await db.auth.getUser(token);
+      if(error || !user?.email_confirmed_at || !user.email)return json({error:"Sign in to your verified customer account."},401);
+      accountEmail=user.email;
+    }
     const promoCode=String(body.promoCode ?? "").trim().toUpperCase();
     if (promoCode && (promoCode!=="BLACKFRIDAY20" || !["foundation","business-hub","operations"].includes(sku) ||
       Date.now()>=Date.parse("2026-12-01T00:00:00-05:00"))) {
@@ -175,6 +182,7 @@ Deno.serve(async req=>{
     const terms=split?`Pay 40% today. After you approve the preview, $${usd(offer.once!-Math.round(offer.once!*.4))} plus applicable tax is due. We connect the domain after payment. Monthly invoicing starts at launch at $${usd(offer.monthly!)} plus applicable tax.`:
       offer.weekly?"Six-month contract, billed weekly. Billing stops six months from purchase. Continuing requires a new contract.":"Review your order and payment schedule above.";
     const session=await stripe.checkout.sessions.create({
+      ...(accountEmail?{customer_email:accountEmail}:{}),
       mode:recurring?"subscription":"payment",payment_method_types:["card"],metadata,phone_number_collection:{enabled:true},
       ...(recurring?{subscription_data:{metadata}}:{}),
       ...(promoCode ? {discounts:[{promotion_code:"promo_1UgrWUPKw66Pd4QD4PoySsyS"}]} : {}),
