@@ -1,5 +1,5 @@
 import {brandedSession} from './branded-session.ts';
-import {isSystem,installmentPrice,projectPayment,registerProject,settleInvoice} from "./system-payments.ts";
+import {isSystem,depositItem,projectPayment,registerProject,settleInvoice} from "./system-payments.ts";
 import Stripe from "npm:stripe@18.5.0";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { offers } from "./catalog.ts";
@@ -90,8 +90,11 @@ async function webhook(event:Stripe.Event) {
   const monthlyAutopay=isSystem(sku) && ["split-v2","split-v3"].includes(meta.system_terms) && (branded?meta.monthly_autopay==="accepted":
     session.custom_fields?.some(field=>field.key==="monthlyautopay" && field.dropdown?.value==="accepted"));
   if(["split-v2","split-v3"].includes(meta.system_terms) && !monthlyAutopay)throw new Error("Monthly authorization missing");
+  const setupTotal=meta.discount_code?Number(meta.setup_cents):offer.once;
+  if(meta.discount_code && (!isSystem(sku) || !Number.isSafeInteger(setupTotal) || setupTotal!<167 ||
+    session.amount_subtotal!==Math.round(setupTotal!*.4)))throw new Error("Discounted deposit mismatch");
   const receipt=(branded || meta.authorization_version==="checkout-v1") && accepted?{version:meta.authorization_version,offer:sku,
-    system_terms:meta.system_terms||null,setup_plan:meta.setup_plan||"40-60",...(monthlyAutopay?{monthly_autopay:true,monthly_price:meta.monthly_price}:{}),admin_balance_charge:authorized,accepted_at:new Date(event.created*1000).toISOString()}:null;
+    system_terms:meta.system_terms||null,setup_plan:meta.setup_plan||"40-60",...(meta.discount_code?{discount_code:meta.discount_code,setup_cents:setupTotal,list_setup_cents:Number(meta.list_setup_cents)}:{}),...(monthlyAutopay?{monthly_autopay:true,monthly_price:meta.monthly_price}:{}),admin_balance_charge:authorized,accepted_at:new Date(event.created*1000).toISOString()}:null;
   checked(await db.from("store_orders").upsert({
     checkout_authorization:receipt,
     checkout_id:session.id,subscription_id:session.subscription || null,stripe_customer:session.customer || null,
@@ -105,7 +108,7 @@ async function webhook(event:Stripe.Event) {
   },{onConflict:"checkout_id",ignoreDuplicates:true}));
   const order=checked(await db.from("store_orders").select("id,email,buyer_name,title,contract_ends_at").eq("checkout_id",session.id).single());
   if(!order)throw new Error("Order not found");
-  if(isSystem(sku) && splitTerms) await registerProject(order.id,sku,authorized,meta.setup_plan);
+  if(isSystem(sku) && splitTerms) await registerProject(order.id,sku,authorized,meta.setup_plan,setupTotal);
   if(order.contract_ends_at && typeof session.subscription==="string"){
     await new Stripe(env("STOREFRONT_STRIPE_KEY")).subscriptions.update(session.subscription,{
       cancel_at:Math.floor(Date.parse(order.contract_ends_at)/1000)
@@ -144,11 +147,25 @@ Deno.serve(async req=>{
       return json({ok:true});
     }
     if(url.pathname.endsWith("/project-payment")) return json(await projectPayment(req,body));
-    if(!url.pathname.endsWith("/checkout")) return json({error:"Unknown action"},404);
+    const quote=url.pathname.endsWith("/discount");
+    if(!quote && !url.pathname.endsWith("/checkout")) return json({error:"Unknown action"},404);
     const sku=String(body.offer);
     if(!Object.hasOwn(offers,sku)) return json({error:"Choose an available offer."},400);
     const offer=offers[sku], key=env("STOREFRONT_STRIPE_KEY");
     if(!/^(sk|rk)_live_/.test(key)) return json({error:"Checkout is unavailable. Please try again shortly."},503);
+    const promoCode=String(body.promoCode || "").trim().toUpperCase();
+    let setupCents=offer.once;
+    if(quote || promoCode){
+      const invalid=()=>json({error:"This discount code is invalid, expired, or for a different system."},400);
+      if(!isSystem(sku) || !/^RE-[A-F0-9]{16}$/.test(promoCode))return invalid();
+      const today=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+      const row=checked(await db.from("system_discount_codes").select("setup_cents").eq("code",promoCode)
+        .eq("offer",sku).gte("expires_on",today).maybeSingle());
+      if(!row || row.setup_cents>=offer.once! || row.setup_cents<167)return invalid();
+      setupCents=row.setup_cents;
+      if(quote)return json({setupCents,code:promoCode});
+      if(body.quotedSetupCents!==setupCents)return json({error:"Apply the discount again to confirm your setup price."},409);
+    }
     let accountEmail:string|undefined;
     if(body.portalPurchase===true){
       const token=req.headers.get("authorization")?.replace(/^Bearer /i,"") || "";
@@ -164,11 +181,6 @@ Deno.serve(async req=>{
       !/^\d{7,15}$/.test(contactPhone.replace(/\D/g,"")) || !(isSystem(sku)?["self","staff"]:["accepted"]).includes(body.approval)))
       return json({error:"Enter your contact details and payment authorization."},400);
     if(embedded && !publishable.startsWith("pk_live_"))return json({error:"On-site payment is being configured."},503);
-    const promoCode=String(body.promoCode ?? "").trim().toUpperCase();
-    if (promoCode && (promoCode!=="BLACKFRIDAY20" || !["foundation","business-hub","operations"].includes(sku) ||
-      Date.now()>=Date.parse("2026-12-01T00:00:00-05:00"))) {
-      return json({error:"This promo code is invalid or expired for this offer."},400);
-    }
     const metadata:Record<string,string>={source:"reimage-storefront",offer:sku,authorization_version:"checkout-v1"};
     if (offer.weekly) metadata.marketing_term = "six-month-v1";
     if(sku.startsWith("discover")) {
@@ -192,6 +204,11 @@ Deno.serve(async req=>{
     const split=isSystem(sku);
     if(split && ((body.systemTerms!=="split-v3" || !["40-60","40-30-30"].includes(body.setupPlan)) || (embedded && body.monthlyAutopay!==true))) return json({error:"Please refresh the Systems checkout or contact RE IMAGE."},409);
     if(split){
+      if(promoCode){
+        metadata.discount_code=promoCode;
+        metadata.setup_cents=String(setupCents);
+        metadata.list_setup_cents=String(offer.once);
+      }
       metadata.system_terms="split-v3";
       metadata.setup_plan=body.setupPlan;
       metadata.monthly_price=prices[sku as keyof typeof prices][1];
@@ -206,9 +223,8 @@ Deno.serve(async req=>{
       ...(accountEmail?{customer_email:accountEmail}:{}),
       mode:recurring?"subscription":"payment",payment_method_types:["card"],metadata,phone_number_collection:{enabled:true},
       ...(recurring?{subscription_data:{metadata}}:{}),
-      ...(promoCode ? {discounts:[{promotion_code:"promo_1UgrWUPKw66Pd4QD4PoySsyS"}]} : {}),
       ...(split?{customer_creation:"always",payment_intent_data:{setup_future_usage:"off_session"}}:{}),
-      line_items:split?[{price:installmentPrice(sku,"deposit"),quantity:1}]:prices[sku as keyof typeof prices].map(price=>({price,quantity:1})),
+      line_items:split?[depositItem(sku,metadata)]:prices[sku as keyof typeof prices].map(price=>({price,quantity:1})),
       ...(offer.ship?{shipping_address_collection:{allowed_countries:["US"]}}:{}),
       automatic_tax:{enabled:!sku.startsWith("discover")},billing_address_collection:"required",
       custom_fields:split?[{key:"monthlyautopay",label:{type:"custom",custom:"Monthly service authorization"},type:"dropdown",optional:false,

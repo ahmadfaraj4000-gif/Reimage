@@ -13,8 +13,16 @@ function value<T>(result:{data:T,error:unknown}):T { if(result.error) throw resu
 
 export const installmentPrice=(sku:string, installment:"deposit"|"balance"|"half")=>systemPrices[sku as keyof typeof systemPrices][installment];
 
-export async function registerProject(orderId:string, sku:string, authorized:boolean, plan="40-60"){
-  const total=offers[sku].once!;
+function customPrice(sku:string,cents:number){
+  return {currency:"usd",tax_behavior:"exclusive" as const,unit_amount:cents,product:systemPrices[sku as keyof typeof systemPrices].product};
+}
+
+export function depositItem(sku:string,metadata:Record<string,string>){
+  if(metadata.discount_code)return {price_data:customPrice(sku,Math.round(Number(metadata.setup_cents)*.4)),quantity:1};
+  return {price:installmentPrice(sku,"deposit"),quantity:1};
+}
+
+export async function registerProject(orderId:string, sku:string, authorized:boolean, plan="40-60",total=offers[sku].once!){
   value(await db.from("system_projects").upsert({order_id:orderId,title:offers[sku].title,charge_authorized:authorized,setup_plan:plan,setup_cents:total,balance_cents:total-Math.round(total*.4)},
     {onConflict:"order_id",ignoreDuplicates:true}));
 }
@@ -121,7 +129,8 @@ export async function projectPayment(req:Request, body:{project:string,action:st
   if(invoice.status==="draft"){
     if(!invoice.lines.data.length){
       await stripe.invoiceItems.create({customer:o.stripe_customer,invoice:invoice.id,
-        pricing:{price:installmentPrice(o.offer,p.setup_plan==="40-30-30"?"half":"balance")},quantity:1,
+        ...(o.checkout_authorization?.discount_code?{price_data:customPrice(o.offer,installment(p,midpoint))}:
+          {pricing:{price:installmentPrice(o.offer,p.setup_plan==="40-30-30"?"half":"balance")}}),quantity:1,
         description:o.title+(midpoint?" · Midpoint demo (30%)":p.setup_plan==="40-30-30"?" · Final setup payment (30%)":" · Final setup payment (60%)")},{idempotencyKey:"system-item-"+invoiceKey});
     }
     invoice=await stripe.invoices.retrieve(invoice.id!);

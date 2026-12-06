@@ -1,5 +1,5 @@
 import Stripe from "npm:stripe@23.2.0";
-import {installmentPrice,isSystem} from "./system-payments.ts";
+import {depositItem,isSystem} from "./system-payments.ts";
 import {offers} from "./catalog.ts";
 import prices from "./prices.json" with {type:"json"};
 
@@ -14,7 +14,7 @@ export async function brandedSession(key:string, sku:string, metadata:Record<str
     customer_email:email,metadata,billing_address_collection:"required",automatic_tax:{enabled:!sku.startsWith("discover")},
     ...(split?{customer_creation:"always",payment_intent_data:{setup_future_usage:"off_session"}}:{}),
     ...(recurring?{subscription_data:{metadata:{source:metadata.source,offer:sku,...(metadata.reservation?{reservation:metadata.reservation}:{})}}}:{}),
-    line_items:split?[{price:installmentPrice(sku,"deposit"),quantity:1}]:prices[sku as keyof typeof prices].map(price=>({price,quantity:1})),
+    line_items:split?[depositItem(sku,metadata)]:prices[sku as keyof typeof prices].map(price=>({price,quantity:1})),
     ...(offer.ship?{shipping_address_collection:{allowed_countries:["US"]}}:{}),
     expires_at:Math.floor(Date.now()/1000)+1860,
     return_url:portal?"https://login.reimagebs.com/?checkout=complete":"https://reimagebs.com/checkout.html?paid=1"

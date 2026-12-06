@@ -3,6 +3,7 @@ const params = new URLSearchParams(location.search);
 const sku = params.get('offer');
 const get = id => document.getElementById(id);
 const form = document.querySelector('form');
+let appliedDiscount=null;
 const payButton = form.querySelector('[type=submit]');
 const money = cents => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(cents/100);
 
@@ -31,7 +32,7 @@ async function loadCheckout() {
   }
   document.querySelector('.checkout-card').classList.add('has-offer');
   const offer = offers[sku];
-  const {showSteps} = await import('./branded-checkout.js?v=5');
+  const {showSteps,mountDiscount} = await import('./branded-checkout.js?v=6');
   const steps = get('checkout-steps');
   steps.hidden = false;
   showSteps(steps, 0, sku.startsWith('discover'));
@@ -58,29 +59,21 @@ async function loadCheckout() {
     get('items').append(row);
     return row;
   }
-  const promo = get('promo-code');
-  const eligible = ['foundation','business-hub','operations'].includes(sku);
-  const ends = Date.parse('2026-12-01T00:00:00-05:00');
-  const showPromo = eligible && Date.now() < ends;
-  get('promo-field').hidden = !showPromo;
-  promo.disabled = !showPromo;
   function updateSummary() {
-    const entered = promo.value.trim().toUpperCase();
-    const valid = showPromo && entered === 'BLACKFRIDAY20' && Date.now() < ends;
-    const error = entered && !valid ? 'This code is invalid or expired. Check it or clear the field to continue.' : '';
-    promo.setCustomValidity(error);
-    get('promo-status').classList.toggle('promo-applied',valid);
-    promo.setAttribute('aria-invalid',String(Boolean(error)));
-    get('promo-status').textContent = valid ? 'Applied to your setup fee.' : error;
-    const discount = valid ? Math.round(offer.once * .2) : 0;
-    const estimate = discount ? estimates[sku]?.BLACKFRIDAY20 : estimates[sku];
+    const discount=appliedDiscount?offer.once-appliedDiscount.setupCents:0;
+    const estimate=estimates[sku];
     get('items').replaceChildren();
     if (offer.once) item(recurring ? 'One-time setup' : 'One-time price', offer.once);
-    if (discount) item('Setup discount (20%)', -discount);
+    if(discount){item('Setup discount',-discount);item('Discounted setup before tax',appliedDiscount.setupCents);}
     if(system){
       const deposit = Math.round((offer.once-discount)*.4);
 
       item('Remaining setup · one 60% or two 30% payments',offer.once-discount-deposit).id='remaining-setup';
+      if(discount){
+        const midpoint=Math.round(appliedDiscount.setupCents*.3);
+        item('Two-payment option · midpoint 30%',midpoint);
+        item('Two-payment option · final 30%',appliedDiscount.setupCents-deposit-midpoint);
+      }
       item('Monthly service starting one calendar month after final payment',recurring);
       get('total-label').textContent='40% deposit today';
       get('total').textContent=money(deposit);
@@ -94,31 +87,13 @@ async function loadCheckout() {
     get('total-label').textContent = isDiscover ? 'Total today' : estimate ? 'Total today in Connecticut' : 'Subtotal before tax';
     get('total').textContent = money(estimate?.total ?? ((offer.once || 0) + (recurring || 0) - discount));
   }
-  function expirePromo() {
-    if (Date.now() < ends || promo.disabled) return;
-    const hadCode = Boolean(promo.value.trim());
-    promo.value = '';
-    promo.disabled = true;
-    get('promo-field').hidden = true;
-    updateSummary();
-    if (hadCode) get('feedback').textContent = 'The Cyber Monday offer has ended. Review the updated total before continuing.';
+  if(system){
+    const root=get('promo-field');root.hidden=false;
+    mountDiscount(root,{offer,async lookup(code){
+      const response=await fetch(endpoint+'/discount',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({offer:sku,promoCode:code})});
+      const data=await response.json();if(!response.ok)throw Error(data.error || 'Unable to check that code.');return data;
+    },changed(quote,pending){appliedDiscount=quote;payButton.disabled=pending;updateSummary();}});
   }
-  if (showPromo) {
-    setTimeout(expirePromo, ends - Date.now());
-    window.addEventListener('pageshow', expirePromo);
-    document.addEventListener('visibilitychange', expirePromo);
-    form.addEventListener('submit', event => {
-      if (!promo.disabled && Date.now() >= ends) {
-        const hadCode = Boolean(promo.value.trim());
-        expirePromo();
-        if (hadCode) {
-          event.preventDefault();
-          event.stopImmediatePropagation();
-        }
-      }
-    }, {capture:true});
-  }
-  promo.addEventListener('input',updateSummary);
   updateSummary();
   if (sku.startsWith('discover')) {
     get('feedback').textContent = 'Checking listing availability…';
@@ -168,9 +143,14 @@ form.onsubmit=async event=>{
   if (button.disabled || button.hidden) return;
   button.disabled=true;
   try {
-    const {mountPurchase,showSteps}=await import('./branded-checkout.js?v=5');
+    const {mountPurchase,showSteps}=await import('./branded-checkout.js?v=6');
     const {offers}=JSON.parse(get('checkout-catalog').textContent);
     const details=Object.fromEntries(new FormData(form));
+    let offer=offers[sku];
+    if(appliedDiscount){
+      details.promoCode=appliedDiscount.code;details.quotedSetupCents=appliedDiscount.setupCents;
+      offer={...offer,once:appliedDiscount.setupCents};
+    }
     const review=get('order-review');
     const wasHidden=review.hidden;
     const intro=document.querySelector('.checkout-intro');
@@ -187,7 +167,7 @@ form.onsubmit=async event=>{
       if(planLabel && event.target.name==='setupPlan')planLabel.textContent=event.target.value==='40-30-30'
         ?'Remaining setup · two 30% installments':'Remaining setup · final 60% payment';
     };
-    mountPurchase(get('payment-panel'),{sku,offer:offers[sku],steps:get('checkout-steps'),
+    mountPurchase(get('payment-panel'),{sku,offer,steps:get('checkout-steps'),
       back:()=>{restoreReview();get('payment-panel').replaceChildren();get('summary').hidden=false;form.hidden=false;button.disabled=false;button.focus();showSteps(get('checkout-steps'),sku.startsWith('discover')?1:0,sku.startsWith('discover'));},
       async createSession(contact){
         const response=await fetch(endpoint+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},

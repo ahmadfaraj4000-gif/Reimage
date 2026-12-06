@@ -2,16 +2,19 @@
   "foundation": {
     "deposit": "price_1UjXjWPKw66Pd4QDZ5G7e9NR",
     "balance": "price_1UjXjYPKw66Pd4QDZ0C6pgqW",
-    "half": "price_1UjbCYPKw66Pd4QDkkgA9038"
+    "half": "price_1UjbCYPKw66Pd4QDkkgA9038",
+    "product": "prod_Vi5earDzkLsjEn"
   },
   "business-hub": {
     "deposit": "price_1UjXjZPKw66Pd4QD9URYi7D4",
     "balance": "price_1UjXjbPKw66Pd4QDSuLoF6SH",
-    "half": "price_1UjbCZPKw66Pd4QD0hBWgEqx"
+    "half": "price_1UjbCZPKw66Pd4QD0hBWgEqx",
+    "product": "prod_Vi5eFHOUK9nOzX"
   },
   "operations": {
     "deposit": "price_1UjXjdPKw66Pd4QDhvpKrWEt",
     "balance": "price_1UjXjePKw66Pd4QDPZVxKgCn",
-    "half": "price_1UjbCaPKw66Pd4QDNJuy3SGR"
+    "half": "price_1UjbCaPKw66Pd4QDNJuy3SGR",
+    "product": "prod_Vi5eC6UXgDs9Xi"
   }
 }
