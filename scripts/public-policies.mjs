@@ -35,11 +35,12 @@ export function addPublicPolicies(directory) {
     // Keep checkout, policies and personal contact cards free of promotional dialogs.
     const campaign = directory.split(path.sep).includes('marketplace') || !/^(checkout|accessibility|privacy|terms|cookie-settings|terminal.*|landing-page-.*)\.html$/.test(entry.name)
       ? '<link rel="stylesheet" href="/systems-offer.css?v=4"><script defer src="/systems-offer.js?v=4"></script>' : '';
+    const checkout = entry.name === 'checkout.html';
     const output = integrateFooter(html)
       .replace(/public-shell\.(css|js)(?:\?v=[\w.-]+)?/g, 'public-shell.$1?v=mobile-menu5')
       .replace(/marketplace\.js(?:\?v=[\w.-]+)?/g, 'marketplace.js?v=directory2')
       .replace(/<\/head>/i, '<link rel="stylesheet" href="/privacy-controls.css?v=3"><script defer src="/privacy-controls.js?v=2"></script>' + campaign + '</head>')
-      .replace(/<\/body>/i, banner + '</body>');
+      .replace(checkout ? /<\/main>/i : /<\/body>/i, checkout ? '</main>' + banner : banner + '</body>');
     fs.writeFileSync(file, output);
   }
 }

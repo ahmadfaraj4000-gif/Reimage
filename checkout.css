@@ -76,3 +76,5 @@
   body.checkout-page .checkout-total dd{font-weight:650!important}
   body.checkout-page .reimage-payment .balance-choices small{font-weight:400!important}
 }
+body.checkout-page #privacy-banner{position:static;width:calc(100% - 40px);max-width:564px;margin:0 auto 28px;box-shadow:none;max-height:none}
+body.checkout-page:has(#privacy-banner:not([hidden])){padding-bottom:0}
