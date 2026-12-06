@@ -1,4 +1,4 @@
-import {sendPaymentPush} from "./push.ts";
+import {sendPaymentPush,sendMaintenancePush} from "./push.ts";
 import {sendInvoices} from "./invoices.ts";
 import {sendProjectUpdates} from "./projects.ts";
 import { createClient } from 'npm:@supabase/supabase-js@2';
@@ -8,8 +8,9 @@ Deno.serve(async req => {
   const secret=env('STOREFRONT_EMAIL_WORKER_SECRET');
   if(req.method!=='POST' || !secret || req.headers.get('authorization')!=='Bearer '+secret) return new Response(null,{status:403});
   const key=env('BREVO_API_KEY'), sender=env('BREVO_SENDER_EMAIL');
-  if(new URL(req.url).searchParams.has("push")){
-    try{await sendPaymentPush(createClient(env('SUPABASE_URL')!,env('SUPABASE_SERVICE_ROLE_KEY')!));return new Response(null,{status:204});}
+  const maintenance=new URL(req.url).searchParams.has("maintenance");
+  if(maintenance || new URL(req.url).searchParams.has("push")){
+    try{await (maintenance?sendMaintenancePush:sendPaymentPush)(createClient(env('SUPABASE_URL')!,env('SUPABASE_SERVICE_ROLE_KEY')!));return new Response(null,{status:204});}
     catch{return new Response("Payment push pending",{status:503});}
   }
   if(!key || !sender) return new Response('Sender configuration pending',{status:503});

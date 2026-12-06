@@ -22,13 +22,15 @@ export async function sendInvoices(db:SupabaseClient,key:string,sender:string){
      if(agreement.error)throw agreement.error;
      const dates=agreement.data.html.match(/<b>Estimated start<\/b> ([^<]+)<br><b>Estimated completion<\/b> ([^.<>]+)/);
      files.push(await pdfAttachment("Website Service Agreement",agreement.data.html));
+     const signIn=await db.auth.admin.generateLink({type:"magiclink",email:order.email});
+     if(signIn.error)throw signIn.error;
      mail=letter("Welcome to RE IMAGE · "+order.title,[
        "Hello "+order.buyer_name.split(" ")[0]+", we received "+money(row.push_amount_cents??order.amount_paid)+" for "+(order.business_name||order.title)+". Your paid invoice and agreement are attached. The invoice itemizes applicable tax.",
        full?"Your setup is paid in full. Maintenance starts 30 days after your domain goes live.":"Your remaining setup balance is "+money(p.balance_cents)+" before applicable tax. "+(split?"The next "+money(mid)+" is due when we send your first public pages demo. The final "+money(p.balance_cents-mid)+" is due after final approval.":"The final 60% is due after you approve the completed build.")+" Maintenance starts one calendar month after your final payment clears.",
-       "Open your project below. Enter "+order.email+" and request a secure sign-in link. On future visits, go to login.reimagebs.com. My projects tracks reviews and payments, Messages reaches our team, and Billing & documents keeps your paperwork.",
+       "Use the secure button below to sign in and open this project. If the link has expired, visit login.reimagebs.com and request another link with "+order.email+". My projects tracks reviews and payments, Messages reaches our team, and Billing & documents keeps your paperwork.",
        "To start the three-week build, send business hours, contact details, photos, menus or copy through Messages and invite us to the accounts included in your project. Keep passwords out of messages.",
        "Week 1 · We build the public pages. Week 2 · "+(order.title.includes("Foundation")?"We revise your pages using your feedback.":"We build and review the included portal features.")+" Week 3 · We finish integrations and final review. After approval and cleared setup payment, we connect your domain. Your agreement lists the estimated dates."+(dates?" Estimated start: "+dates[1]+". Estimated completion: "+dates[2]+".":"")
-     ],row.order_id);
+     ],row.order_id,"Open my project",[],signIn.data.properties.hashed_token);
    }else{
      const final=row.title==="Final payment invoice";
      if(final && order.checkout_authorization?.monthly_autopay && !p.first_monthly_charge_at)throw new Error("Awaiting final payment settlement");

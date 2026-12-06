@@ -1,8 +1,8 @@
 export function safe(s:string) {return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]!));}
 export const money=(cents:number)=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(cents/100);
 export const day=(value:string)=>new Date(value).toLocaleDateString("en-US",{dateStyle:"long",timeZone:"America/New_York"});
-export function letter(subject:string,paragraphs:string[],order:string,action="Open my project",links:{name:string,url:string}[]=[]){
- const url="https://login.reimagebs.com/?order="+encodeURIComponent(order);
+export function letter(subject:string,paragraphs:string[],order:string,action="Open my project",links:{name:string,url:string}[]=[],signInToken?:string){
+ const url="https://login.reimagebs.com/?order="+encodeURIComponent(order)+(signInToken?"#"+new URLSearchParams({store_token:signInToken}).toString():"");
  return {subject,textContent:[subject,...paragraphs,...links.map(l=>l.name+" — "+l.url),action+" — "+url].join("\n\n"),
  htmlContent:'<html><body style="background:#f3f6fa;padding:20px;color:#132c43;font:16px/1.55 Arial,sans-serif"><main style="max-width:590px;margin:auto;background:white;padding:28px;border-radius:16px"><img width="74" src="https://reimagebs.com/assets/reimage-email-logo.png" alt="RE IMAGE Business Solutions"><h1 style="font-size:24px">'+safe(subject)+'</h1>'+paragraphs.map(p=>'<p>'+safe(p)+'</p>').join('')+links.map(l=>'<p><a style="display:inline-block;padding:9px 14px;border:1px solid #bdcddb;border-radius:8px;color:#073b73;text-decoration:none!important" href="'+safe(l.url)+'">'+safe(l.name)+'</a></p>').join('')+'<p><a style="display:inline-block;background:#073b73;color:#ffffff!important;text-decoration:none!important;padding:12px 18px;border-radius:8px" href="'+url+'"><span style="color:#fff;text-decoration:none!important">'+safe(action)+'</span></a></p></main></body></html>'};
 }
