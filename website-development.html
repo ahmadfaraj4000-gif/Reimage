@@ -36,6 +36,14 @@
   <meta name="twitter:image:alt" content="Reimage Business Solutions logo">
   <script id="reimage-seo-schema" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://reimagebs.com/#organization","name":"Reimage Business Solutions","alternateName":"Reimage","url":"https://reimagebs.com/","logo":{"@type":"ImageObject","url":"https://reimagebs.com/assets/reimage-logo-2026-transparent.png"},"email":"reimagebs@gmail.com","telephone":"+1-860-718-5928","knowsAbout":["Website development","Social media marketing","On-site video production","Business operating systems","Client portals","Restaurant digital menu screen design","AI receptionists","Workflow automation","Local business discovery"]},{"@type":"WebSite","@id":"https://reimagebs.com/#website","url":"https://reimagebs.com/","name":"Reimage Business Solutions","publisher":{"@id":"https://reimagebs.com/#organization"},"inLanguage":"en-US"},{"@type":"WebPage","@id":"https://reimagebs.com/website-development.html#webpage","url":"https://reimagebs.com/website-development.html","name":"Web Design & Website Development Packages | Reimage","description":"Compare Foundation, Business Hub, Operations, and Enterprise websites. See setup and monthly pricing, customer portals, and client projects from Munroe’s to RentMeCT.","isPartOf":{"@id":"https://reimagebs.com/#website"},"about":{"@id":"https://reimagebs.com/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://reimagebs.com/assets/reimage-logo-2026-transparent.png"},"inLanguage":"en-US","mainEntity":{"@id":"https://reimagebs.com/website-development.html#service"}},{"@type":"Service","@id":"https://reimagebs.com/website-development.html#service","name":"Website design and development","description":"Compare Foundation, Business Hub, Operations, and Enterprise websites. See setup and monthly pricing, customer portals, and client projects from Munroe’s to RentMeCT.","url":"https://reimagebs.com/website-development.html","provider":{"@id":"https://reimagebs.com/#organization"}}]}</script>
   <!-- REIMAGE-SEO:END -->
+<style>
+    #plans-notice {box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(28rem,calc(100% - 2rem));height:fit-content;max-height:calc(100dvh - 2rem);padding:clamp(1.5rem,5vw,2.5rem);border:1px solid #d5dfeb;border-radius:18px;background:white;color:#10243b;text-align:left;box-shadow:0 20px 64px #0b254533}
+    #plans-notice::backdrop {background:rgb(10 26 46 / 46%)}
+    #plans-notice h2 {margin:0 2rem .75rem 0;font-size:clamp(1.45rem,4vw,1.8rem);line-height:1.18;letter-spacing:-.025em}
+    #plans-notice p {margin:0 0 1.5rem;color:#425671;font-size:1rem;line-height:1.55}
+    #plans-notice .notice-close {position:absolute;top:.45rem;right:.45rem;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer}
+    #plans-notice .notice-close:hover {background:#eff4f9}
+  </style>
 </head>
 <body class="service-page systems-page public-unified">
   <nav class="navbar" id="navbar">
@@ -382,5 +390,36 @@
     })();
   </script>
 <script src="ai-receptionist.js?v=20261005-2"></script><script src="public-shell.js?v=20261007-3"></script>
+  <dialog id="plans-notice" aria-labelledby="plans-title" aria-describedby="plans-description">
+    <form method="dialog">
+      <button class="notice-close" aria-label="Close payment plan notice"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+      <h2 id="plans-title">Payment plans available</h2>
+      <p id="plans-description">Start with 40% down and pay the rest in one or two installments.</p>
+      <button class="btn btn-primary" autofocus>Continue</button>
+    </form>
+  </dialog>
+  <script>
+    (() => {
+      const notice = document.getElementById('plans-notice');
+      const deadline = Date.parse('2027-01-01T00:00:00-05:00');
+      const key = 'reimage-systems-plans-dec-2026';
+      if (Date.now() >= deadline || !notice.showModal) return;
+      const stores = ['localStorage', 'sessionStorage'];
+      for (const store of stores) {
+        try { if (window[store].getItem(key)) return; } catch {}
+      }
+      notice.showModal();
+      for (const store of stores) {
+        try { window[store].setItem(key, 'seen'); break; } catch {}
+      }
+      function expire() {
+        if (!notice.open) return;
+        const remaining = deadline - Date.now();
+        if (remaining <= 0) notice.close();
+        else setTimeout(expire, Math.min(remaining, 2147483647));
+      }
+      expire();
+    })();
+  </script>
 </body>
 </html>

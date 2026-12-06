@@ -93,7 +93,7 @@ export async function projectPayment(req:Request, body:{project:string,action:st
   const {data:{user}}=await db.auth.getUser(token);
   if(!user) throw new Error("Sign in first");
   const stripe=new Stripe(Deno.env.get("STOREFRONT_STRIPE_KEY")!);
-  const p=value(await db.from("system_projects").select("*,store_orders!inner(*)").eq("id",body.project).single());
+  const p=value(await db.from("system_projects").select("*,store_orders!inner(*)").eq("id",body.project).is("project_deleted_at",null).single());
   const o=p.store_orders;
   if(p.demo || o.checkout_id.startsWith("preview_") || !isSystem(o.offer)) throw new Error("Unavailable");
   const caller=createClient(Deno.env.get("SUPABASE_URL")!,Deno.env.get("SUPABASE_ANON_KEY")!,{global:{headers:{Authorization:"Bearer "+token}}});
