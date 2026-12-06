@@ -1,6 +1,7 @@
 import Stripe from "npm:stripe@18.5.0";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import prices from "./prices.json" with {type:"json"};
+import systemPrices from "./system-prices.json" with {type:"json"};
 import { offers } from "./catalog.ts";
 
 export const isSystem = (sku:string) => ["foundation","business-hub","operations"].includes(sku);
@@ -9,12 +10,7 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
 
 function value<T>(result:{data:T,error:unknown}):T { if(result.error) throw result.error; return result.data; }
 
-export async function installment(stripe:Stripe, sku:string, amount:number) {
-  const setup=await stripe.prices.retrieve(prices[sku as keyof typeof prices][0]);
-
-  return {quantity:1,price_data:{currency:setup.currency,unit_amount:amount,tax_behavior:setup.tax_behavior || "unspecified",
-    product:String(setup.product)}};
-}
+export const installmentPrice=(sku:string, installment:"deposit"|"balance")=>systemPrices[sku as keyof typeof systemPrices][installment];
 
 export async function registerProject(orderId:string, sku:string, authorized:boolean){
   const total=offers[sku].once!;
@@ -77,9 +73,8 @@ export async function projectPayment(req:Request, body:{project:string,action:st
   if(action==="sync" && invoice.status!=="paid")return {paid:false};
   if(invoice.status==="draft"){
     if(!invoice.lines.data.length){
-      const price=await stripe.prices.retrieve(prices[o.offer as keyof typeof prices][0]);
       await stripe.invoiceItems.create({customer:o.stripe_customer,invoice:invoice.id,
-        price_data:{currency:"usd",product:String(price.product),unit_amount:p.balance_cents,tax_behavior:price.tax_behavior || "unspecified"},
+        pricing:{price:installmentPrice(o.offer,"balance")},quantity:1,
         description:o.title+" · Final 60% setup balance"},{idempotencyKey:"system-item-"+p.id});
     }
     invoice=await stripe.invoices.retrieve(invoice.id!);
