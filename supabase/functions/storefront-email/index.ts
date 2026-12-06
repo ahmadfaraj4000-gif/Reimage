@@ -45,7 +45,7 @@ Deno.serve(async req => {
       }
       const response=await fetch('https://api.brevo.com/v3/smtp/email',{method:'POST',signal:AbortSignal.timeout(8000),
         headers:{'api-key':key,'content-type':'application/json'},
-        body:JSON.stringify({sender:{name:'RE IMAGE Business Solutions',email:sender},to:[{email:row.email}],
+        body:JSON.stringify({sender:{name:'Reimage Business Solutions',email:sender},to:[{email:row.email}],
           headers:{idempotencyKey:row.job},...render(row)})});
       const body=await response.json().catch(()=>({}));
       delivered=response.ok || (body.code==='duplicate_parameter' && /idempotency/i.test(body.message||''));

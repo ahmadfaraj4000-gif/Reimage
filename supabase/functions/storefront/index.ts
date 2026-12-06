@@ -29,7 +29,7 @@ async function sendLink(email:string, agreement?:string, order?:string) {
   url.hash = new URLSearchParams({store_token:data.properties.hashed_token}).toString();
   const response = await fetch("https://api.resend.com/emails",{
     method:"POST",headers:{"Authorization":"Bearer "+env("RESEND_API_KEY"),"Content-Type":"application/json"},
-    body:JSON.stringify({from:env("RESEND_FROM_EMAIL"),to:[email],subject:"Your RE IMAGE client portal sign-in link",
+    body:JSON.stringify({from:env("RESEND_FROM_EMAIL"),to:[email],subject:"Your Reimage client portal sign-in link",
       text:"Open your secure client portal to see purchases, approvals, and updates.\n\n"+url.href+"\n\nThis sign-in link can be used once. If you did not request this email, you can ignore it."})
   });
   if(!response.ok) throw new Error("Email delivery failed");
@@ -46,7 +46,7 @@ async function deliver(order: any, kind:"push"|"email") {
     if(kind==="email") await sendLink(order.email,undefined,order.id);
     else {
       const response = await fetch("https://api.pushover.net/1/messages.json",{method:"POST",body:new URLSearchParams({
-        token:env("PUSHOVER_APP_TOKEN"),user:env("PUSHOVER_USER_KEY"),title:"New RE IMAGE purchase",
+        token:env("PUSHOVER_APP_TOKEN"),user:env("PUSHOVER_USER_KEY"),title:"New Reimage purchase",
         message:[order.buyer_name,order.email,order.title].join("\n"),url:"https://admin.reimagebs.com/?view=purchases",url_title:"View online purchases"
       })});
       if(!response.ok || (await response.json()).status!==1) throw new Error("Phone delivery failed");
@@ -240,7 +240,7 @@ Deno.serve(async req=>{
       if(!category)return json({error:"Choose an active category."},400);
     }
     const split=isSystem(sku);
-    if(split && ((body.systemTerms!=="split-v4" || !["40-60","40-30-30","full"].includes(body.setupPlan)) || (embedded && body.monthlyAutopay!==true))) return json({error:"Please refresh the Systems checkout or contact RE IMAGE."},409);
+    if(split && ((body.systemTerms!=="split-v4" || !["40-60","40-30-30","full"].includes(body.setupPlan)) || (embedded && body.monthlyAutopay!==true))) return json({error:"Please refresh the Systems checkout or contact Reimage."},409);
     if(split){
       if(promoCode){
         metadata.discount_code=promoCode;
@@ -288,7 +288,7 @@ Deno.serve(async req=>{
           {label:"I authorize each setup installment on my saved card when due",value:"staff"}]}}]:
         [{key:offer.weekly?"contract":"authorization",label:{type:"custom",custom:offer.weekly?"Six-month marketing contract":"Purchase authorization"},type:"dropdown",optional:false,
           dropdown:{options:[{label:offer.weekly?"I agree to six months of the displayed weekly payments":recurring?"I authorize the displayed recurring payments":"I authorize this one-time purchase",value:"accepted"}]}}],
-      custom_text:{submit:{message:terms+" By authorizing this purchase you accept the [RE IMAGE billing terms](https://reimagebs.com/terms.html)."}},
+      custom_text:{submit:{message:terms+" By authorizing this purchase you accept the [Reimage billing terms](https://reimagebs.com/terms.html)."}},
       expires_at:Math.floor(Date.now()/1000)+1860,
       success_url:site+"/checkout.html?paid=1",cancel_url:site+"/checkout.html?offer="+encodeURIComponent(sku)
     },{idempotencyKey:metadata.reservation||crypto.randomUUID()});

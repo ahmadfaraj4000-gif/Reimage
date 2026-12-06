@@ -21,7 +21,7 @@ Deno.serve(async (request) => {
       const res = await fetch("https://api.pushover.net/1/messages.json", {
         method: "POST",
         signal: AbortSignal.timeout(8000),
-        body: new URLSearchParams({ token, user, title: "RE IMAGE · Start With Us", message: job.body })
+        body: new URLSearchParams({ token, user, title: "Reimage · Start With Us", message: job.body })
       });
       if (res.ok) {
         const result = await res.json();

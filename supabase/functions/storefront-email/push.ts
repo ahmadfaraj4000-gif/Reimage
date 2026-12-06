@@ -9,7 +9,7 @@ export async function sendPaymentPush(db:SupabaseClient){
    if(!claim.data)continue;
    const order=Array.isArray(row.store_orders)?row.store_orders[0]:row.store_orders;
    const plan=order.checkout_authorization?.setup_plan||"40-60";
-   const collection=plan==="full"?"Setup paid in full":order.checkout_authorization?.admin_balance_charge?"RE IMAGE authorized to charge saved card":"Customer pays installments in portal";
+   const collection=plan==="full"?"Setup paid in full":order.checkout_authorization?.admin_balance_charge?"Reimage authorized to charge saved card":"Customer pays installments in portal";
    const installment=row.title.startsWith("Final")?(plan==="40-30-30"?"Payment 3 of 3":"Payment 2 of 2"):row.title.startsWith("Second")?"Payment 2 of 3":plan==="full"?"Payment 1 of 1":"40% deposit";
    const res=await fetch("https://api.pushover.net/1/messages.json",{method:"POST",body:new URLSearchParams({
      token:Deno.env.get("PUSHOVER_APP_TOKEN")!,user:Deno.env.get("PUSHOVER_USER_KEY")!,title:installment+" received · "+money(row.push_amount_cents),

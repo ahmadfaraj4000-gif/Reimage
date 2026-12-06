@@ -28,7 +28,7 @@ export async function sendProjectUpdates(db:SupabaseClient, key:string,sender:st
     }
     if(kind==="payment" || kind==="demo_payment" || (kind==="reminder" && p.step===5)){
       subject=kind==="demo_payment"?"First demo ready · Second payment due":(midpoint?"Second payment":"Final payment")+" due";
-      paragraphs.push("Amount due before applicable tax: "+money(due)+". "+(p.charge_authorized?"You authorized RE IMAGE to collect this installment from your saved card. We’ll send your invoice after collection.":"Open your project to review the total with tax and pay securely."));
+      paragraphs.push("Amount due before applicable tax: "+money(due)+". "+(p.charge_authorized?"You authorized Reimage to collect this installment from your saved card. We’ll send your invoice after collection.":"Open your project to review the total with tax and pay securely."));
       action=p.charge_authorized?"View my project":midpoint?"Pay second installment":"Pay final balance";
     }
     if(kind==="launch"){
@@ -49,7 +49,7 @@ export async function sendProjectUpdates(db:SupabaseClient, key:string,sender:st
     }
     const mail=letter(subject+" · "+p.title,paragraphs,p.order_id,action,links);
     const response=await fetch("https://api.brevo.com/v3/smtp/email",{method:"POST",headers:{"api-key":key,"content-type":"application/json"},
-      body:JSON.stringify({sender:{email:sender,name:"RE IMAGE Business Solutions"},to:[{email:p.store_orders.email}],headers:{idempotencyKey:row.id},...mail})});
+      body:JSON.stringify({sender:{email:sender,name:"Reimage Business Solutions"},to:[{email:p.store_orders.email}],headers:{idempotencyKey:row.id},...mail})});
     const result=await response.json().catch(()=>({}));
     if(response.ok || (result.code==="duplicate_parameter" && /idempotency/i.test(result.message||""))){
       const updated=await db.from("system_updates").update({sent_at:new Date().toISOString()}).eq("id",row.id);

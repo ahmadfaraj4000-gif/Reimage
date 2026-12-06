@@ -22,7 +22,7 @@ Deno.serve(async request => {
       signal: AbortSignal.timeout(15000),
       headers: { "content-type": "application/json", "api-key": key },
       body: JSON.stringify({
-        sender: { email: sender, name: "RE IMAGE Business Solutions" },
+        sender: { email: sender, name: "Reimage Business Solutions" },
         to: [{ email: job.recipient }],
         subject: job.subject,
         textContent: job.body,

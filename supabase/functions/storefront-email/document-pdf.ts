@@ -37,7 +37,7 @@ export async function pdfAttachment(name:string,html:string){
  const doc={pageSize:"LETTER",pageMargins:[44,80,44,46],defaultStyle:{font:"Roboto",fontSize:10,lineHeight:1.16,color:ink},
    info:{title:name,author:"REIMAGE BUSINESS SOLUTIONS LLC"},
    header:()=>({margin:[44,23,44,0],stack:[{columns:[{image:logo,fit:[34,34],width:46},{text:"REIMAGE BUSINESS SOLUTIONS LLC",bold:true,fontSize:10,color:ink,margin:[0,10,0,0]}]},{canvas:[{type:"line",x1:0,y1:7,x2:524,y2:7,lineWidth:1.5,lineColor:ink}]}]}),
-   footer:(page:number,total:number)=>({margin:[44,12,44,0],columns:[{text:"RE IMAGE Business Solutions",fontSize:8,color:"#527084"},{text:page+" / "+total,fontSize:8,color:"#527084",alignment:"right"}]}),
+   footer:(page:number,total:number)=>({margin:[44,12,44,0],columns:[{text:"Reimage Business Solutions",fontSize:8,color:"#527084"},{text:page+" / "+total,fontSize:8,color:"#527084",alignment:"right"}]}),
    content:elements(main).filter(n=>n.name!=="header").map(block)};
  return {name:name+".pdf",content:await pdfMake.createPdf(doc).getBase64()};
 }

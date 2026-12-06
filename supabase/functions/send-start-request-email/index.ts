@@ -44,7 +44,7 @@ function fullName(record: StartRequestRecord): string {
 
 function plainLeadSummary(record: StartRequestRecord): string {
   return [
-    "New RE IMAGE request",
+    "New Reimage request",
     "",
     `Name: ${fullName(record)}`,
     `Email: ${record.email || "Not provided"}`,
@@ -66,11 +66,11 @@ function customerHtml(record: StartRequestRecord): string {
     <div style="font-family:Arial,sans-serif;line-height:1.6;color:#10202d">
       <h2 style="margin:0 0 14px;color:#0c1f2e">We received your request</h2>
       <p>Hi ${name},</p>
-      <p>Thanks for reaching out to <strong>RE IMAGE Business Solutions</strong>. We received your request for <strong>${service}</strong>.</p>
-      <p>Someone from RE IMAGE will review the details and follow up with the next best step.</p>
+      <p>Thanks for reaching out to <strong>Reimage Business Solutions</strong>. We received your request for <strong>${service}</strong>.</p>
+      <p>Someone from Reimage will review the details and follow up with the next best step.</p>
       <p style="margin-top:22px">You can also use the client portal to keep communication organized:</p>
-      <p><a href="https://login.reimagebs.com" style="color:#1a7a8a;font-weight:700">Open the RE IMAGE client portal</a></p>
-      <p style="margin-top:28px">Best,<br>RE IMAGE Business Solutions</p>
+      <p><a href="https://login.reimagebs.com" style="color:#1a7a8a;font-weight:700">Open the Reimage client portal</a></p>
+      <p style="margin-top:28px">Best,<br>Reimage Business Solutions</p>
     </div>
   `.trim();
 }
@@ -80,7 +80,7 @@ function adminHtml(record: StartRequestRecord): string {
 
   return `
     <div style="font-family:Arial,sans-serif;line-height:1.6;color:#10202d">
-      <h2 style="margin:0 0 14px;color:#0c1f2e">New RE IMAGE request</h2>
+      <h2 style="margin:0 0 14px;color:#0c1f2e">New Reimage request</h2>
       <p><strong>Name:</strong> ${escapeHtml(fullName(record))}</p>
       <p><strong>Email:</strong> ${escapeHtml(record.email || "Not provided")}</p>
       <p><strong>Phone:</strong> ${escapeHtml(record.phone || "Not provided")}</p>
@@ -176,7 +176,7 @@ Deno.serve(async (request) => {
     });
   }
 
-  const from = Deno.env.get("RESEND_FROM_EMAIL");
+  const from = Deno.env.get("RESEND_FROM_EMAIL")?.replace(/\bRE\s+IMAGE\b/gi, "Reimage");
   if (!from) {
     console.error("Missing RESEND_FROM_EMAIL. Set this to an address on your verified Resend domain.");
     return new Response(JSON.stringify({ error: "Missing RESEND_FROM_EMAIL" }), {
@@ -203,9 +203,9 @@ Deno.serve(async (request) => {
         apiKey,
         from,
         to: customerEmail,
-        subject: "We received your RE IMAGE request",
+        subject: "We received your Reimage request",
         html: customerHtml(record),
-        text: `Hi ${fullName(record)},\n\nThanks for reaching out to RE IMAGE Business Solutions. We received your request for ${record.service_choice || "your request"}.\n\nSomeone from RE IMAGE will review the details and follow up with the next best step.\n\nClient portal: https://login.reimagebs.com\n\nBest,\nRE IMAGE Business Solutions`
+        text: `Hi ${fullName(record)},\n\nThanks for reaching out to Reimage Business Solutions. We received your request for ${record.service_choice || "your request"}.\n\nSomeone from Reimage will review the details and follow up with the next best step.\n\nClient portal: https://login.reimagebs.com\n\nBest,\nRE IMAGE Business Solutions`
       });
     } catch (error) {
       errors.customer = error instanceof Error ? error.message : String(error);
@@ -218,7 +218,7 @@ Deno.serve(async (request) => {
       apiKey,
       from,
       to: adminEmail,
-      subject: `New RE IMAGE request: ${record.service_choice || "General Question"}`,
+      subject: `New Reimage request: ${record.service_choice || "General Question"}`,
       html: adminHtml(record),
       text: plainLeadSummary(record),
       replyTo: customerEmail || undefined

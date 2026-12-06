@@ -24,7 +24,7 @@ export async function sendInvoices(db:SupabaseClient,key:string,sender:string){
      files.push(await pdfAttachment("Website Service Agreement",agreement.data.html));
      const signIn=await db.auth.admin.generateLink({type:"magiclink",email:order.email});
      if(signIn.error)throw signIn.error;
-     mail=letter("Welcome to RE IMAGE · "+order.title,[
+     mail=letter("Welcome to Reimage · "+order.title,[
        "Hello "+order.buyer_name.split(" ")[0]+", we received "+money(row.push_amount_cents??order.amount_paid)+" for "+(order.business_name||order.title)+". Your paid invoice and agreement are attached. The invoice itemizes applicable tax.",
        full?"Your setup is paid in full. Maintenance starts 30 days after your domain goes live.":"Your remaining setup balance is "+money(p.balance_cents)+" before applicable tax. "+(split?"The next "+money(mid)+" is due when we send your first public pages demo. The final "+money(p.balance_cents-mid)+" is due after final approval.":"The final 60% is due after you approve the completed build.")+" Maintenance starts one calendar month after your final payment clears.",
        "Use the secure button below to sign in and open this project. If the link has expired, visit login.reimagebs.com and request another link with "+order.email+". My projects tracks reviews and payments, Messages reaches our team, and Billing & documents keeps your paperwork.",
@@ -37,7 +37,7 @@ export async function sendInvoices(db:SupabaseClient,key:string,sender:string){
      mail=letter(order.title+" · "+row.title,["Your payment has been received. Your attached invoice shows the payment, applicable tax, and remaining setup balance.",
        ...(final?["Your setup balance is $0.00. Domain connection is next."+(p.first_monthly_charge_at?" Your first maintenance billing date is "+day(p.first_monthly_charge_at)+".":"")]:row.title==="Second payment invoice"?["Your final setup installment is "+money(p.balance_cents-mid)+" before tax and is due after final approval."]:[])],row.order_id,"View project and invoice");
    }
-   const res=await fetch("https://api.brevo.com/v3/smtp/email",{method:"POST",headers:{"api-key":key,"content-type":"application/json"},body:JSON.stringify({sender:{name:"RE IMAGE Business Solutions",email:sender},to:[{email:order.email}],...mail,attachment:files,headers:{idempotencyKey:row.delivery_id||row.id}})});
+   const res=await fetch("https://api.brevo.com/v3/smtp/email",{method:"POST",headers:{"api-key":key,"content-type":"application/json"},body:JSON.stringify({sender:{name:"Reimage Business Solutions",email:sender},to:[{email:order.email}],...mail,attachment:files,headers:{idempotencyKey:row.delivery_id||row.id}})});
    const result=await res.json().catch(()=>({}));
    if(!res.ok && !(result.code==="duplicate_parameter" && /idempotency/i.test(result.message||"")))throw new Error("Invoice email pending");
    const saved=await db.from("system_documents").update({sent_at:new Date().toISOString()}).eq("id",row.id);

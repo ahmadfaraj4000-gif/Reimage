@@ -1,4 +1,4 @@
--- Hartford Marketplace by RE IMAGE
+-- Hartford Marketplace by Reimage
 -- Run after the existing salesman_portal.sql so public.is_admin() is available.
 
 create extension if not exists pgcrypto;
@@ -97,7 +97,7 @@ create table if not exists public.marketplace_feature_slots (
   category_id uuid not null references public.marketplace_categories(id) on delete cascade,
   business_id uuid not null references public.marketplace_businesses(id) on delete cascade,
   placement_type text not null default 'editorial' check (placement_type in ('editorial', 'sponsored')),
-  public_label text not null default 'RE IMAGE Pick',
+  public_label text not null default 'Reimage Pick',
   status text not null default 'scheduled' check (status in ('draft', 'scheduled', 'active', 'expired', 'cancelled')),
   starts_at timestamptz not null,
   ends_at timestamptz not null,
@@ -274,7 +274,7 @@ begin
     starts_at, ends_at, invoice_reference, internal_notes, created_by
   ) values (
     feature_category_id, feature_business_id, feature_placement_type,
-    case when feature_placement_type = 'sponsored' then 'Sponsored' else 'RE IMAGE Pick' end,
+    case when feature_placement_type = 'sponsored' then 'Sponsored' else 'Reimage Pick' end,
     'scheduled', feature_starts_at, feature_ends_at,
     feature_invoice_reference, feature_internal_notes, auth.uid()
   ) returning * into created_slot;
