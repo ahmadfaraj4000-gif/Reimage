@@ -24,3 +24,7 @@ verify_jwt = false
 [functions.start-request-push]
 # The database scheduler authenticates with the private worker credential.
 verify_jwt = false
+
+[functions.project-document]
+# Verify the customer's access token in the handler and query with their RLS permissions.
+verify_jwt = false
