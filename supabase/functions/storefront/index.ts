@@ -85,7 +85,7 @@ async function webhook(event:Stripe.Event) {
       if(!project || !inv.id)throw new Error("Missing invoiced project");
       const owner=Array.isArray(project.store_orders)?project.store_orders[0]:project.store_orders;
       if(owner.stripe_customer!==inv.customer)throw new Error("Invoice customer mismatch");
-      await recordInvoice(db,project.order_id,"Monthly maintenance",inv.id,inv.amount_paid,inv.subtotal,inv.status_transitions.paid_at||event.created);
+      await recordInvoice(db,project.order_id,"Monthly maintenance",inv.id,inv.amount_paid,inv.subtotal,inv.status_transitions.paid_at||event.created,inv.lines.data.find(line=>line.parent?.type==="subscription_item_details")?.period.end||inv.period_end);
     }
     return;
   }
@@ -126,7 +126,7 @@ async function webhook(event:Stripe.Event) {
     session.amount_subtotal!==(meta.setup_plan==="full"?setupTotal:Math.round(setupTotal!*.4))))throw new Error("Discounted deposit mismatch");
   if(meta.setup_plan==="full" && (session.amount_subtotal!==setupTotal || !monthlyAutopay || authorized))throw new Error("Full setup payment mismatch");
   const receipt=(branded || meta.authorization_version==="checkout-v1") && accepted?{version:meta.authorization_version,offer:sku,
-    ...(isSystem(sku) && meta.system_terms==="split-v4"?{email_sequence:"milestones-v1"}:{}),system_terms:meta.system_terms||null,setup_plan:meta.setup_plan||"40-60",...(meta.discount_code?{discount_code:meta.discount_code,setup_cents:setupTotal,list_setup_cents:Number(meta.list_setup_cents)}:{}),...(monthlyAutopay?{monthly_autopay:true,monthly_price:meta.monthly_price}:{}),admin_balance_charge:authorized,accepted_at:new Date(event.created*1000).toISOString()}:null;
+    ...(isSystem(sku) && meta.system_terms==="split-v4"?{email_sequence:"milestones-v1"}:{}),system_terms:meta.system_terms||null,setup_plan:meta.setup_plan||"40-60",...(meta.discount_code?{discount_code:meta.discount_code,setup_cents:setupTotal,list_setup_cents:Number(meta.list_setup_cents)}:{}),...(monthlyAutopay?{monthly_autopay:true,monthly_price:meta.monthly_price,monthly_cents:offer.monthly}:{}),admin_balance_charge:authorized,accepted_at:new Date(event.created*1000).toISOString()}:null;
   checked(await db.from("store_orders").upsert({
     checkout_authorization:receipt,
     checkout_id:session.id,subscription_id:session.subscription || null,stripe_customer:session.customer || null,
