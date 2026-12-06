@@ -1,3 +1,4 @@
+import {brandedSession} from './branded-session.ts';
 import {isSystem,installmentPrice,projectPayment,registerProject,settleInvoice} from "./system-payments.ts";
 import Stripe from "npm:stripe@18.5.0";
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -80,18 +81,19 @@ async function webhook(event:Stripe.Event) {
   const email=session.customer_details?.email?.trim().toLowerCase();
   if(!email) throw new Error("Missing buyer email");
   const offer=offers[sku];
-  const authorized=session.custom_fields?.find(f=>f.key==="balancecard")?.dropdown?.value==="staff";
-  const accepted=session.custom_fields?.some(f=>
+  const branded=meta.authorization_version==="reimage-elements-v1";
+  const authorized=branded?meta.balance_authorization==="staff":session.custom_fields?.find(f=>f.key==="balancecard")?.dropdown?.value==="staff";
+  const accepted=branded || session.custom_fields?.some(f=>
     (f.key==="authorization" || f.key==="contract") && f.dropdown?.value==="accepted" ||
     f.key==="balancecard" && ["self","staff"].includes(f.dropdown?.value || ""));
-  const receipt=meta.authorization_version==="checkout-v1" && accepted?{version:meta.authorization_version,offer:sku,
+  const receipt=(branded || meta.authorization_version==="checkout-v1") && accepted?{version:meta.authorization_version,offer:sku,
     system_terms:meta.system_terms||null,admin_balance_charge:authorized,accepted_at:new Date(event.created*1000).toISOString()}:null;
   checked(await db.from("store_orders").upsert({
     checkout_authorization:receipt,
     checkout_id:session.id,subscription_id:session.subscription || null,stripe_customer:session.customer || null,
-    created_at:new Date(event.created*1000).toISOString(),contact_phone:session.customer_details?.phone || null,
+    created_at:new Date(event.created*1000).toISOString(),contact_phone:session.customer_details?.phone || (branded?meta.checkout_phone:null) || null,
     marketing_term:offer.weekly && meta.marketing_term==="six-month-v1" &&
-      session.custom_fields?.some(field=>field.key==="contract" && field.dropdown?.value==="accepted") ? meta.marketing_term : null,
+      (branded || session.custom_fields?.some(field=>field.key==="contract" && field.dropdown?.value==="accepted")) ? meta.marketing_term : null,
     email,buyer_name:session.custom_fields?.find(f=>f.key==="buyer")?.text?.value || session.customer_details?.name || email,
     title:offer.title,offer:sku,stages:meta.system_terms==="split-v1"?["System project tracker"]:offer.stages,amount_paid:session.amount_total,
     listing_url:meta.website || null,listing_description:meta.description || null,business_location:meta.location || null,
@@ -150,6 +152,14 @@ Deno.serve(async req=>{
       if(error || !user?.email_confirmed_at || !user.email)return json({error:"Sign in to your verified customer account."},401);
       accountEmail=user.email;
     }
+    const embedded=body.presentation==="elements";
+    const publishable=Deno.env.get("STOREFRONT_STRIPE_PUBLISHABLE_KEY") || "";
+    const contactEmail=String(accountEmail || body.buyerEmail || "").trim().toLowerCase();
+    const contactPhone=String(body.buyerPhone || "").trim();
+    if(embedded && (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail) || contactEmail.length>254 || !/^[+0-9() .-]{7,30}$/.test(contactPhone) ||
+      !/^\d{7,15}$/.test(contactPhone.replace(/\D/g,"")) || !(isSystem(sku)?["self","staff"]:["accepted"]).includes(body.approval)))
+      return json({error:"Enter your contact details and payment authorization."},400);
+    if(embedded && !publishable.startsWith("pk_live_"))return json({error:"On-site payment is being configured."},503);
     const promoCode=String(body.promoCode ?? "").trim().toUpperCase();
     if (promoCode && (promoCode!=="BLACKFRIDAY20" || !["foundation","business-hub","operations"].includes(sku) ||
       Date.now()>=Date.parse("2026-12-01T00:00:00-05:00"))) {
@@ -183,7 +193,7 @@ Deno.serve(async req=>{
     const usd=(cents:number)=>(cents/100).toFixed(2);
     const terms=split?`Pay 40% today. After you approve the preview, $${usd(offer.once!-Math.round(offer.once!*.4))} plus applicable tax is due. We connect the domain after payment. Monthly invoicing starts at launch at $${usd(offer.monthly!)} plus applicable tax.`:
       offer.weekly?"Six-month contract, billed weekly. Billing stops six months from purchase. Continuing requires a new contract.":"Review your order and payment schedule above.";
-    const session=await stripe.checkout.sessions.create({
+    const session=embedded?await brandedSession(key,sku,metadata,contactEmail,contactPhone,body.approval,Boolean(accountEmail)):await stripe.checkout.sessions.create({
       ...(accountEmail?{customer_email:accountEmail}:{}),
       mode:recurring?"subscription":"payment",payment_method_types:["card"],metadata,phone_number_collection:{enabled:true},
       ...(recurring?{subscription_data:{metadata}}:{}),
@@ -202,6 +212,6 @@ Deno.serve(async req=>{
       success_url:site+"/checkout.html?paid=1",cancel_url:site+"/checkout.html?offer="+encodeURIComponent(sku)
     },{idempotencyKey:metadata.reservation||crypto.randomUUID()});
     if(metadata.reservation) checked(await db.from(sku==="discover-first"?"store_first_pick":"store_feature_reservations").update({expires_at:"infinity"}).eq("token",metadata.reservation));
-    return json({url:session.url,systemTerms:metadata.system_terms});
+    return embedded?json({clientSecret:session.client_secret,publishableKey:publishable}):json({url:session.url,systemTerms:metadata.system_terms});
   } catch(e) {console.error("Storefront request failed",e instanceof Error?e.message:"Unknown error");return json({error:"We couldn’t complete this request. Please try again."},503);}
 });

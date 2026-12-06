@@ -79,7 +79,7 @@ async function loadCheckout() {
       get('total-label').textContent='Due today before tax';
       get('total').textContent=money(deposit);
       get('tax-note').hidden=false;
-      payButton.textContent='Pay deposit · '+money(deposit)+' + applicable tax';
+      payButton.textContent='Continue with '+money(deposit)+' deposit';
       return;
     }
     if (recurring) item(offer.monthly ? 'First month' : 'First week', recurring);
@@ -159,16 +159,20 @@ form.onsubmit=async event=>{
   event.preventDefault();
   const button=payButton;
   if (button.disabled || button.hidden) return;
-  button.disabled=true;get('feedback').textContent='Opening secure checkout…';
+  button.disabled=true;
   try {
-    const response=await fetch(endpoint+'/checkout',{signal:AbortSignal.timeout(30000),method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({systemTerms:"split-v1",offer:sku,...Object.fromEntries(new FormData(form))})});
-    const result=await response.json();
-    if(!response.ok) throw new Error(result.error);
-    if(['foundation','business-hub','operations'].includes(sku) && result.systemTerms!=='split-v1') throw new Error('Deposit checkout is updating. Please retry shortly.');
-    const destination=new URL(result.url);
-    if(destination.origin!=='https://checkout.stripe.com') throw new Error('Unable to open Stripe Checkout.');
-    location.assign(destination.href);
-  } catch(error){get('feedback').textContent=['TimeoutError','AbortError','TypeError'].includes(error.name) ? 'Couldn’t reach checkout. Check your connection and try again.' : error.message;button.disabled=false;}
+    const {mountPurchase}=await import('./branded-checkout.js?v=1');
+    const {offers}=JSON.parse(get('checkout-catalog').textContent);
+    const details=Object.fromEntries(new FormData(form));
+    form.hidden=true;
+    mountPurchase(get('payment-panel'),{sku,offer:offers[sku],
+      async createSession(contact){
+        const response=await fetch(endpoint+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({systemTerms:'split-v1',offer:sku,...details,...contact})});
+        const result=await response.json();if(!response.ok || !result.clientSecret)throw new Error(result.error || 'Unable to start your payment.');
+        return result;
+      },complete:()=>location.assign('/checkout.html?paid=1')});
+    get('payment-panel').scrollIntoView({block:'start'});
+  }catch(error){form.hidden=false;get('feedback').textContent=error.message;button.disabled=false;}
 };
 window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });

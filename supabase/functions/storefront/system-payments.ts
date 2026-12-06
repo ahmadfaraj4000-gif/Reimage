@@ -85,18 +85,24 @@ export async function projectPayment(req:Request, body:{project:string,action:st
   if(invoice.status==="paid"){await settleInvoice(invoice);return {paid:true};}
   if(invoice.status!=="open")throw new Error("Invoice unavailable");
   if(!o.buyer_name?.trim() || !o.email || !o.contact_phone || !o.checkout_authorization)throw new Error("Purchase contact or authorization missing");
-  if(action==="quote")return {total:invoice.amount_remaining,contact:buyer?[o.buyer_name,o.email,o.contact_phone].join(" · "):null,hosted:buyer?invoice.hosted_invoice_url:null};
+  if(action==="quote"){
+    if(!buyer)return {total:invoice.amount_remaining};
+    const payable=await stripe.invoices.retrieve(invoice.id!,{expand:["confirmation_secret"]});
+    return {total:payable.amount_remaining,contact:[o.buyer_name,o.email,o.contact_phone].join(" · "),
+      billingDetails:{name:o.buyer_name,email:o.email,phone:o.contact_phone,address:payable.customer_address},
+      clientSecret:payable.confirmation_secret?.client_secret,publishableKey:Deno.env.get("STOREFRONT_STRIPE_PUBLISHABLE_KEY")};
+  }
   if(!Number.isInteger(body.total) || body.total!==invoice.amount_remaining)throw new Error("Refresh the invoice total before paying");
   const deposit=await stripe.checkout.sessions.retrieve(o.checkout_id,{expand:["payment_intent"]});
   const intent=deposit.payment_intent as Stripe.PaymentIntent;
   if(deposit.customer!==o.stripe_customer || typeof intent?.payment_method!=="string" ||
-    (action==="charge" && deposit.custom_fields?.find(f=>f.key==="balancecard")?.dropdown?.value!=="staff"))throw new Error("Saved card unavailable");
+    (action==="charge" && (deposit.metadata?.authorization_version==="reimage-elements-v1"?deposit.metadata?.balance_authorization:deposit.custom_fields?.find(f=>f.key==="balancecard")?.dropdown?.value)!=="staff"))throw new Error("Saved card unavailable");
   try{
     invoice=await stripe.invoices.pay(invoice.id!,{payment_method:intent.payment_method,off_session:action==="charge"});
   }catch(e){
     if(!(e instanceof Stripe.errors.StripeCardError))throw e;
-    return {paid:false,hosted:buyer?invoice.hosted_invoice_url:null,message:"Card payment needs customer attention. Open the invoice in the customer account."};
+    return {paid:false,message:"Card payment needs customer attention. Use the secure card form in the customer account."};
   }
   await settleInvoice(invoice);
-  return {paid:invoice.status==="paid",hosted:buyer?invoice.hosted_invoice_url:null};
+  return {paid:invoice.status==="paid"};
 }
