@@ -1,3 +1,4 @@
+import {sendProjectUpdates} from "./projects.ts";
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { render } from './template.ts';
 const env = (name:string) => Deno.env.get(name);
@@ -7,6 +8,10 @@ Deno.serve(async req => {
   const key=env('BREVO_API_KEY'), sender=env('BREVO_SENDER_EMAIL');
   if(!key || !sender) return new Response('Sender configuration pending',{status:503});
   const db=createClient(env('SUPABASE_URL')!,env('SUPABASE_SERVICE_ROLE_KEY')!);
+  if(new URL(req.url).searchParams.has("projects")){
+    try {await sendProjectUpdates(db,key,sender);return new Response(null,{status:204});}
+    catch{return new Response("Project email pending",{status:503});}
+  }
   for(let i=0;i<10;i++){
     const {data,error}=await db.rpc('store_claim_email');
     if(error) return new Response('Queue unavailable',{status:503});

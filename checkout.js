@@ -40,7 +40,8 @@ async function loadCheckout() {
   back.href = isDiscover ? '/discover-plans.html' : isMarketing ? '/marketing.html' : isProduct ? '/products.html' : '/website-development.html';
   back.textContent = isDiscover ? '← Discover plans' : isMarketing ? '← Marketing' : isProduct ? '← Products' : '← Systems';
   get('summary').textContent = recurring ? 'Renews at '+money(recurring)+' per '+interval+(isDiscover ? '.' : ' plus applicable tax.') : 'One-time purchase.';
-  if (['foundation','business-hub','operations'].includes(sku)) get('summary').textContent = money(recurring) + '/month with featured Discover placement.';
+  const system = ['foundation','business-hub','operations'].includes(sku);
+  if (system) get('summary').textContent = 'Pay 40% to start. Review your build in your account, then pay the final 60%. At checkout, choose whether we may charge your saved card after approval. We connect your domain after final payment. Monthly billing begins at launch.';
   if (isMarketing) get('summary').textContent = `Billed weekly for six months. Buy today and billing ends ${marketingEndDate(new Date())}. Continuing requires a new contract.`;
   function item(label, cents) {
     const row = document.createElement('div');
@@ -70,6 +71,17 @@ async function loadCheckout() {
     get('items').replaceChildren();
     if (offer.once) item(recurring ? 'One-time setup' : 'One-time price', offer.once);
     if (discount) item('Setup discount (20%)', -discount);
+    if(system){
+      const deposit = Math.round((offer.once-discount)*.4);
+      item('Deposit today (40%)',deposit);
+      item('Due after preview approval (60%)',offer.once-discount-deposit);
+      item('Monthly service from launch',recurring);
+      get('total-label').textContent='Due today before tax';
+      get('total').textContent=money(deposit);
+      get('tax-note').hidden=false;
+      payButton.textContent='Pay deposit · '+money(deposit)+' + applicable tax';
+      return;
+    }
     if (recurring) item(offer.monthly ? 'First month' : 'First week', recurring);
     get('tax-note').hidden = isDiscover;
     if (estimate) item('Connecticut sales tax', estimate.tax);
@@ -149,14 +161,11 @@ form.onsubmit=async event=>{
   if (button.disabled || button.hidden) return;
   button.disabled=true;get('feedback').textContent='Opening secure checkout…';
   try {
-    if (sku === 'growth-foundation') {
-      location.assign('https://buy.stripe.com/fZu3cx0oqe3G00HaSj5Ne0K');
-      return;
-    }
     const response=await fetch(endpoint+'/checkout',{signal:AbortSignal.timeout(30000),method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({offer:sku,...Object.fromEntries(new FormData(form))})});
+      body:JSON.stringify({systemTerms:"split-v1",offer:sku,...Object.fromEntries(new FormData(form))})});
     const result=await response.json();
     if(!response.ok) throw new Error(result.error);
+    if(['foundation','business-hub','operations'].includes(sku) && result.systemTerms!=='split-v1') throw new Error('Deposit checkout is updating. Please retry shortly.');
     const destination=new URL(result.url);
     if(destination.origin!=='https://checkout.stripe.com') throw new Error('Unable to open Stripe Checkout.');
     location.assign(destination.href);

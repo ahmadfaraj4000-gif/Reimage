@@ -1,3 +1,4 @@
+import {isSystem,installment,projectPayment,registerProject,settleInvoice} from "./system-payments.ts";
 import Stripe from "npm:stripe@18.5.0";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { offers } from "./catalog.ts";
@@ -34,7 +35,7 @@ async function deliver(order: any, kind:"push"|"email") {
   const table = db.from("store_deliveries");
   if(!checked(await db.rpc("store_claim_delivery",{order_key:order.id,channel:kind}))) {
     const delivery = checked(await table.select("sent_at").eq("order_id",order.id).eq("kind",kind).single());
-    if(!delivery.sent_at) throw new Error("Delivery pending");
+    if(!delivery?.sent_at) throw new Error("Delivery pending");
     return;
   }
   try {
@@ -55,6 +56,7 @@ async function deliver(order: any, kind:"push"|"email") {
 
 async function webhook(event:Stripe.Event) {
   if(!event.livemode) return;
+  if(event.type==="invoice.paid" && event.data.object.metadata?.purpose==="setup-balance"){await settleInvoice(event.data.object);return;}
   if(event.type.startsWith("customer.subscription.")) {
     const sub = event.data.object as Stripe.Subscription;
     if(sub.metadata?.source!=="reimage-storefront") return;
@@ -78,17 +80,24 @@ async function webhook(event:Stripe.Event) {
   const email=session.customer_details?.email?.trim().toLowerCase();
   if(!email) throw new Error("Missing buyer email");
   const offer=offers[sku];
+  const authorized=session.custom_fields?.find(f=>f.key==="balancecard")?.dropdown?.value==="staff";
+  const accepted=session.custom_fields?.find(f=>f.key==="authorization")?.dropdown?.value==="accepted";
+  const receipt=meta.authorization_version==="checkout-v1" && accepted?{version:meta.authorization_version,offer:sku,
+    system_terms:meta.system_terms||null,admin_balance_charge:authorized,accepted_at:new Date(event.created*1000).toISOString()}:null;
   checked(await db.from("store_orders").upsert({
+    checkout_authorization:receipt,
     checkout_id:session.id,subscription_id:session.subscription || null,stripe_customer:session.customer || null,
     created_at:new Date(event.created*1000).toISOString(),contact_phone:session.customer_details?.phone || null,
     marketing_term:offer.weekly && meta.marketing_term==="six-month-v1" &&
       session.custom_fields?.some(field=>field.key==="contract" && field.dropdown?.value==="accepted") ? meta.marketing_term : null,
     email,buyer_name:session.custom_fields?.find(f=>f.key==="buyer")?.text?.value || session.customer_details?.name || email,
-    title:offer.title,offer:sku,stages:offer.stages,amount_paid:session.amount_total,
+    title:offer.title,offer:sku,stages:meta.system_terms==="split-v1"?["System project tracker"]:offer.stages,amount_paid:session.amount_total,
     listing_url:meta.website || null,listing_description:meta.description || null,business_location:meta.location || null,
     business_name:meta.business || null,category_id:meta.category || null,shipping:session.collected_information?.shipping_details || null
   },{onConflict:"checkout_id",ignoreDuplicates:true}));
   const order=checked(await db.from("store_orders").select("id,email,buyer_name,title,contract_ends_at").eq("checkout_id",session.id).single());
+  if(!order)throw new Error("Order not found");
+  if(isSystem(sku) && meta.system_terms==="split-v1") await registerProject(order.id,sku,authorized);
   if(order.contract_ends_at && typeof session.subscription==="string"){
     await new Stripe(env("STOREFRONT_STRIPE_KEY")).subscriptions.update(session.subscription,{
       cancel_at:Math.floor(Date.parse(order.contract_ends_at)/1000)
@@ -115,7 +124,7 @@ Deno.serve(async req=>{
       const categories=checked(await db.rpc("store_available_categories"));
       const allCategories=checked(await db.from("marketplace_categories").select("id,name").eq("is_active",true).order("name"));
       const first=checked(await db.from("store_first_pick").select("singleton").gt("expires_at",new Date().toISOString()).limit(1));
-      return json({offers,estimates,categories,allCategories,firstAvailable:first.length===0});
+      return json({offers,estimates,categories,allCategories,firstAvailable:first?.length===0});
     }
     if(req.method!=="POST") return json({error:"Method not allowed"},405);
     const body=await req.json();
@@ -126,6 +135,7 @@ Deno.serve(async req=>{
       }
       return json({ok:true});
     }
+    if(url.pathname.endsWith("/project-payment")) return json(await projectPayment(req,body));
     if(!url.pathname.endsWith("/checkout")) return json({error:"Unknown action"},404);
     const sku=String(body.offer);
     if(!Object.hasOwn(offers,sku)) return json({error:"Choose an available offer."},400);
@@ -136,7 +146,7 @@ Deno.serve(async req=>{
       Date.now()>=Date.parse("2026-12-01T00:00:00-05:00"))) {
       return json({error:"This promo code is invalid or expired for this offer."},400);
     }
-    const metadata:Record<string,string>={source:"reimage-storefront",offer:sku};
+    const metadata:Record<string,string>={source:"reimage-storefront",offer:sku,authorization_version:"checkout-v1"};
     if (offer.weekly) metadata.marketing_term = "six-month-v1";
     if(sku.startsWith("discover")) {
       if(!/^[\da-f-]{36}$/i.test(body.category||"") || !String(body.business||"").trim() || String(body.business).length>160) return json({error:"Choose a category and enter your business name."},400);
@@ -156,22 +166,34 @@ Deno.serve(async req=>{
       const category=checked(await db.from("marketplace_categories").select("id").eq("id",metadata.category).eq("is_active",true).maybeSingle());
       if(!category)return json({error:"Choose an active category."},400);
     }
-    const recurring=Boolean(offer.monthly||offer.weekly);
-    const session=await new Stripe(key).checkout.sessions.create({
-      mode:recurring?"subscription":"payment",payment_method_types:["card"],metadata,
+    const split=isSystem(sku);
+    if(split && body.systemTerms!=="split-v1") return json({error:"Please refresh the Systems checkout or contact RE IMAGE."},409);
+    if(split)metadata.system_terms="split-v1";
+    const stripe=new Stripe(key);
+    const recurring=!split && Boolean(offer.monthly||offer.weekly);
+    const usd=(cents:number)=>(cents/100).toFixed(2);
+    const terms=split?`Pay 40% today. After you approve the preview, $${usd(offer.once!-Math.round(offer.once!*.4))} plus applicable tax is due. We connect the domain after payment. Monthly invoicing starts at launch at $${usd(offer.monthly!)} plus applicable tax.`:
+      offer.weekly?"Six-month contract, billed weekly. Billing stops six months from purchase. Continuing requires a new contract.":"Review your order and payment schedule above.";
+    const session=await stripe.checkout.sessions.create({
+      mode:recurring?"subscription":"payment",payment_method_types:["card"],metadata,phone_number_collection:{enabled:true},
       ...(recurring?{subscription_data:{metadata}}:{}),
       ...(promoCode ? {discounts:[{promotion_code:"promo_1UgrWUPKw66Pd4QD4PoySsyS"}]} : {}),
-      line_items:prices[sku as keyof typeof prices].map(price=>({price,quantity:1})),
+      ...(split?{customer_creation:"always",payment_intent_data:{setup_future_usage:"off_session"}}:{}),
+      line_items:split?[await installment(stripe,sku,Math.round(offer.once!*.4),"40% setup deposit")]:prices[sku as keyof typeof prices].map(price=>({price,quantity:1})),
       ...(offer.ship?{shipping_address_collection:{allowed_countries:["US"]}}:{}),
       automatic_tax:{enabled:!sku.startsWith("discover")},billing_address_collection:"required",
       custom_fields:[{key:"buyer",label:{type:"custom",custom:"Your full name"},type:"text",optional:false},
+        {key:"authorization",label:{type:"custom",custom:"Purchase authorization"},type:"dropdown",optional:false,
+         dropdown:{options:[{label:split?"I agree to the setup split and monthly service from launch":recurring?"I authorize the displayed recurring payments":"I authorize this one-time purchase",value:"accepted"}]}},
+        ...(split?[{key:"balancecard",label:{type:"custom" as const,custom:"Who may pay the approved final 60% plus tax?"},type:"dropdown" as const,optional:false,
+          dropdown:{options:[{label:"I will pay from my account",value:"self"},{label:"I authorize RE IMAGE to charge my saved deposit card after my approval",value:"staff"}]}}]:[]),
         ...(offer.weekly ? [{key:"contract",label:{type:"custom" as const,custom:"Six-month marketing contract"},type:"dropdown" as const,
           dropdown:{options:[{label:"I agree to the six-month term",value:"accepted"}]},optional:false}] : [])],
-      ...(offer.weekly ? {custom_text:{submit:{message:"Six-month contract, billed weekly. Billing stops six months from purchase. Continuing requires a new contract."}}} : {}),
+      custom_text:{submit:{message:terms+" By authorizing this purchase you accept the [RE IMAGE billing terms](https://reimagebs.com/terms.html)."}},
       expires_at:Math.floor(Date.now()/1000)+1860,
       success_url:site+"/checkout.html?paid=1",cancel_url:site+"/checkout.html?offer="+encodeURIComponent(sku)
     },{idempotencyKey:metadata.reservation||crypto.randomUUID()});
     if(metadata.reservation) checked(await db.from(sku==="discover-first"?"store_first_pick":"store_feature_reservations").update({expires_at:"infinity"}).eq("token",metadata.reservation));
-    return json({url:session.url});
+    return json({url:session.url,systemTerms:metadata.system_terms});
   } catch(e) {console.error("Storefront request failed",e instanceof Error?e.message:"Unknown error");return json({error:"We couldn’t complete this request. Please try again."},503);}
 });
