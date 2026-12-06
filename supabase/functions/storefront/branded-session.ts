@@ -9,11 +9,10 @@ export async function brandedSession(key:string, sku:string, metadata:Record<str
   metadata.authorization_version="reimage-elements-v1";
   metadata.balance_authorization=split?approval:"self";
   metadata.checkout_phone=buyerPhone;
-  if(split)metadata.system_terms="split-v1";
   return await client.checkout.sessions.create({
     ui_mode:"elements",mode:recurring?"subscription":"payment",allowed_payment_method_types:["card"],
     customer_email:email,metadata,billing_address_collection:"required",automatic_tax:{enabled:!sku.startsWith("discover")},
-    ...(split?{customer_creation:"always",payment_intent_data:{setup_future_usage:approval==="staff"?"off_session":"on_session"}}:{}),
+    ...(split?{customer_creation:"always",payment_intent_data:{setup_future_usage:"off_session"}}:{}),
     ...(recurring?{subscription_data:{metadata:{source:metadata.source,offer:sku,...(metadata.reservation?{reservation:metadata.reservation}:{})}}}:{}),
     line_items:split?[{price:installmentPrice(sku,"deposit"),quantity:1}]:prices[sku as keyof typeof prices].map(price=>({price,quantity:1})),
     ...(offer.ship?{shipping_address_collection:{allowed_countries:["US"]}}:{}),

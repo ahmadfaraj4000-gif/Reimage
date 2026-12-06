@@ -86,8 +86,12 @@ async function webhook(event:Stripe.Event) {
   const accepted=branded || session.custom_fields?.some(f=>
     (f.key==="authorization" || f.key==="contract") && f.dropdown?.value==="accepted" ||
     f.key==="balancecard" && ["self","staff"].includes(f.dropdown?.value || ""));
+  const splitTerms=["split-v1","split-v2"].includes(meta.system_terms);
+  const monthlyAutopay=isSystem(sku) && meta.system_terms==="split-v2" && (branded?meta.monthly_autopay==="accepted":
+    session.custom_fields?.some(field=>field.key==="monthlyautopay" && field.dropdown?.value==="accepted"));
+  if(meta.system_terms==="split-v2" && !monthlyAutopay)throw new Error("Monthly authorization missing");
   const receipt=(branded || meta.authorization_version==="checkout-v1") && accepted?{version:meta.authorization_version,offer:sku,
-    system_terms:meta.system_terms||null,admin_balance_charge:authorized,accepted_at:new Date(event.created*1000).toISOString()}:null;
+    system_terms:meta.system_terms||null,...(monthlyAutopay?{monthly_autopay:true,monthly_price:meta.monthly_price}:{}),admin_balance_charge:authorized,accepted_at:new Date(event.created*1000).toISOString()}:null;
   checked(await db.from("store_orders").upsert({
     checkout_authorization:receipt,
     checkout_id:session.id,subscription_id:session.subscription || null,stripe_customer:session.customer || null,
@@ -95,13 +99,13 @@ async function webhook(event:Stripe.Event) {
     marketing_term:offer.weekly && meta.marketing_term==="six-month-v1" &&
       (branded || session.custom_fields?.some(field=>field.key==="contract" && field.dropdown?.value==="accepted")) ? meta.marketing_term : null,
     email,buyer_name:session.custom_fields?.find(f=>f.key==="buyer")?.text?.value || session.customer_details?.name || email,
-    title:offer.title,offer:sku,stages:meta.system_terms==="split-v1"?["System project tracker"]:offer.stages,amount_paid:session.amount_total,
+    title:offer.title,offer:sku,stages:splitTerms?["System project tracker"]:offer.stages,amount_paid:session.amount_total,
     listing_url:meta.website || null,listing_description:meta.description || null,business_location:meta.location || null,
     business_name:meta.business || null,category_id:meta.category || null,shipping:session.collected_information?.shipping_details || null
   },{onConflict:"checkout_id",ignoreDuplicates:true}));
   const order=checked(await db.from("store_orders").select("id,email,buyer_name,title,contract_ends_at").eq("checkout_id",session.id).single());
   if(!order)throw new Error("Order not found");
-  if(isSystem(sku) && meta.system_terms==="split-v1") await registerProject(order.id,sku,authorized);
+  if(isSystem(sku) && splitTerms) await registerProject(order.id,sku,authorized);
   if(order.contract_ends_at && typeof session.subscription==="string"){
     await new Stripe(env("STOREFRONT_STRIPE_KEY")).subscriptions.update(session.subscription,{
       cancel_at:Math.floor(Date.parse(order.contract_ends_at)/1000)
@@ -186,12 +190,16 @@ Deno.serve(async req=>{
       if(!category)return json({error:"Choose an active category."},400);
     }
     const split=isSystem(sku);
-    if(split && body.systemTerms!=="split-v1") return json({error:"Please refresh the Systems checkout or contact RE IMAGE."},409);
-    if(split)metadata.system_terms="split-v1";
+    if(split && (body.systemTerms!=="split-v2" || (embedded && body.monthlyAutopay!==true))) return json({error:"Please refresh the Systems checkout or contact RE IMAGE."},409);
+    if(split){
+      metadata.system_terms="split-v2";
+      metadata.monthly_price=prices[sku as keyof typeof prices][1];
+      if(embedded)metadata.monthly_autopay="accepted";
+    }
     const stripe=new Stripe(key);
     const recurring=!split && Boolean(offer.monthly||offer.weekly);
     const usd=(cents:number)=>(cents/100).toFixed(2);
-    const terms=split?`Pay 40% today. After you approve the preview, $${usd(offer.once!-Math.round(offer.once!*.4))} plus applicable tax is due. We connect the domain after payment. Monthly invoicing starts at launch at $${usd(offer.monthly!)} plus applicable tax.`:
+    const terms=split?`Pay 40% today. After you approve the preview, $${usd(offer.once!-Math.round(offer.once!*.4))} plus applicable tax is due. We connect the domain after payment. One calendar month after the final balance clears, automatic monthly charges begin on your deposit card at $${usd(offer.monthly!)} plus applicable tax.`:
       offer.weekly?"Six-month contract, billed weekly. Billing stops six months from purchase. Continuing requires a new contract.":"Review your order and payment schedule above.";
     const session=embedded?await brandedSession(key,sku,metadata,contactEmail,contactPhone,body.approval,Boolean(accountEmail)):await stripe.checkout.sessions.create({
       ...(accountEmail?{customer_email:accountEmail}:{}),
@@ -202,7 +210,8 @@ Deno.serve(async req=>{
       line_items:split?[{price:installmentPrice(sku,"deposit"),quantity:1}]:prices[sku as keyof typeof prices].map(price=>({price,quantity:1})),
       ...(offer.ship?{shipping_address_collection:{allowed_countries:["US"]}}:{}),
       automatic_tax:{enabled:!sku.startsWith("discover")},billing_address_collection:"required",
-      custom_fields:split?[{key:"balancecard",label:{type:"custom",custom:"Final balance payment authorization"},type:"dropdown",optional:false,
+      custom_fields:split?[{key:"monthlyautopay",label:{type:"custom",custom:"Monthly service authorization"},type:"dropdown",optional:false,
+        dropdown:{options:[{label:"I authorize the automatic monthly card charges described below",value:"accepted"}]}},{key:"balancecard",label:{type:"custom",custom:"Final balance payment authorization"},type:"dropdown",optional:false,
         dropdown:{options:[{label:"I accept the terms and will pay the final balance myself",value:"self"},
           {label:"I accept the terms and authorize RE IMAGE to charge my saved card after approval",value:"staff"}]}}]:
         [{key:offer.weekly?"contract":"authorization",label:{type:"custom",custom:offer.weekly?"Six-month marketing contract":"Purchase authorization"},type:"dropdown",optional:false,

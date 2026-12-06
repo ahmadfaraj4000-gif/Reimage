@@ -79,7 +79,7 @@ async function loadCheckout() {
       const deposit = Math.round((offer.once-discount)*.4);
 
       item('Due after preview approval (60%)',offer.once-discount-deposit);
-      item('Monthly service from launch',recurring);
+      item('Monthly service starting one calendar month after final payment',recurring);
       get('total-label').textContent='40% deposit today';
       get('total').textContent=money(deposit);
       get('tax-note').hidden=false;
@@ -174,7 +174,7 @@ form.onsubmit=async event=>{
       back:()=>{get('payment-panel').replaceChildren();get('summary').hidden=false;form.hidden=false;button.disabled=false;button.focus();showSteps(get('checkout-steps'),sku.startsWith('discover')?1:0,sku.startsWith('discover'));},
       async createSession(contact){
         const response=await fetch(endpoint+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({systemTerms:'split-v1',offer:sku,...details,...contact})});
+          body:JSON.stringify({systemTerms:'split-v2',offer:sku,...details,...contact})});
         const result=await response.json();if(!response.ok || !result.clientSecret)throw new Error(result.error || 'Unable to start your payment.');
         return result;
       },complete:()=>location.assign('/checkout.html?paid=1')});

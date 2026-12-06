@@ -1,3 +1,4 @@
+import { Temporal } from "npm:@js-temporal/polyfill@0.5.1";
 import Stripe from "npm:stripe@18.5.0";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import prices from "./prices.json" with {type:"json"};
@@ -20,10 +21,33 @@ export async function registerProject(orderId:string, sku:string, authorized:boo
 
 export async function settleInvoice(invoice:Stripe.Invoice){
   if(invoice.status!=="paid" || !invoice.metadata?.system_project)return;
-  const p=value(await db.from("system_projects").select("*,store_orders!inner(stripe_customer)").eq("id",invoice.metadata.system_project).single());
+  const p=value(await db.from("system_projects").select("*,store_orders!inner(*)").eq("id",invoice.metadata.system_project).single());
   if(p.demo || p.invoice_id!==invoice.id || invoice.customer!==p.store_orders.stripe_customer || invoice.subtotal!==p.balance_cents ||
      invoice.currency!=="usd" || invoice.amount_remaining!==0)throw new Error("Invoice requires reconciliation");
-  value(await db.from("system_projects").update({step:6,paid_at:new Date().toISOString()}).eq("id",p.id).eq("step",5));
+  const paidAt=invoice.status_transitions.paid_at;
+  if(!paidAt)throw new Error("Paid invoice timestamp missing");
+  const order=p.store_orders;
+  if(order.checkout_authorization?.monthly_autopay===true && !order.subscription_id){
+    const stripe=new Stripe(Deno.env.get("STOREFRONT_STRIPE_KEY")!);
+    const deposit=await stripe.checkout.sessions.retrieve(order.checkout_id,{expand:["payment_intent"]});
+    const intent=deposit.payment_intent as Stripe.PaymentIntent;
+    if(deposit.customer!==order.stripe_customer || intent.setup_future_usage!=="off_session" ||
+      typeof intent.payment_method!=="string")throw new Error("Authorized deposit card unavailable");
+    const firstCharge=Temporal.Instant.fromEpochMilliseconds(paidAt*1000).toZonedDateTimeISO("America/New_York").add({months:1});
+    // A retry may arrive after Stripe's idempotency key expires or after cancellation.
+    let subscription:Stripe.Subscription|undefined;
+    for await(const sub of stripe.subscriptions.list({customer:order.stripe_customer,status:"all",limit:100})){
+      if(sub.metadata.system_project===p.id){subscription=sub;break;}
+    }
+    subscription??=await stripe.subscriptions.create({customer:order.stripe_customer,
+      items:[{price:order.checkout_authorization.monthly_price}],collection_method:"charge_automatically",
+      default_payment_method:intent.payment_method,trial_end:firstCharge.epochMilliseconds/1000,
+      automatic_tax:{enabled:true},metadata:{source:"reimage-storefront",offer:order.offer,system_project:p.id}},
+      {idempotencyKey:"system-monthly-"+p.id});
+    value(await db.from("store_orders").update({subscription_id:subscription.id,subscription_status:subscription.status})
+      .eq("id",order.id).is("subscription_id",null));
+  }
+  value(await db.from("system_projects").update({step:6,paid_at:new Date(paidAt*1000).toISOString()}).eq("id",p.id).eq("step",5));
 }
 
 export async function projectPayment(req:Request, body:{project:string,action:string,total?:number}){
@@ -40,16 +64,18 @@ export async function projectPayment(req:Request, body:{project:string,action:st
   if(!staff && !buyer)throw new Error("Project unavailable");
   if(body.action==="launch"){
     if(!staff || p.step!==6 || !p.paid_at) throw new Error("Launch unavailable");
-    const monthly=prices[o.offer as keyof typeof prices][1];
-    let subscription:Stripe.Subscription|undefined;
-    for await (const sub of stripe.subscriptions.list({customer:o.stripe_customer,status:"all",limit:100})){
-      if(sub.metadata.system_project===p.id){subscription=sub;break;}
+    if(!o.checkout_authorization?.monthly_autopay){
+      const monthly=prices[o.offer as keyof typeof prices][1];
+      let subscription:Stripe.Subscription|undefined;
+      for await (const sub of stripe.subscriptions.list({customer:o.stripe_customer,status:"all",limit:100})){
+        if(sub.metadata.system_project===p.id){subscription=sub;break;}
+      }
+      subscription??=await stripe.subscriptions.create({customer:o.stripe_customer,items:[{price:monthly}],
+        collection_method:"send_invoice",days_until_due:7,automatic_tax:{enabled:true},
+        metadata:{source:"reimage-storefront",offer:o.offer,system_project:p.id}},
+        {idempotencyKey:"system-launch-"+p.id});
+      value(await db.from("store_orders").update({subscription_id:subscription.id,subscription_status:subscription.status}).eq("id",o.id));
     }
-    subscription??=await stripe.subscriptions.create({customer:o.stripe_customer,items:[{price:monthly}],
-      collection_method:"send_invoice",days_until_due:7,automatic_tax:{enabled:true},
-      metadata:{source:"reimage-storefront",offer:o.offer,system_project:p.id}},
-      {idempotencyKey:"system-launch-"+p.id});
-    value(await db.from("store_orders").update({subscription_id:subscription.id,subscription_status:subscription.status}).eq("id",o.id));
     value(await db.from("system_projects").update({step:7,launched_at:new Date().toISOString()}).eq("id",p.id).eq("step",6));
     return {ok:true};
   }

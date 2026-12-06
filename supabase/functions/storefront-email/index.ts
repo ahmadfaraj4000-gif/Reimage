@@ -20,8 +20,9 @@ Deno.serve(async req => {
     let delivered=false, result='network';
     try {
       if (row.event==='purchase' && ['foundation','business-hub','operations'].includes(row.offer)){
-        const {data,error}=await db.from('store_orders').select('stages').eq('id',row.order_id).single();
+        const {data,error}=await db.from('store_orders').select('stages,checkout_authorization').eq('id',row.order_id).single();
         if(error)throw error;
+        row.monthlyAutopay=data?.checkout_authorization?.monthly_autopay===true;
         row.split=data?.stages?.[0]==='System project tracker';
       }
       if (row.offer==='growth-foundation' || row.offer==='full-scale') {
