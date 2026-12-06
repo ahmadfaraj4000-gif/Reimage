@@ -1,3 +1,4 @@
+import {recordInvoice} from "./system-invoices.ts";
 import { Temporal } from "npm:@js-temporal/polyfill@0.5.1";
 import Stripe from "npm:stripe@18.5.0";
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -42,7 +43,8 @@ export async function settleInvoice(invoice:Stripe.Invoice){
   if(p.demo || expectedInvoice!==invoice.id || invoice.customer!==p.store_orders.stripe_customer || invoice.subtotal!==installment(p,midpoint) ||
      invoice.currency!=="usd" || invoice.amount_remaining!==0)throw new Error("Invoice requires reconciliation");
   const paidAt=invoice.status_transitions.paid_at;
-  if(!paidAt)throw new Error("Paid invoice timestamp missing");
+  if(!paidAt || !invoice.id)throw new Error("Paid invoice timestamp missing");
+  await recordInvoice(db,p.order_id,midpoint?"Second payment":"Final payment",invoice.id,invoice.amount_paid,invoice.subtotal,paidAt);
   if(midpoint){
     value(await db.from("system_projects").update({step:3,midpoint_paid_at:new Date(paidAt*1000).toISOString()})
       .eq("id",p.id).eq("step",5).is("midpoint_paid_at",null));

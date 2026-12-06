@@ -126,7 +126,5 @@ body.checkout-page:has(#privacy-banner:not([hidden])){padding-bottom:0}
   body.checkout-page #payment-panel input:is([type=radio],[type=checkbox]):checked {
     background:#033772!important;border-color:#033772!important;box-shadow:inset 0 0 0 3px white!important;
   }
-  body.checkout-page #payment-panel label:has(input:focus-visible) {
-    outline:2px solid #0e417c;outline-offset:3px;
-  }
+
 }

@@ -1,3 +1,5 @@
+import {recordInvoice} from "./system-invoices.ts";
+import {contractHtml,signatureMark,digest} from "./system-documents.ts";
 import {discountedSetup} from "./discount-price.ts";
 import {brandedSession} from './branded-session.ts';
 import {isSystem,depositItem,projectPayment,registerProject,settleInvoice} from "./system-payments.ts";
@@ -59,6 +61,18 @@ async function deliver(order: any, kind:"push"|"email") {
 async function webhook(event:Stripe.Event) {
   if(!event.livemode) return;
   if(event.type==="invoice.paid" && ["setup-midpoint","setup-balance"].includes(event.data.object.metadata?.purpose || "")){await settleInvoice(event.data.object);return;}
+  if(event.type==="invoice.paid"){
+    const inv=event.data.object;
+    const projectId=inv.parent?.subscription_details?.metadata?.system_project;
+    if(projectId && inv.amount_paid>0){
+      const project=checked(await db.from("system_projects").select("order_id,store_orders!inner(stripe_customer)").eq("id",projectId).single());
+      if(!project || !inv.id)throw new Error("Missing invoiced project");
+      const owner=Array.isArray(project.store_orders)?project.store_orders[0]:project.store_orders;
+      if(owner.stripe_customer!==inv.customer)throw new Error("Invoice customer mismatch");
+      await recordInvoice(db,project.order_id,"Monthly maintenance",inv.id,inv.amount_paid,inv.subtotal,inv.status_transitions.paid_at||event.created);
+    }
+    return;
+  }
   if(event.type.startsWith("customer.subscription.")) {
     const sub = event.data.object as Stripe.Subscription;
     if(sub.metadata?.source!=="reimage-storefront") return;
@@ -87,10 +101,10 @@ async function webhook(event:Stripe.Event) {
   const accepted=branded || session.custom_fields?.some(f=>
     (f.key==="authorization" || f.key==="contract") && f.dropdown?.value==="accepted" ||
     f.key==="balancecard" && ["self","staff"].includes(f.dropdown?.value || ""));
-  const splitTerms=["split-v1","split-v2","split-v3"].includes(meta.system_terms);
-  const monthlyAutopay=isSystem(sku) && ["split-v2","split-v3"].includes(meta.system_terms) && (branded?meta.monthly_autopay==="accepted":
+  const splitTerms=["split-v1","split-v2","split-v3","split-v4"].includes(meta.system_terms);
+  const monthlyAutopay=isSystem(sku) && ["split-v2","split-v3","split-v4"].includes(meta.system_terms) && (branded?meta.monthly_autopay==="accepted":
     session.custom_fields?.some(field=>field.key==="monthlyautopay" && field.dropdown?.value==="accepted"));
-  if(["split-v2","split-v3"].includes(meta.system_terms) && !monthlyAutopay)throw new Error("Monthly authorization missing");
+  if(["split-v2","split-v3","split-v4"].includes(meta.system_terms) && !monthlyAutopay)throw new Error("Monthly authorization missing");
   const setupTotal=meta.discount_code?Number(meta.setup_cents):offer.once;
   if(meta.discount_code && (!isSystem(sku) || !Number.isSafeInteger(setupTotal) || setupTotal!<167 ||
     session.amount_subtotal!==Math.round(setupTotal!*.4)))throw new Error("Discounted deposit mismatch");
@@ -102,14 +116,19 @@ async function webhook(event:Stripe.Event) {
     created_at:new Date(event.created*1000).toISOString(),contact_phone:session.customer_details?.phone || (branded?meta.checkout_phone:null) || null,
     marketing_term:offer.weekly && meta.marketing_term==="six-month-v1" &&
       (branded || session.custom_fields?.some(field=>field.key==="contract" && field.dropdown?.value==="accepted")) ? meta.marketing_term : null,
-    email,buyer_name:session.custom_fields?.find(f=>f.key==="buyer")?.text?.value || session.customer_details?.name || email,
+    email,buyer_name:meta.buyer_name || session.custom_fields?.find(f=>f.key==="buyer")?.text?.value || session.customer_details?.name || email,
     title:offer.title,offer:sku,stages:splitTerms?["System project tracker"]:offer.stages,amount_paid:session.amount_total,
     listing_url:meta.website || null,listing_description:meta.description || null,business_location:meta.location || null,
     business_name:meta.business || null,category_id:meta.category || null,shipping:session.collected_information?.shipping_details || null
   },{onConflict:"checkout_id",ignoreDuplicates:true}));
   const order=checked(await db.from("store_orders").select("id,email,buyer_name,title,contract_ends_at").eq("checkout_id",session.id).single());
   if(!order)throw new Error("Order not found");
+  if(meta.system_terms==="split-v4"){
+    if(!meta.agreement_id)throw new Error("Missing signed agreement");
+    checked(await db.from("system_documents").update({order_id:order.id}).eq("id",meta.agreement_id).eq("kind","agreement").or("order_id.is.null,order_id.eq."+order.id).select("id").single());
+  }
   if(isSystem(sku) && splitTerms) await registerProject(order.id,sku,authorized,meta.setup_plan,setupTotal);
+  if(meta.system_terms==="split-v4")await recordInvoice(db,order.id,"Deposit",session.id,session.amount_total!,session.amount_subtotal!,event.created);
   if(order.contract_ends_at && typeof session.subscription==="string"){
     await new Stripe(env("STOREFRONT_STRIPE_KEY")).subscriptions.update(session.subscription,{
       cancel_at:Math.floor(Date.parse(order.contract_ends_at)/1000)
@@ -204,14 +223,30 @@ Deno.serve(async req=>{
       if(!category)return json({error:"Choose an active category."},400);
     }
     const split=isSystem(sku);
-    if(split && ((body.systemTerms!=="split-v3" || !["40-60","40-30-30"].includes(body.setupPlan)) || (embedded && body.monthlyAutopay!==true))) return json({error:"Please refresh the Systems checkout or contact RE IMAGE."},409);
+    if(split && ((body.systemTerms!=="split-v4" || !["40-60","40-30-30"].includes(body.setupPlan)) || (embedded && body.monthlyAutopay!==true))) return json({error:"Please refresh the Systems checkout or contact RE IMAGE."},409);
     if(split){
       if(promoCode){
         metadata.discount_code=promoCode;
         metadata.setup_cents=String(setupCents);
         metadata.list_setup_cents=String(offer.once);
       }
-      metadata.system_terms="split-v3";
+      const business=typeof body.businessName==="string"?body.businessName.trim():"";
+      const buyer=typeof body.customerName==="string"?body.customerName.trim():"";
+      if(!business || business.length>160 || !buyer || buyer.length>120)return json({error:"Enter the business name and customer full name."},400);
+      const contract={business,buyer,email:contactEmail,phone:contactPhone,system:offer.title,setup:setupCents!,monthly:offer.monthly!,split:body.setupPlan==="40-30-30",staff:body.approval==="staff",start:new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())};
+      const html=contractHtml(contract),hash=await digest(html);
+      if(!embedded)return json({error:"Use the on-site agreement and payment form."},400);
+      if(body.agreementPreview===true)return json({html,digest:hash});
+      const sig=body.signature;
+      const mark=sig && sig.digest===hash && signatureMark(sig,buyer);
+      if(!mark)return json({error:"Review and sign the current agreement before payment."},400);
+      const signedAt=new Date().toISOString();
+      const document=checked(await db.from("system_documents").insert({kind:"agreement",title:"Signed Website Service Agreement",html:contractHtml(contract,mark,signedAt)}).select("id").single());
+      if(!document)throw new Error("Unable to record signature");
+      metadata.agreement_id=document.id;
+      metadata.business=business;
+      metadata.buyer_name=buyer;
+      metadata.system_terms="split-v4";
       metadata.setup_plan=body.setupPlan;
       metadata.monthly_price=prices[sku as keyof typeof prices][1];
       if(embedded)metadata.monthly_autopay="accepted";
@@ -219,7 +254,7 @@ Deno.serve(async req=>{
     const stripe=new Stripe(key);
     const recurring=!split && Boolean(offer.monthly||offer.weekly);
     const usd=(cents:number)=>(cents/100).toFixed(2);
-    const terms=split?`Pay 40% today. ${body.setupPlan==="40-30-30"?"Pay 30% after approving the midpoint demo and 30% after approving the completed build.":"Pay the remaining 60% after approving the completed build."} Applicable tax is added. We connect the domain after payment. One calendar month after the final balance clears, automatic monthly charges begin on your deposit card at $${usd(offer.monthly!)} plus applicable tax.`:
+    const terms=split?`Pay 40% today. ${body.setupPlan==="40-30-30"?"Pay 30% when you receive the first demo link and 30% after approving the completed build.":"Pay the remaining 60% after approving the completed build."} Applicable tax is added. We connect the domain after payment. One calendar month after the final balance clears, automatic monthly charges begin on your deposit card at $${usd(offer.monthly!)} plus applicable tax.`:
       offer.weekly?"Six-month contract, billed weekly. Billing stops six months from purchase. Continuing requires a new contract.":"Review your order and payment schedule above.";
     const session=embedded?await brandedSession(key,sku,metadata,contactEmail,contactPhone,body.approval,Boolean(accountEmail)):await stripe.checkout.sessions.create({
       ...(accountEmail?{customer_email:accountEmail}:{}),
@@ -231,8 +266,8 @@ Deno.serve(async req=>{
       automatic_tax:{enabled:!sku.startsWith("discover")},billing_address_collection:"required",
       custom_fields:split?[{key:"monthlyautopay",label:{type:"custom",custom:"Monthly service authorization"},type:"dropdown",optional:false,
         dropdown:{options:[{label:"I authorize the automatic monthly card charges described below",value:"accepted"}]}},{key:"balancecard",label:{type:"custom",custom:"Setup installment payment authorization"},type:"dropdown",optional:false,
-        dropdown:{options:[{label:"I will pay each approved setup installment myself",value:"self"},
-          {label:"I authorize each setup installment on my saved card after approval",value:"staff"}]}}]:
+        dropdown:{options:[{label:"I will pay each scheduled setup installment myself",value:"self"},
+          {label:"I authorize each setup installment on my saved card when due",value:"staff"}]}}]:
         [{key:offer.weekly?"contract":"authorization",label:{type:"custom",custom:offer.weekly?"Six-month marketing contract":"Purchase authorization"},type:"dropdown",optional:false,
           dropdown:{options:[{label:offer.weekly?"I agree to six months of the displayed weekly payments":recurring?"I authorize the displayed recurring payments":"I authorize this one-time purchase",value:"accepted"}]}}],
       custom_text:{submit:{message:terms+" By authorizing this purchase you accept the [RE IMAGE billing terms](https://reimagebs.com/terms.html)."}},

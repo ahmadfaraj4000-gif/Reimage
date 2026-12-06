@@ -1,3 +1,4 @@
+import {sendInvoices} from "./invoices.ts";
 import {sendProjectUpdates} from "./projects.ts";
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { render } from './template.ts';
@@ -8,6 +9,10 @@ Deno.serve(async req => {
   const key=env('BREVO_API_KEY'), sender=env('BREVO_SENDER_EMAIL');
   if(!key || !sender) return new Response('Sender configuration pending',{status:503});
   const db=createClient(env('SUPABASE_URL')!,env('SUPABASE_SERVICE_ROLE_KEY')!);
+  if(new URL(req.url).searchParams.has("invoices")){
+    try{await sendInvoices(db,key,sender);return new Response(null,{status:204});}
+    catch{return new Response("Invoice delivery pending",{status:503});}
+  }
   if(new URL(req.url).searchParams.has("projects")){
     try {await sendProjectUpdates(db,key,sender);return new Response(null,{status:204});}
     catch{return new Response("Project email pending",{status:503});}
@@ -22,6 +27,7 @@ Deno.serve(async req => {
       if (row.event==='purchase' && ['foundation','business-hub','operations'].includes(row.offer)){
         const {data,error}=await db.from('store_orders').select('stages,checkout_authorization').eq('id',row.order_id).single();
         if(error)throw error;
+        row.demoDelivery=data?.checkout_authorization?.system_terms==="split-v4";
         row.setupPlan=data?.checkout_authorization?.setup_plan;
         row.monthlyAutopay=data?.checkout_authorization?.monthly_autopay===true;
         row.split=data?.stages?.[0]==='System project tracker';

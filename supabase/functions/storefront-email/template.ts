@@ -1,5 +1,5 @@
 export type OrderEvent = {
-  event: 'purchase'|'approval'|'completion'; order_id: string; offer: string; title: string; amount_paid: number; contract_ends_at?: string; split?:boolean; monthlyAutopay?:boolean; setupPlan?:string;
+  event: 'purchase'|'approval'|'completion'; order_id: string; offer: string; title: string; amount_paid: number; contract_ends_at?: string; split?:boolean; monthlyAutopay?:boolean; demoDelivery?:boolean; setupPlan?:string;
 };
 const discoverPage = 'https://reimagebs.com/marketplace.html';
 const escape = (s: string) => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
@@ -16,7 +16,7 @@ export function render(order: OrderEvent) {
     message = 'We received your '+amount+' payment for '+order.title+'. ';
     message += discover ? 'We’ll review your submission and publish your approved listing within 24 hours.' :
       marketing ? (order.contract_ends_at ? 'Your six-month contract ends on '+new Intl.DateTimeFormat('en-US',{dateStyle:'long',timeZone:'America/New_York'}).format(new Date(order.contract_ends_at))+'. Billing stops then. To continue, start a new contract.' : 'View your purchase in your client portal.') :
-      order.split ? 'Your 40% setup deposit is recorded. Track the build and review the preview in your account. '+(order.setupPlan==='40-30-30'?'Your next 30% is due after you approve the midpoint demo, and your final 30% after you approve the completed build.':'Your final 60% is due after you approve the completed build.')+' We connect your domain after final payment. '+(order.monthlyAutopay?'We will charge your deposit card monthly starting one calendar month after your final payment clears.':'Monthly invoicing begins at launch.') :
+      order.split ? 'Your 40% setup deposit is recorded. Track the build and review the preview in your account. '+(order.setupPlan==='40-30-30'?'Your next 30% is due '+(order.demoDelivery?'when you receive the first demo link':'after you approve the midpoint demo')+', and your final 30% after you approve the completed build.':'Your final 60% is due after you approve the completed build.')+' We connect your domain after final payment. '+(order.monthlyAutopay?'We will charge your deposit card monthly starting one calendar month after your final payment clears.':'Monthly invoicing begins at launch.') :
       product ? 'You can view your order in your client portal.' : 'Your project is pending approval. We’ll email you when it’s approved.';
   } else if (order.event === 'approval') {
     heading = discover ? 'Listing approved' : 'Project approved';

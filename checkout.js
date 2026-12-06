@@ -32,7 +32,7 @@ async function loadCheckout() {
   }
   document.querySelector('.checkout-card').classList.add('has-offer');
   const offer = offers[sku];
-  const {showSteps,mountDiscount} = await import('./branded-checkout.js?v=6');
+  const {showSteps,mountDiscount} = await import('./branded-checkout.js?v=7');
   const steps = get('checkout-steps');
   steps.hidden = false;
   showSteps(steps, 0, sku.startsWith('discover'));
@@ -143,7 +143,7 @@ form.onsubmit=async event=>{
   if (button.disabled || button.hidden) return;
   button.disabled=true;
   try {
-    const {mountPurchase,showSteps}=await import('./branded-checkout.js?v=6');
+    const {mountPurchase,showSteps}=await import('./branded-checkout.js?v=7');
     const {offers}=JSON.parse(get('checkout-catalog').textContent);
     const details=Object.fromEntries(new FormData(form));
     let offer=offers[sku];
@@ -171,8 +171,8 @@ form.onsubmit=async event=>{
       back:()=>{restoreReview();get('payment-panel').replaceChildren();get('summary').hidden=false;form.hidden=false;button.disabled=false;button.focus();showSteps(get('checkout-steps'),sku.startsWith('discover')?1:0,sku.startsWith('discover'));},
       async createSession(contact){
         const response=await fetch(endpoint+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({systemTerms:'split-v3',offer:sku,...details,...contact})});
-        const result=await response.json();if(!response.ok || !result.clientSecret)throw new Error(result.error || 'Unable to start your payment.');
+          body:JSON.stringify({systemTerms:'split-v4',offer:sku,...details,...contact})});
+        const result=await response.json();if(!response.ok || !(contact.agreementPreview?result.digest:result.clientSecret))throw new Error(result.error || 'Unable to start your payment.');
         return result;
       },complete:()=>location.assign('/checkout.html?paid=1')});
     get('checkout-steps').scrollIntoView({block:'start'});
