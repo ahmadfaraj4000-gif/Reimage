@@ -31,7 +31,7 @@ body.home .hero {
   --lavender-gray: #BCC0D6;
   --soft-periwinkle: #BDC6D7;
   --peach: #EBBBA8;
-  --sage: #C8E1CF;
+  --sage: #c6d4e2;
   --taupe: #D2C2BF;
   --text-dark: #2f2f2f;
   --white: #ffffff;
@@ -110,7 +110,7 @@ body {
 }
 
 .btn-secondary {
-  background-color: #C8E1CF;
+  background-color: #c6d4e2;
   color: #2f2f2f;
 }
 
@@ -700,7 +700,7 @@ body.home .header {
   padding: 70px 32px;
   background:
     radial-gradient(800px 300px at 20% 0%, rgba(235,187,168,0.14), transparent 60%),
-    radial-gradient(700px 300px at 85% 100%, rgba(200,225,207,0.18), transparent 60%),
+    radial-gradient(700px 300px at 85% 100%, rgba(198,212,226,0.18), transparent 60%),
     #fff;
   border-top: 1px solid rgba(0,0,0,0.07);
 }
@@ -800,8 +800,8 @@ body.home .header {
 .btn-secondary,
 .service-book-link.secondary,
 .promo-cta.sage {
-  border-color: rgba(76,120,89,0.16) !important;
-  background: linear-gradient(180deg, #e9f5ec 0%, #C8E1CF 52%, #b4cfbc 100%) !important;
+  border-color: rgba(73,96,123,0.16) !important;
+  background: linear-gradient(180deg, #e8eff6 0%, #c6d4e2 52%, #b2c0d1 100%) !important;
   box-shadow: none !important;
 }
 
