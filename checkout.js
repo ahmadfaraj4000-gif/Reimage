@@ -30,7 +30,7 @@ async function loadCheckout() {
     return;
   }
   const offer = offers[sku];
-  const {showSteps} = await import('./branded-checkout.js?v=3');
+  const {showSteps} = await import('./branded-checkout.js?v=4');
   const steps = get('checkout-steps');
   steps.hidden = false;
   showSteps(steps, 0, sku.startsWith('discover'));
@@ -166,7 +166,7 @@ form.onsubmit=async event=>{
   if (button.disabled || button.hidden) return;
   button.disabled=true;
   try {
-    const {mountPurchase,showSteps}=await import('./branded-checkout.js?v=3');
+    const {mountPurchase,showSteps}=await import('./branded-checkout.js?v=4');
     const {offers}=JSON.parse(get('checkout-catalog').textContent);
     const details=Object.fromEntries(new FormData(form));
     form.hidden=true;get('summary').hidden=true;
