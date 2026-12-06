@@ -1,3 +1,4 @@
+import {discountedSetup} from "./discount-price.ts";
 import {brandedSession} from './branded-session.ts';
 import {isSystem,depositItem,projectPayment,registerProject,settleInvoice} from "./system-payments.ts";
 import Stripe from "npm:stripe@18.5.0";
@@ -159,10 +160,11 @@ Deno.serve(async req=>{
       const invalid=()=>json({error:"This discount code is invalid, expired, or for a different system."},400);
       if(!isSystem(sku) || !/^RE-[A-F0-9]{16}$/.test(promoCode))return invalid();
       const today=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
-      const row=checked(await db.from("system_discount_codes").select("setup_cents").eq("code",promoCode)
-        .eq("offer",sku).gte("expires_on",today).maybeSingle());
-      if(!row || row.setup_cents>=offer.once! || row.setup_cents<167)return invalid();
-      setupCents=row.setup_cents;
+      const row=checked(await db.from("system_discount_codes").select("offer,setup_cents,discount_kind,discount_units")
+        .eq("code",promoCode).gte("expires_on",today).maybeSingle());
+      const discounted=row && discountedSetup(offer.once!,sku,row);
+      if(discounted==null || discounted>=offer.once! || discounted<167)return invalid();
+      setupCents=discounted;
       if(quote)return json({setupCents,code:promoCode});
       if(body.quotedSetupCents!==setupCents)return json({error:"Apply the discount again to confirm your setup price."},409);
     }
