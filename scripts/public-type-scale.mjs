@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {createHash} from 'node:crypto';
 import path from 'node:path';
 import postcss from 'postcss';
 import parseValue from 'postcss-value-parser';
@@ -30,13 +31,25 @@ function capStyles(source) {
   return sheet.toString();
 }
 
-function capPage(source) {
+function capPage(source, pagePath, versions) {
   const edits = [];
   function visit(node) {
     const loc = node.sourceCodeLocation;
     if (node.tagName === 'head' && loc?.startTag) {
       edits.push([loc.startTag.endOffset,loc.startTag.endOffset,
-        '\n<link rel="stylesheet" href="/site-type-scale.css">']);
+        '\n<link rel="stylesheet" href="/site-type-scale.css?v=' + versions.get('/site-type-scale.css') + '">']);
+    }
+    if (node.tagName === 'link' && loc?.attrs?.href) {
+      const attrs = Object.fromEntries(node.attrs.map(({name,value})=>[name,value]));
+      if (attrs.rel?.toLowerCase().split(/\s+/).includes('stylesheet')) {
+        const url = new URL(attrs.href, new URL(pagePath, 'https://reimagebs.com'));
+        const version = url.origin === 'https://reimagebs.com' && versions.get(url.pathname);
+        if (version) {
+          url.searchParams.set('v',version);
+          edits.push([loc.attrs.href.startOffset,loc.attrs.href.endOffset,
+            'href="' + url.pathname + url.search.replaceAll('&','&amp;') + '"']);
+        }
+      }
     }
     if (node.tagName === 'style' && loc?.endTag) {
       const start = loc.startTag.endOffset, end = loc.endTag.startOffset;
@@ -58,13 +71,17 @@ function capPage(source) {
 }
 
 export function applyPublicTypeScale(directory) {
-  for (const entry of fs.readdirSync(directory,{withFileTypes:true})) {
-    const file=path.join(directory,entry.name);
-    if (entry.isDirectory()) applyPublicTypeScale(file);
-    else if (entry.name !== 'site-type-scale.css' && /\.(css|html)$/.test(entry.name)) {
-      const source=fs.readFileSync(file,'utf8');
-      const output=entry.name.endsWith('.css') ? capStyles(source) : capPage(source);
-      if (output !== source) fs.writeFileSync(file,output);
-    }
+  const files = fs.readdirSync(directory,{recursive:true});
+  const versions = new Map();
+  for (const relative of files.filter(name=>name.endsWith('.css'))) {
+    const file = path.join(directory,relative);
+    const source = fs.readFileSync(file,'utf8');
+    const output = relative === 'site-type-scale.css' ? source : capStyles(source);
+    if (output !== source) fs.writeFileSync(file,output);
+    versions.set('/'+relative.split(path.sep).join('/'),createHash('sha256').update(output).digest('hex').slice(0,12));
+  }
+  for (const relative of files.filter(name=>name.endsWith('.html'))) {
+    const file = path.join(directory,relative);
+    fs.writeFileSync(file,capPage(fs.readFileSync(file,'utf8'),'/'+relative.split(path.sep).join('/'),versions));
   }
 }
