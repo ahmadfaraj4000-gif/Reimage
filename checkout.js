@@ -32,7 +32,7 @@ async function loadCheckout() {
   }
   document.querySelector('.checkout-card').classList.add('has-offer');
   const offer = offers[sku];
-  const {showSteps,mountDiscount} = await import('./branded-checkout.js?v=8');
+  const {showSteps,mountDiscount} = await import('./branded-checkout.js?v=9');
   const steps = get('checkout-steps');
   steps.hidden = false;
   showSteps(steps, 0, sku.startsWith('discover'));
@@ -68,7 +68,7 @@ async function loadCheckout() {
     if(system){
       const deposit = Math.round((offer.once-discount)*.4);
 
-      item('Remaining on recommended plan',offer.once-discount-deposit).id='remaining-setup';
+      item('Remaining on most popular plan',offer.once-discount-deposit).id='remaining-setup';
       item('Monthly maintenance',recurring).id='monthly-summary';
       get('total-label').textContent='40% deposit today';
       get('total').textContent=money(deposit);
@@ -138,7 +138,7 @@ form.onsubmit=async event=>{
   if (button.disabled || button.hidden) return;
   button.disabled=true;
   try {
-    const {mountPurchase,showSteps}=await import('./branded-checkout.js?v=8');
+    const {mountPurchase,showSteps}=await import('./branded-checkout.js?v=9');
     const {offers}=JSON.parse(get('checkout-catalog').textContent);
     const details=Object.fromEntries(new FormData(form));
     let offer=offers[sku];
