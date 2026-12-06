@@ -118,13 +118,5 @@ body.checkout-page:has(#privacy-banner:not([hidden])){padding-bottom:0}
   body.checkout-page .checkout-intro #order-review h2 {
     margin:0 0 12px!important;font-size:1rem!important;line-height:1.35!important;text-transform:none!important;
   }
-  body.checkout-page #payment-panel input:is([type=radio],[type=checkbox]) {
-    min-height:0!important;width:18px!important;height:18px!important;padding:0!important;
-    border:1.5px solid #8399ab!important;border-radius:4px!important;background:white!important;
-  }
-  body.checkout-page #payment-panel input[type=radio] {border-radius:50%!important}
-  body.checkout-page #payment-panel input:is([type=radio],[type=checkbox]):checked {
-    background:#033772!important;border-color:#033772!important;box-shadow:inset 0 0 0 3px white!important;
-  }
 
 }
