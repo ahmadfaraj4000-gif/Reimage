@@ -2862,9 +2862,9 @@
       <div class="reibot-avatar">RI</div>
       <div class="reibot-bubble" style="padding:14px 16px;">
         <span style="display:inline-flex;gap:4px;align-items:center;">
-          <span style="width:7px;height:7px;border-radius:50%;background:#08b9ee;animation:reidot 1s infinite 0s"></span>
-          <span style="width:7px;height:7px;border-radius:50%;background:#08b9ee;animation:reidot 1s infinite .2s"></span>
-          <span style="width:7px;height:7px;border-radius:50%;background:#08b9ee;animation:reidot 1s infinite .4s"></span>
+          <span style="width:7px;height:7px;border-radius:50%;background:#0273f4;animation:reidot 1s infinite 0s"></span>
+          <span style="width:7px;height:7px;border-radius:50%;background:#0273f4;animation:reidot 1s infinite .2s"></span>
+          <span style="width:7px;height:7px;border-radius:50%;background:#0273f4;animation:reidot 1s infinite .4s"></span>
         </span>
       </div>`;
     if (!document.getElementById("reidot-style")) {
@@ -3069,32 +3069,32 @@
       .reibot-launch b{font-family:'Barlow Condensed',Barlow,Arial,sans-serif;font-size:21px;letter-spacing:.04em;line-height:1}
       .reibot-launch span{font-size:9px;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
 
-      .reibot-panel{position:fixed;right:22px;bottom:100px;z-index:5000;width:min(410px,calc(100vw - 28px));height:590px;max-height:calc(100vh - 125px);display:none;flex-direction:column;overflow:hidden;border-radius:24px;background:#071823;border:1px solid rgba(8,185,238,.34);box-shadow:0 28px 90px rgba(0,0,0,.58)}
+      .reibot-panel{position:fixed;right:22px;bottom:100px;z-index:5000;width:min(410px,calc(100vw - 28px));height:590px;max-height:calc(100vh - 125px);display:none;flex-direction:column;overflow:hidden;border-radius:24px;background:#071823;border:1px solid rgba(2,115,244,.34);box-shadow:0 28px 90px rgba(0,0,0,.58)}
       .reibot-panel.open{display:flex}
 
-      .reibot-head{position:relative;padding:16px 16px 14px;background:radial-gradient(circle at 15% 0,rgba(8,185,238,.28),transparent 38%),linear-gradient(135deg,#0c1f2e,#102c3e);border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-between}
+      .reibot-head{position:relative;padding:16px 16px 14px;background:radial-gradient(circle at 15% 0,rgba(2,115,244,.28),transparent 38%),linear-gradient(135deg,#0c1f2e,#102c3e);border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-between}
       .reibot-brand{display:flex;gap:11px;align-items:center}
       .reibot-logo{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;overflow:hidden}
       .reibot-logo img{width:100%;height:100%;object-fit:contain}
       .reibot-title{font-family:'Barlow Condensed',Barlow,Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:16px;color:#fff;font-weight:900}
-      .reibot-sub{font-size:12px;color:#a8c7d3;margin-top:2px}
+      .reibot-sub{font-size:12px;color:#a5bcd6;margin-top:2px}
       .reibot-x{border:0;background:rgba(255,255,255,.08);color:#fff;width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:18px}
 
       .reibot-body{flex:1;overflow:auto;padding:16px;background:radial-gradient(circle at 0 0,rgba(8,119,232,.12),transparent 36%),linear-gradient(180deg,#081724,#06131d)}
       .reibot-msg{display:flex;gap:9px;margin-bottom:12px}
       .reibot-user{justify-content:flex-end}
       .reibot-avatar{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0877e8,#0348bf);color:#fff;font-size:10px;font-weight:900;letter-spacing:.05em}
-      .reibot-bubble{max-width:84%;white-space:pre-wrap;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);color:#eaf6fa;border-radius:17px 17px 17px 4px;padding:11px 12px;font-size:14px;line-height:1.48}
-      .reibot-user .reibot-bubble{border-radius:17px 17px 4px 17px;background:linear-gradient(135deg,#0877e8,#0348bf);border-color:rgba(8,185,238,.35);color:#fff}
+      .reibot-bubble{max-width:84%;white-space:pre-wrap;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);color:#e9f1fb;border-radius:17px 17px 17px 4px;padding:11px 12px;font-size:14px;line-height:1.48}
+      .reibot-user .reibot-bubble{border-radius:17px 17px 4px 17px;background:linear-gradient(135deg,#0877e8,#0348bf);border-color:rgba(2,115,244,.35);color:#fff}
 
       .reibot-chips{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 14px 43px}
-      .reibot-chips button{border:1px solid rgba(8,185,238,.28);background:rgba(8,185,238,.10);color:#dff6fb;border-radius:999px;padding:9px 11px;font-size:12px;font-weight:900;cursor:pointer;text-transform:none;transition:.2s}
-      .reibot-chips button:hover{background:rgba(8,185,238,.22);transform:translateY(-1px)}
+      .reibot-chips button{border:1px solid rgba(2,115,244,.28);background:rgba(2,115,244,.10);color:#ddecfd;border-radius:999px;padding:9px 11px;font-size:12px;font-weight:900;cursor:pointer;text-transform:none;transition:.2s}
+      .reibot-chips button:hover{background:rgba(2,115,244,.22);transform:translateY(-1px)}
 
       .reibot-foot{padding:12px;background:#071823;border-top:1px solid rgba(255,255,255,.08)}
       .reibot-form{display:flex;gap:8px}
-      .reibot-input{flex:1;min-height:46px;border-radius:14px;border:1px solid rgba(8,185,238,.24);background:rgba(255,255,255,.06);color:#fff;padding:0 12px;outline:none;font-family:Barlow,Arial,sans-serif;font-size:14px}
-      .reibot-input:focus{border-color:#08b9ee;box-shadow:0 0 0 4px rgba(8,185,238,.12)}
+      .reibot-input{flex:1;min-height:46px;border-radius:14px;border:1px solid rgba(2,115,244,.24);background:rgba(255,255,255,.06);color:#fff;padding:0 12px;outline:none;font-family:Barlow,Arial,sans-serif;font-size:14px}
+      .reibot-input:focus{border-color:#0273f4;box-shadow:0 0 0 4px rgba(2,115,244,.12)}
       .reibot-send{width:50px;border:0;border-radius:14px;background:linear-gradient(135deg,#0877e8,#0348bf);color:#fff;font-weight:900;cursor:pointer}
       .reibot-mini{display:flex;justify-content:space-between;gap:10px;margin-top:9px;color:#7396a5;font-size:11px}
       .reibot-mini a{color:#43a5ff;text-decoration:none;font-weight:800}

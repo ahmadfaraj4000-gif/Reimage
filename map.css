@@ -83,7 +83,7 @@
 
 .legend-client {
   background: var(--brand-blue-light);
-  box-shadow: 0 0 12px rgba(8,185,238,.8);
+  box-shadow: 0 0 12px rgba(2,115,244,.8);
 }
 
 .legend-city {
@@ -320,8 +320,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #2bd68f;
-  box-shadow: 0 0 12px rgba(43,214,143,.8);
+  background: #217ae0;
+  box-shadow: 0 0 12px rgba(33,122,224,.8);
 }
 
 .business-directory {
@@ -789,8 +789,8 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #2bd68f;
-  box-shadow: 0 0 10px rgba(43,214,143,.8);
+  background: #217ae0;
+  box-shadow: 0 0 10px rgba(33,122,224,.8);
 }
 
 .viewer-reticle {

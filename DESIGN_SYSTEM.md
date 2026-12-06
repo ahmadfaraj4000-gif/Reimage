@@ -2,13 +2,11 @@
 
 ## Brand
 
-- Primary teal: `#1a7a8a`
-- Teal dark: `#0d5a68`
-- Teal light: `#2ba3b8`
-- Navy: `#0c1f2e`
-- Navy mid: `#152a3a`
-- Gold: `#c8922a`
-- Gold light: `#e8ad40`
+- Primary blue: `#0877e8`
+- Dark blue: `#0348bf`
+- Light blue: `#eaf3ff`
+- Navy: `#10243b`
+- White: `#ffffff`
 
 ## Typography
 
@@ -19,8 +17,8 @@
 ## Buttons
 
 - Main CTAs use pill-radius buttons.
-- Primary buttons use teal gradients, light teal borders, and subtle inset/outer shadows.
-- Secondary buttons use transparent white overlays with white or gold hover states.
+- Primary buttons use blue fills, light blue borders, and subtle inset/outer shadows.
+- Secondary buttons use transparent white overlays with white or blue hover states.
 
 ## Layout
 

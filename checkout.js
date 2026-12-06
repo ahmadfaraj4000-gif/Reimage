@@ -30,6 +30,10 @@ async function loadCheckout() {
     return;
   }
   const offer = offers[sku];
+  const {showSteps} = await import('./branded-checkout.js?v=2');
+  const steps = get('checkout-steps');
+  steps.hidden = false;
+  showSteps(steps, 0, sku.startsWith('discover'));
   get('title').textContent = offer.title;
   const recurring = offer.monthly || offer.weekly;
   const interval = offer.monthly ? 'month' : 'week';
@@ -41,7 +45,7 @@ async function loadCheckout() {
   back.textContent = isDiscover ? '← Discover plans' : isMarketing ? '← Marketing' : isProduct ? '← Products' : '← Systems';
   get('summary').textContent = recurring ? 'Renews at '+money(recurring)+' per '+interval+(isDiscover ? '.' : ' plus applicable tax.') : 'One-time purchase.';
   const system = ['foundation','business-hub','operations'].includes(sku);
-  if (system) get('summary').textContent = 'Pay 40% to start. Review your build in your account, then pay the final 60%. At checkout, choose whether we may charge your saved card after approval. We connect your domain after final payment. Monthly billing begins at launch.';
+  if (system) get('summary').textContent = 'Review your build in your account. We connect your domain once the final balance is paid.';
   if (isMarketing) get('summary').textContent = `Billed weekly for six months. Buy today and billing ends ${marketingEndDate(new Date())}. Continuing requires a new contract.`;
   function item(label, cents) {
     const row = document.createElement('div');
@@ -73,13 +77,13 @@ async function loadCheckout() {
     if (discount) item('Setup discount (20%)', -discount);
     if(system){
       const deposit = Math.round((offer.once-discount)*.4);
-      item('Deposit today (40%)',deposit);
+
       item('Due after preview approval (60%)',offer.once-discount-deposit);
       item('Monthly service from launch',recurring);
-      get('total-label').textContent='Due today before tax';
+      get('total-label').textContent='40% deposit today';
       get('total').textContent=money(deposit);
       get('tax-note').hidden=false;
-      payButton.textContent='Continue with '+money(deposit)+' deposit';
+      payButton.textContent='Continue to details';
       return;
     }
     if (recurring) item(offer.monthly ? 'First month' : 'First week', recurring);
@@ -126,6 +130,7 @@ async function loadCheckout() {
     if(!choices.length) throw new Error('All featured categories are currently reserved. Contact Reimage to request a placement.');
     const fields = get('listing-details');
     function showDetails(open) {
+      showSteps(steps, open ? 1 : 0, true);
       fields.hidden = !open;
       fields.disabled = !open;
       get('order-review').hidden = open;
@@ -161,18 +166,19 @@ form.onsubmit=async event=>{
   if (button.disabled || button.hidden) return;
   button.disabled=true;
   try {
-    const {mountPurchase}=await import('./branded-checkout.js?v=1');
+    const {mountPurchase,showSteps}=await import('./branded-checkout.js?v=2');
     const {offers}=JSON.parse(get('checkout-catalog').textContent);
     const details=Object.fromEntries(new FormData(form));
-    form.hidden=true;
-    mountPurchase(get('payment-panel'),{sku,offer:offers[sku],
+    form.hidden=true;get('summary').hidden=true;
+    mountPurchase(get('payment-panel'),{sku,offer:offers[sku],steps:get('checkout-steps'),
+      back:()=>{get('payment-panel').replaceChildren();get('summary').hidden=false;form.hidden=false;button.disabled=false;button.focus();showSteps(get('checkout-steps'),sku.startsWith('discover')?1:0,sku.startsWith('discover'));},
       async createSession(contact){
         const response=await fetch(endpoint+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},
           body:JSON.stringify({systemTerms:'split-v1',offer:sku,...details,...contact})});
         const result=await response.json();if(!response.ok || !result.clientSecret)throw new Error(result.error || 'Unable to start your payment.');
         return result;
       },complete:()=>location.assign('/checkout.html?paid=1')});
-    get('payment-panel').scrollIntoView({block:'start'});
-  }catch(error){form.hidden=false;get('feedback').textContent=error.message;button.disabled=false;}
+    get('checkout-steps').scrollIntoView({block:'start'});
+  }catch(error){get('summary').hidden=false;form.hidden=false;get('feedback').textContent=error.message;button.disabled=false;}
 };
 window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
