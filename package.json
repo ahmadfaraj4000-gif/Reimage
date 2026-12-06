@@ -14,6 +14,8 @@
   },
   "devDependencies": {
     "parse5": "^7.3.0",
+    "postcss": "^8.5.34",
+    "postcss-value-parser": "^4.2.0",
     "sharp": "^0.34.5"
   }
 }

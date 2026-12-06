@@ -1,3 +1,4 @@
+import { applyPublicTypeScale } from "./public-type-scale.mjs";
 import { addPublicPolicies } from "./public-policies.mjs";
 import { optimizePublicImages } from './mobile-images.mjs';
 import fs from 'node:fs';
@@ -49,5 +50,6 @@ fs.cpSync(path.join(root, 'assets'), path.join(dist, 'assets'), { recursive: tru
 fs.cpSync(path.join(root, 'marketplace'), path.join(dist, 'marketplace'), { recursive: true });
 fs.cpSync(path.join(root, 'data/market'), path.join(dist, 'data/market'), { recursive: true });
 addPublicPolicies(dist);
+applyPublicTypeScale(dist);
 await optimizePublicImages(dist);
 console.log('Built static public website in dist/.');

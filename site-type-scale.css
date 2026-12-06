@@ -1,0 +1,13 @@
+:root {
+  --site-type-limit: clamp(1.25rem, 2.2vw, 1.875rem);
+}
+
+/* The homepage headline keeps its existing responsive sizes. */
+.home-page #home .funnel-hero h1 {
+  --site-type-limit: 3rem;
+}
+
+/* Some directory guides and support pages use the browser's default headings. */
+:where(h1) { font-size: min(2em, var(--site-type-limit)); }
+:where(h2) { font-size: min(1.5em, var(--site-type-limit)); }
+:where(h3) { font-size: min(1.17em, var(--site-type-limit)); }
