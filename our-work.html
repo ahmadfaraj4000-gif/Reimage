@@ -620,15 +620,15 @@ body.gallery-open {
 
 	<link href="public-system.css?v=20261201-portfolio" rel="stylesheet">
 	<style>
-		/* Lock the portfolio hero to the homepage hero's exact viewport and type scale. */
+		/* Keep the first project in view by sizing the introduction to its content. */
 		body.work-page .work-hero {
 			display: flex !important;
 			align-items: center !important;
 			justify-content: center !important;
-			height: clamp(500px, 68svh, 640px) !important;
-			min-height: clamp(500px, 68svh, 640px) !important;
-			max-height: clamp(500px, 68svh, 640px) !important;
-			padding: clamp(32px, 5vh, 56px) 24px !important;
+			height: auto !important;
+			min-height: 0 !important;
+			max-height: none !important;
+			padding: clamp(20px, 2vw, 32px) 20px !important;
 			overflow: hidden !important;
 		}
 		body.work-page .work-hero .hero-inner,
@@ -641,9 +641,9 @@ body.gallery-open {
 			opacity: 1 !important;
 			transform: none !important;
 		}
-		body.work-page .work-hero .hero-title {
-			max-width: 16ch !important;
-			margin: 0 auto 20px !important;
+		body.work-page #portfolio-intro .hero-title {
+			max-width: 100% !important;
+			margin: 0 auto 10px !important;
 			font-family: var(--site-font-apple) !important;
 			font-size: clamp(3rem, 3.75vw, 4rem) !important;
 			font-weight: 760 !important;
@@ -651,11 +651,14 @@ body.gallery-open {
 			letter-spacing: -.065em !important;
 			text-transform: none !important;
 		}
-		body.work-page .work-hero .hero-sub {
+		body.work-page #portfolio-intro .hero-sub {
 			max-width: 720px !important;
 			margin: 0 auto !important;
 			font: 400 clamp(1rem, 1.25vw, 1.16rem)/1.55 var(--site-font-apple) !important;
 		}
+		body.work-page .work-hero .hero-btns { margin-top: 14px !important; }
+		body.work-page #websites { padding-top: clamp(16px, 2vw, 28px) !important; }
+		body.work-page #websites .portfolio-category:first-child { margin-top: 0 !important; }
 		body.work-page .work-hero,
 		body.work-page .work-hero * {
 			animation: none !important;
@@ -678,12 +681,18 @@ body.gallery-open {
 				font-size: clamp(2.5rem, 8vw, 3.5rem) !important;
 			}
 		}
-		@media (max-width: 430px) {
-			body.work-page .work-hero {
-				height: clamp(430px, 68svh, 520px) !important;
-				min-height: clamp(430px, 68svh, 520px) !important;
-				max-height: clamp(430px, 68svh, 520px) !important;
+		@media (max-width: 700px) {
+			body.work-page #portfolio-intro .hero-btns {
+				display: grid !important;
+				grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+				align-items: stretch !important;
+				max-width: 360px;
 			}
+			body.work-page #portfolio-intro .hero-btns .btn {
+					min-width: 0; white-space: normal; padding-inline: 8px !important;
+			}
+		}
+		@media (max-width: 430px) {
 			body.work-page .work-hero .hero-title {
 				font-size: clamp(2.1rem, 10vw, 2.65rem) !important;
 			}
@@ -742,7 +751,7 @@ body.gallery-open {
 	</nav>
 
 	<main>
-		<section class="hero work-hero">
+		<section class="hero work-hero" id="portfolio-intro">
 			<div class="hero-grid-bg"></div>
 			<div class="hero-noise"></div>
 			<div class="hero-vignette"></div>
@@ -753,7 +762,7 @@ body.gallery-open {
 				<div class="hero-content luxury-copy">
 					<h1 class="hero-title luxury-title">Operating Systems built for real businesses.</h1>
 					<p class="hero-sub luxury-sub">
-						Explore customer-facing platforms, CRM tools, internal operating systems, portals, automations, and AI receptionist work built for businesses that want to serve customers better and operate cleaner behind the scenes.
+						Explore client websites, CRM tools, portals, automations, and AI receptionists we’ve built for real businesses.
 					</p>
 					<div class="hero-btns luxury-actions">
 						<a class="btn btn-primary" href="#websites">View Websites</a>
