@@ -11,29 +11,43 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
 
 function value<T>(result:{data:T,error:unknown}):T { if(result.error) throw result.error; return result.data; }
 
-export const installmentPrice=(sku:string, installment:"deposit"|"balance")=>systemPrices[sku as keyof typeof systemPrices][installment];
+export const installmentPrice=(sku:string, installment:"deposit"|"balance"|"half")=>systemPrices[sku as keyof typeof systemPrices][installment];
 
-export async function registerProject(orderId:string, sku:string, authorized:boolean){
+export async function registerProject(orderId:string, sku:string, authorized:boolean, plan="40-60"){
   const total=offers[sku].once!;
-  value(await db.from("system_projects").upsert({order_id:orderId,title:offers[sku].title,charge_authorized:authorized,setup_cents:total,balance_cents:total-Math.round(total*.4)},
+  value(await db.from("system_projects").upsert({order_id:orderId,title:offers[sku].title,charge_authorized:authorized,setup_plan:plan,setup_cents:total,balance_cents:total-Math.round(total*.4)},
     {onConflict:"order_id",ignoreDuplicates:true}));
+}
+
+function installment(p:{setup_plan:string,balance_cents:number,setup_cents:number},midpoint:boolean){
+  if(p.setup_plan!=="40-30-30")return p.balance_cents;
+  const first=Math.round(p.setup_cents*.3);
+  return midpoint?first:p.balance_cents-first;
 }
 
 export async function settleInvoice(invoice:Stripe.Invoice){
   if(invoice.status!=="paid" || !invoice.metadata?.system_project)return;
   const p=value(await db.from("system_projects").select("*,store_orders!inner(*)").eq("id",invoice.metadata.system_project).single());
-  if(p.demo || p.invoice_id!==invoice.id || invoice.customer!==p.store_orders.stripe_customer || invoice.subtotal!==p.balance_cents ||
+  const midpoint=invoice.metadata.purpose==="setup-midpoint";
+  const expectedInvoice=midpoint?p.midpoint_invoice_id:p.invoice_id;
+  if((midpoint && p.setup_plan!=="40-30-30") || (!midpoint && p.setup_plan==="40-30-30" && !p.midpoint_paid_at))throw new Error("Installment mismatch");
+  if(p.demo || expectedInvoice!==invoice.id || invoice.customer!==p.store_orders.stripe_customer || invoice.subtotal!==installment(p,midpoint) ||
      invoice.currency!=="usd" || invoice.amount_remaining!==0)throw new Error("Invoice requires reconciliation");
   const paidAt=invoice.status_transitions.paid_at;
   if(!paidAt)throw new Error("Paid invoice timestamp missing");
+  if(midpoint){
+    value(await db.from("system_projects").update({step:3,midpoint_paid_at:new Date(paidAt*1000).toISOString()})
+      .eq("id",p.id).eq("step",5).is("midpoint_paid_at",null));
+    return;
+  }
   const order=p.store_orders;
+  const firstCharge=Temporal.Instant.fromEpochMilliseconds(paidAt*1000).toZonedDateTimeISO("America/New_York").add({months:1});
   if(order.checkout_authorization?.monthly_autopay===true && !order.subscription_id){
     const stripe=new Stripe(Deno.env.get("STOREFRONT_STRIPE_KEY")!);
     const deposit=await stripe.checkout.sessions.retrieve(order.checkout_id,{expand:["payment_intent"]});
     const intent=deposit.payment_intent as Stripe.PaymentIntent;
     if(deposit.customer!==order.stripe_customer || intent.setup_future_usage!=="off_session" ||
       typeof intent.payment_method!=="string")throw new Error("Authorized deposit card unavailable");
-    const firstCharge=Temporal.Instant.fromEpochMilliseconds(paidAt*1000).toZonedDateTimeISO("America/New_York").add({months:1});
     // A retry may arrive after Stripe's idempotency key expires or after cancellation.
     let subscription:Stripe.Subscription|undefined;
     for await(const sub of stripe.subscriptions.list({customer:order.stripe_customer,status:"all",limit:100})){
@@ -47,10 +61,11 @@ export async function settleInvoice(invoice:Stripe.Invoice){
     value(await db.from("store_orders").update({subscription_id:subscription.id,subscription_status:subscription.status})
       .eq("id",order.id).is("subscription_id",null));
   }
-  value(await db.from("system_projects").update({step:6,paid_at:new Date(paidAt*1000).toISOString()}).eq("id",p.id).eq("step",5));
+  value(await db.from("system_projects").update({step:6,paid_at:new Date(paidAt*1000).toISOString(),
+    first_monthly_charge_at:order.checkout_authorization?.monthly_autopay?firstCharge.toInstant().toString():null}).eq("id",p.id).eq("step",5));
 }
 
-export async function projectPayment(req:Request, body:{project:string,action:string,total?:number}){
+export async function projectPayment(req:Request, body:{project:string,action:string,total?:number,installment?:string}){
   const token=req.headers.get("authorization")?.replace(/^Bearer /i,"") || "";
   const {data:{user}}=await db.auth.getUser(token);
   if(!user) throw new Error("Sign in first");
@@ -82,32 +97,38 @@ export async function projectPayment(req:Request, body:{project:string,action:st
   const action=body.action;
   if(!["quote","pay","charge","sync"].includes(action) || p.step!==5 ||
     (action==="pay" && !buyer) || (action==="charge" && (!staff || !p.charge_authorized))) throw new Error("Payment unavailable");
-  if(action==="sync" && !p.invoice_id)return {paid:false};
+  const midpoint=p.setup_plan==="40-30-30" && !p.midpoint_paid_at;
+  const purpose=midpoint?"setup-midpoint":"setup-balance";
+  if(p.setup_plan==="40-30-30" && body.installment!==(midpoint?"midpoint":"final"))throw new Error("Refresh the installment");
+  const invoiceColumn=midpoint?"midpoint_invoice_id":"invoice_id";
+  const invoiceId=p[invoiceColumn];
+  const invoiceKey=midpoint?p.id+"-midpoint":p.id;
+  if(action==="sync" && !invoiceId)return {paid:false};
   let invoice:Stripe.Invoice;
-  if(p.invoice_id)invoice=await stripe.invoices.retrieve(p.invoice_id);
+  if(invoiceId)invoice=await stripe.invoices.retrieve(invoiceId);
   else {
     // Recover a previously created draft if saving its ID was interrupted.
     let existing:Stripe.Invoice|undefined;
     for await(const inv of stripe.invoices.list({customer:o.stripe_customer,limit:100})){
-      if(inv.metadata?.system_project===p.id && inv.metadata?.purpose==="setup-balance"){existing=inv;break;}
+      if(inv.metadata?.system_project===p.id && inv.metadata?.purpose===purpose){existing=inv;break;}
     }
     invoice=existing ?? await stripe.invoices.create({customer:o.stripe_customer,collection_method:"send_invoice",days_until_due:7,
       pending_invoice_items_behavior:"exclude",auto_advance:false,automatic_tax:{enabled:true},
-      metadata:{system_project:p.id,purpose:"setup-balance"}},{idempotencyKey:"system-invoice-"+p.id});
-    value(await db.from("system_projects").update({invoice_id:invoice.id}).eq("id",p.id).select("id").single());
+      metadata:{system_project:p.id,purpose}},{idempotencyKey:"system-invoice-"+invoiceKey});
+    value(await db.from("system_projects").update({[invoiceColumn]:invoice.id}).eq("id",p.id).select("id").single());
   }
   if(action==="sync" && invoice.status!=="paid")return {paid:false};
   if(invoice.status==="draft"){
     if(!invoice.lines.data.length){
       await stripe.invoiceItems.create({customer:o.stripe_customer,invoice:invoice.id,
-        pricing:{price:installmentPrice(o.offer,"balance")},quantity:1,
-        description:o.title+" · Final 60% setup balance"},{idempotencyKey:"system-item-"+p.id});
+        pricing:{price:installmentPrice(o.offer,p.setup_plan==="40-30-30"?"half":"balance")},quantity:1,
+        description:o.title+(midpoint?" · Midpoint demo (30%)":p.setup_plan==="40-30-30"?" · Final setup payment (30%)":" · Final setup payment (60%)")},{idempotencyKey:"system-item-"+invoiceKey});
     }
     invoice=await stripe.invoices.retrieve(invoice.id!);
-    if(invoice.subtotal!==p.balance_cents)throw new Error("Invoice amount requires review");
-    invoice=await stripe.invoices.finalizeInvoice(invoice.id!,{auto_advance:false},{idempotencyKey:"system-final-"+p.id});
+    if(invoice.subtotal!==installment(p,midpoint))throw new Error("Invoice amount requires review");
+    invoice=await stripe.invoices.finalizeInvoice(invoice.id!,{auto_advance:false},{idempotencyKey:"system-final-"+invoiceKey});
   }
-  if(invoice.customer!==o.stripe_customer || invoice.subtotal!==p.balance_cents || invoice.currency!=="usd")throw new Error("Invoice mismatch");
+  if(invoice.customer!==o.stripe_customer || invoice.subtotal!==installment(p,midpoint) || invoice.currency!=="usd")throw new Error("Invoice mismatch");
   if(invoice.status==="paid"){await settleInvoice(invoice);return {paid:true};}
   if(invoice.status!=="open")throw new Error("Invoice unavailable");
   if(!o.buyer_name?.trim() || !o.email || !o.contact_phone || !o.checkout_authorization)throw new Error("Purchase contact or authorization missing");

@@ -78,3 +78,60 @@
 }
 body.checkout-page #privacy-banner{position:static;width:calc(100% - 40px);max-width:564px;margin:0 auto 28px;box-shadow:none;max-height:none}
 body.checkout-page:has(#privacy-banner:not([hidden])){padding-bottom:0}
+
+/* The order breakdown stays beside the active desktop checkout step. */
+.checkout-intro #order-review {display:none}
+@media(min-width:900px) {
+  .checkout-page .checkout-layout:has(.has-offer) {
+    width:min(100%,1280px);
+    padding:clamp(24px,3vw,48px) 32px 64px;
+  }
+  .checkout-page .checkout-card.has-offer {
+    display:grid;
+    grid-template-columns:minmax(240px,.78fr) minmax(0,1.5fr);
+    align-items:start;
+    column-gap:clamp(28px,4vw,64px);
+    padding:clamp(28px,3vw,48px);
+  }
+  .checkout-card.has-offer > .purchase-steps {grid-column:1/-1;margin:0 0 32px}
+  .checkout-card.has-offer > .checkout-intro {grid-column:1;position:sticky;top:90px}
+  .checkout-card.has-offer > :is(.checkout-order,#payment-panel) {
+    grid-column:2;
+    min-width:0;
+    border:0;
+    border-left:1px solid #dce4ed;
+    padding:0 0 0 clamp(24px,3vw,44px);
+    margin:0;
+  }
+  .checkout-card.has-offer > #payment-panel:empty {display:none}
+  .checkout-intro #order-review {display:block;margin-top:22px}
+  .checkout-intro #order-review :is(#promo-field,.checkout-note) {display:none}
+  .checkout-intro #order-review h2 {font-size:1rem;margin:0 0 12px}
+  .checkout-intro #items {margin:0}
+  .checkout-intro #items > div,.checkout-intro .checkout-total {
+    display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:9px 0;
+  }
+  .checkout-intro dd {margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .checkout-intro #items {font-size:.94rem;line-height:1.5;color:#435968}
+  .checkout-intro .checkout-total {background:#ecf1f7;border-radius:10px;margin:14px 0 0;padding:14px;color:#132f4f}
+  .checkout-page #payment-panel .reimage-payment {margin:0;border:0;padding:0}
+  .checkout-page #payment-panel .balance-choices {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .checkout-page #payment-panel .balance-choices legend {margin-bottom:8px}
+  .checkout-page #payment-panel .balance-choices label {margin:0;min-width:0}
+}
+@layer reimage-typography {
+  body.checkout-page .checkout-intro #order-review h2 {
+    margin:0 0 12px!important;font-size:1rem!important;line-height:1.35!important;text-transform:none!important;
+  }
+  body.checkout-page #payment-panel input:is([type=radio],[type=checkbox]) {
+    min-height:0!important;width:18px!important;height:18px!important;padding:0!important;
+    border:1.5px solid #8399ab!important;border-radius:4px!important;background:white!important;
+  }
+  body.checkout-page #payment-panel input[type=radio] {border-radius:50%!important}
+  body.checkout-page #payment-panel input:is([type=radio],[type=checkbox]):checked {
+    background:#033772!important;border-color:#033772!important;box-shadow:inset 0 0 0 3px white!important;
+  }
+  body.checkout-page #payment-panel label:has(input:focus-visible) {
+    outline:2px solid #0e417c;outline-offset:3px;
+  }
+}

@@ -29,8 +29,9 @@ async function loadCheckout() {
     get('back').textContent = 'Explore products';
     return;
   }
+  document.querySelector('.checkout-card').classList.add('has-offer');
   const offer = offers[sku];
-  const {showSteps} = await import('./branded-checkout.js?v=4');
+  const {showSteps} = await import('./branded-checkout.js?v=5');
   const steps = get('checkout-steps');
   steps.hidden = false;
   showSteps(steps, 0, sku.startsWith('discover'));
@@ -55,6 +56,7 @@ async function loadCheckout() {
     value.textContent = money(cents);
     row.append(term, value);
     get('items').append(row);
+    return row;
   }
   const promo = get('promo-code');
   const eligible = ['foundation','business-hub','operations'].includes(sku);
@@ -78,7 +80,7 @@ async function loadCheckout() {
     if(system){
       const deposit = Math.round((offer.once-discount)*.4);
 
-      item('Due after preview approval (60%)',offer.once-discount-deposit);
+      item('Remaining setup · one 60% or two 30% payments',offer.once-discount-deposit).id='remaining-setup';
       item('Monthly service starting one calendar month after final payment',recurring);
       get('total-label').textContent='40% deposit today';
       get('total').textContent=money(deposit);
@@ -166,19 +168,34 @@ form.onsubmit=async event=>{
   if (button.disabled || button.hidden) return;
   button.disabled=true;
   try {
-    const {mountPurchase,showSteps}=await import('./branded-checkout.js?v=4');
+    const {mountPurchase,showSteps}=await import('./branded-checkout.js?v=5');
     const {offers}=JSON.parse(get('checkout-catalog').textContent);
     const details=Object.fromEntries(new FormData(form));
+    const review=get('order-review');
+    const wasHidden=review.hidden;
+    const intro=document.querySelector('.checkout-intro');
+    const remaining=get('remaining-setup');
+    const planLabel=remaining?.querySelector('dt');
+    const originalLabel=planLabel?.textContent;
+    function restoreReview(){
+      form.prepend(review);review.hidden=wasHidden;
+      if(planLabel)planLabel.textContent=originalLabel;
+    }
+    intro.append(review);review.hidden=false;
     form.hidden=true;get('summary').hidden=true;
+    get('payment-panel').onchange=event=>{
+      if(planLabel && event.target.name==='setupPlan')planLabel.textContent=event.target.value==='40-30-30'
+        ?'Remaining setup · two 30% installments':'Remaining setup · final 60% payment';
+    };
     mountPurchase(get('payment-panel'),{sku,offer:offers[sku],steps:get('checkout-steps'),
-      back:()=>{get('payment-panel').replaceChildren();get('summary').hidden=false;form.hidden=false;button.disabled=false;button.focus();showSteps(get('checkout-steps'),sku.startsWith('discover')?1:0,sku.startsWith('discover'));},
+      back:()=>{restoreReview();get('payment-panel').replaceChildren();get('summary').hidden=false;form.hidden=false;button.disabled=false;button.focus();showSteps(get('checkout-steps'),sku.startsWith('discover')?1:0,sku.startsWith('discover'));},
       async createSession(contact){
         const response=await fetch(endpoint+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({systemTerms:'split-v2',offer:sku,...details,...contact})});
+          body:JSON.stringify({systemTerms:'split-v3',offer:sku,...details,...contact})});
         const result=await response.json();if(!response.ok || !result.clientSecret)throw new Error(result.error || 'Unable to start your payment.');
         return result;
       },complete:()=>location.assign('/checkout.html?paid=1')});
     get('checkout-steps').scrollIntoView({block:'start'});
-  }catch(error){get('summary').hidden=false;form.hidden=false;get('feedback').textContent=error.message;button.disabled=false;}
+  }catch(error){form.prepend(get('order-review'));get('order-review').hidden=sku.startsWith('discover');get('summary').hidden=false;form.hidden=false;get('feedback').textContent=error.message;button.disabled=false;}
 };
 window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });

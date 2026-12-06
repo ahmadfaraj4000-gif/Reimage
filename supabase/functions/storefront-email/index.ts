@@ -22,6 +22,7 @@ Deno.serve(async req => {
       if (row.event==='purchase' && ['foundation','business-hub','operations'].includes(row.offer)){
         const {data,error}=await db.from('store_orders').select('stages,checkout_authorization').eq('id',row.order_id).single();
         if(error)throw error;
+        row.setupPlan=data?.checkout_authorization?.setup_plan;
         row.monthlyAutopay=data?.checkout_authorization?.monthly_autopay===true;
         row.split=data?.stages?.[0]==='System project tracker';
       }

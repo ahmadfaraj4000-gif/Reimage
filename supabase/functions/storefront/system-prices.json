@@ -1,14 +1,17 @@
 {
   "foundation": {
     "deposit": "price_1UjXjWPKw66Pd4QDZ5G7e9NR",
-    "balance": "price_1UjXjYPKw66Pd4QDZ0C6pgqW"
+    "balance": "price_1UjXjYPKw66Pd4QDZ0C6pgqW",
+    "half": "price_1UjbCYPKw66Pd4QDkkgA9038"
   },
   "business-hub": {
     "deposit": "price_1UjXjZPKw66Pd4QD9URYi7D4",
-    "balance": "price_1UjXjbPKw66Pd4QDSuLoF6SH"
+    "balance": "price_1UjXjbPKw66Pd4QDSuLoF6SH",
+    "half": "price_1UjbCZPKw66Pd4QD0hBWgEqx"
   },
   "operations": {
     "deposit": "price_1UjXjdPKw66Pd4QDhvpKrWEt",
-    "balance": "price_1UjXjePKw66Pd4QDPZVxKgCn"
+    "balance": "price_1UjXjePKw66Pd4QDPZVxKgCn",
+    "half": "price_1UjbCaPKw66Pd4QDNJuy3SGR"
   }
 }
