@@ -104,7 +104,7 @@ async function webhook(event:Stripe.Event) {
   const meta = session.metadata || {};
   const sku = meta.source==="reimage-storefront" ? meta.offer : oldLinks[String(session.payment_link)];
   if(!Object.hasOwn(offers,sku)) return;
-  if(event.type==="checkout.session.expired") {
+  if(event.type==="checkout.session.expired" || event.type==="checkout.session.async_payment_failed") {
     if(meta.reservation) checked(await db.from(sku==="discover-first"?"store_first_pick":"store_feature_reservations").delete().eq("token",meta.reservation));
     return;
   }
@@ -276,7 +276,7 @@ Deno.serve(async req=>{
       offer.weekly?"Six-month contract, billed weekly. Billing stops six months from purchase. Continuing requires a new contract.":"Review your order and payment schedule above.";
     const session=embedded?await brandedSession(key,sku,metadata,contactEmail,contactPhone,body.approval,Boolean(accountEmail)):await stripe.checkout.sessions.create({
       ...(accountEmail?{customer_email:accountEmail}:{}),
-      mode:recurring?"subscription":"payment",payment_method_types:["card"],metadata,phone_number_collection:{enabled:true},
+      mode:recurring?"subscription":"payment",metadata,phone_number_collection:{enabled:true},
       ...(recurring?{subscription_data:{metadata}}:{}),
       ...(split?{customer_creation:"always",payment_intent_data:{setup_future_usage:"off_session"}}:{}),
       line_items:split?[depositItem(sku,metadata)]:prices[sku as keyof typeof prices].map(price=>({price,quantity:1})),

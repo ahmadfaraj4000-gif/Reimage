@@ -10,7 +10,9 @@ export async function brandedSession(key:string, sku:string, metadata:Record<str
   metadata.balance_authorization=split?approval:"self";
   metadata.checkout_phone=buyerPhone;
   return await client.checkout.sessions.create({
-    ui_mode:"elements",mode:recurring?"subscription":"payment",allowed_payment_method_types:["card"],
+    ui_mode:"elements",mode:recurring?"subscription":"payment",
+    // System agreements authorize future installments and maintenance on the saved card.
+    ...(split ? {allowed_payment_method_types:["card" as const]} : {}),
     customer_email:email,metadata,billing_address_collection:"required",automatic_tax:{enabled:!sku.startsWith("discover")},
     ...(split?{customer_creation:"always",payment_intent_data:{setup_future_usage:"off_session"}}:{}),
     ...(recurring?{subscription_data:{metadata:{source:metadata.source,offer:sku,...(metadata.reservation?{reservation:metadata.reservation}:{})}}}:{}),

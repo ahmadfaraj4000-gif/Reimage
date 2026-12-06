@@ -6229,3 +6229,10 @@ body.discover-plans-page .bundle-price + .bundle-primary { margin-block-start: c
 }
 .discover-plans-page .discover-back:hover {background:#edf5ff;border-color:#8db7e3}
 .discover-plans-page .discover-back:focus-visible {outline:3px solid #076fd9;outline-offset:3px}
+
+@media (min-width: 860px) {
+  .home-page.new-blue-home .portfolio-projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 859px) {
+  .home-page.new-blue-home .portfolio-projects { grid-template-columns: minmax(0, 1fr); }
+}
