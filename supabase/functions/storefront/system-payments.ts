@@ -19,12 +19,13 @@ function customPrice(sku:string,cents:number){
 }
 
 export function depositItem(sku:string,metadata:Record<string,string>){
+  if(metadata.setup_plan==="full")return {price_data:customPrice(sku,Number(metadata.setup_cents||offers[sku].once)),quantity:1};
   if(metadata.discount_code)return {price_data:customPrice(sku,Math.round(Number(metadata.setup_cents)*.4)),quantity:1};
   return {price:installmentPrice(sku,"deposit"),quantity:1};
 }
 
-export async function registerProject(orderId:string, sku:string, authorized:boolean, plan="40-60",total=offers[sku].once!){
-  value(await db.from("system_projects").upsert({order_id:orderId,title:offers[sku].title,charge_authorized:authorized,setup_plan:plan,setup_cents:total,balance_cents:total-Math.round(total*.4)},
+export async function registerProject(orderId:string, sku:string, authorized:boolean, plan="40-60",total=offers[sku].once!,paidAt?:string){
+  value(await db.from("system_projects").upsert({order_id:orderId,title:offers[sku].title,charge_authorized:authorized,setup_plan:plan,setup_cents:total,balance_cents:plan==="full"?0:total-Math.round(total*.4),...(plan==="full"?{paid_at:paidAt}:{})},
     {onConflict:"order_id",ignoreDuplicates:true}));
 }
 
@@ -32,6 +33,26 @@ function installment(p:{setup_plan:string,balance_cents:number,setup_cents:numbe
   if(p.setup_plan!=="40-30-30")return p.balance_cents;
   const first=Math.round(p.setup_cents*.3);
   return midpoint?first:p.balance_cents-first;
+}
+
+async function scheduleMaintenance(order:{id:string;offer:string;checkout_id:string;stripe_customer:string;checkout_authorization:{monthly_price:string}},projectId:string,firstCharge:Temporal.ZonedDateTime){
+    const stripe=new Stripe(Deno.env.get("STOREFRONT_STRIPE_KEY")!);
+    const deposit=await stripe.checkout.sessions.retrieve(order.checkout_id,{expand:["payment_intent"]});
+    const intent=deposit.payment_intent as Stripe.PaymentIntent;
+    if(deposit.customer!==order.stripe_customer || intent.setup_future_usage!=="off_session" ||
+      typeof intent.payment_method!=="string")throw new Error("Authorized deposit card unavailable");
+    // A retry may arrive after Stripe's idempotency key expires or after cancellation.
+    let subscription:Stripe.Subscription|undefined;
+    for await(const sub of stripe.subscriptions.list({customer:order.stripe_customer,status:"all",limit:100})){
+      if(sub.metadata.system_project===projectId){subscription=sub;break;}
+    }
+    subscription??=await stripe.subscriptions.create({customer:order.stripe_customer,
+      items:[{price:order.checkout_authorization.monthly_price}],collection_method:"charge_automatically",
+      default_payment_method:intent.payment_method,trial_end:Math.floor(firstCharge.epochMilliseconds/1000),
+      automatic_tax:{enabled:true},metadata:{source:"reimage-storefront",offer:order.offer,system_project:projectId}},
+      {idempotencyKey:"system-monthly-"+projectId});
+    value(await db.from("store_orders").update({subscription_id:subscription.id,subscription_status:subscription.status})
+      .eq("id",order.id).is("subscription_id",null));
 }
 
 export async function settleInvoice(invoice:Stripe.Invoice){
@@ -53,23 +74,7 @@ export async function settleInvoice(invoice:Stripe.Invoice){
   const order=p.store_orders;
   const firstCharge=Temporal.Instant.fromEpochMilliseconds(paidAt*1000).toZonedDateTimeISO("America/New_York").add({months:1});
   if(order.checkout_authorization?.monthly_autopay===true && !order.subscription_id){
-    const stripe=new Stripe(Deno.env.get("STOREFRONT_STRIPE_KEY")!);
-    const deposit=await stripe.checkout.sessions.retrieve(order.checkout_id,{expand:["payment_intent"]});
-    const intent=deposit.payment_intent as Stripe.PaymentIntent;
-    if(deposit.customer!==order.stripe_customer || intent.setup_future_usage!=="off_session" ||
-      typeof intent.payment_method!=="string")throw new Error("Authorized deposit card unavailable");
-    // A retry may arrive after Stripe's idempotency key expires or after cancellation.
-    let subscription:Stripe.Subscription|undefined;
-    for await(const sub of stripe.subscriptions.list({customer:order.stripe_customer,status:"all",limit:100})){
-      if(sub.metadata.system_project===p.id){subscription=sub;break;}
-    }
-    subscription??=await stripe.subscriptions.create({customer:order.stripe_customer,
-      items:[{price:order.checkout_authorization.monthly_price}],collection_method:"charge_automatically",
-      default_payment_method:intent.payment_method,trial_end:firstCharge.epochMilliseconds/1000,
-      automatic_tax:{enabled:true},metadata:{source:"reimage-storefront",offer:order.offer,system_project:p.id}},
-      {idempotencyKey:"system-monthly-"+p.id});
-    value(await db.from("store_orders").update({subscription_id:subscription.id,subscription_status:subscription.status})
-      .eq("id",order.id).is("subscription_id",null));
+    await scheduleMaintenance(order,p.id,firstCharge);
   }
   value(await db.from("system_projects").update({step:6,paid_at:new Date(paidAt*1000).toISOString(),
     first_monthly_charge_at:order.checkout_authorization?.monthly_autopay?firstCharge.toInstant().toString():null}).eq("id",p.id).eq("step",5));
@@ -89,6 +94,16 @@ export async function projectPayment(req:Request, body:{project:string,action:st
   if(!staff && !buyer)throw new Error("Project unavailable");
   if(body.action==="launch"){
     if(!staff || p.step!==6 || !p.paid_at) throw new Error("Launch unavailable");
+    if(p.setup_plan==="full"){
+      if(!o.checkout_authorization?.monthly_autopay)throw new Error("Monthly authorization missing");
+      if(!p.launched_at) value(await db.from("system_projects").update({launched_at:new Date().toISOString()}).eq("id",p.id).eq("step",6).is("launched_at",null));
+      const launch=value(await db.from("system_projects").select("launched_at").eq("id",p.id).single());
+      if(!launch?.launched_at)throw new Error("Missing domain launch timestamp");
+      const first=Temporal.Instant.from(launch.launched_at).toZonedDateTimeISO("America/New_York").add({days:30});
+      await scheduleMaintenance(o,p.id,first);
+      value(await db.from("system_projects").update({step:7,first_monthly_charge_at:first.toInstant().toString()}).eq("id",p.id).eq("step",6));
+      return {ok:true};
+    }
     if(!o.checkout_authorization?.monthly_autopay){
       const monthly=prices[o.offer as keyof typeof prices][1];
       let subscription:Stripe.Subscription|undefined;

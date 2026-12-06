@@ -32,7 +32,7 @@ async function loadCheckout() {
   }
   document.querySelector('.checkout-card').classList.add('has-offer');
   const offer = offers[sku];
-  const {showSteps,mountDiscount} = await import('./branded-checkout.js?v=7');
+  const {showSteps,mountDiscount} = await import('./branded-checkout.js?v=8');
   const steps = get('checkout-steps');
   steps.hidden = false;
   showSteps(steps, 0, sku.startsWith('discover'));
@@ -68,13 +68,8 @@ async function loadCheckout() {
     if(system){
       const deposit = Math.round((offer.once-discount)*.4);
 
-      item('Remaining setup · one 60% or two 30% payments',offer.once-discount-deposit).id='remaining-setup';
-      if(discount){
-        const midpoint=Math.round(appliedDiscount.setupCents*.3);
-        item('Two-payment option · midpoint 30%',midpoint);
-        item('Two-payment option · final 30%',appliedDiscount.setupCents-deposit-midpoint);
-      }
-      item('Monthly service starting one calendar month after final payment',recurring);
+      item('Remaining on recommended plan',offer.once-discount-deposit).id='remaining-setup';
+      item('Monthly maintenance',recurring).id='monthly-summary';
       get('total-label').textContent='40% deposit today';
       get('total').textContent=money(deposit);
       get('tax-note').hidden=false;
@@ -143,7 +138,7 @@ form.onsubmit=async event=>{
   if (button.disabled || button.hidden) return;
   button.disabled=true;
   try {
-    const {mountPurchase,showSteps}=await import('./branded-checkout.js?v=7');
+    const {mountPurchase,showSteps}=await import('./branded-checkout.js?v=8');
     const {offers}=JSON.parse(get('checkout-catalog').textContent);
     const details=Object.fromEntries(new FormData(form));
     let offer=offers[sku];
@@ -157,16 +152,27 @@ form.onsubmit=async event=>{
     const remaining=get('remaining-setup');
     const planLabel=remaining?.querySelector('dt');
     const originalLabel=planLabel?.textContent;
+    const deposit=Math.round(offer.once*.4);
+    function showPlan(plan){
+      if(!remaining)return;
+      const full=plan==='full';
+      planLabel.textContent=full?'Remaining setup':plan==='40-30-30'?'Remaining · two installments':'Remaining · after final approval';
+      remaining.querySelector('dd').textContent=money(full?0:offer.once-deposit);
+      get('total-label').textContent=full?'Full setup today':'40% deposit today';
+      get('total').textContent=money(full?offer.once:deposit);
+      get('monthly-summary').querySelector('dt').textContent=full?'Monthly maintenance · 30 days after launch':'Monthly maintenance · one calendar month after final payment';
+    }
     function restoreReview(){
+      showPlan('40-60');
       form.prepend(review);review.hidden=wasHidden;
       if(planLabel)planLabel.textContent=originalLabel;
     }
     intro.append(review);review.hidden=false;
     form.hidden=true;get('summary').hidden=true;
     get('payment-panel').onchange=event=>{
-      if(planLabel && event.target.name==='setupPlan')planLabel.textContent=event.target.value==='40-30-30'
-        ?'Remaining setup · two 30% installments':'Remaining setup · final 60% payment';
+      if(event.target.name==='setupPlan')showPlan(event.target.value);
     };
+    showPlan('40-60');
     mountPurchase(get('payment-panel'),{sku,offer,steps:get('checkout-steps'),
       back:()=>{restoreReview();get('payment-panel').replaceChildren();get('summary').hidden=false;form.hidden=false;button.disabled=false;button.focus();showSteps(get('checkout-steps'),sku.startsWith('discover')?1:0,sku.startsWith('discover'));},
       async createSession(contact){

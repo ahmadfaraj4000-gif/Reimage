@@ -107,7 +107,8 @@ async function webhook(event:Stripe.Event) {
   if(["split-v2","split-v3","split-v4"].includes(meta.system_terms) && !monthlyAutopay)throw new Error("Monthly authorization missing");
   const setupTotal=meta.discount_code?Number(meta.setup_cents):offer.once;
   if(meta.discount_code && (!isSystem(sku) || !Number.isSafeInteger(setupTotal) || setupTotal!<167 ||
-    session.amount_subtotal!==Math.round(setupTotal!*.4)))throw new Error("Discounted deposit mismatch");
+    session.amount_subtotal!==(meta.setup_plan==="full"?setupTotal:Math.round(setupTotal!*.4))))throw new Error("Discounted deposit mismatch");
+  if(meta.setup_plan==="full" && (session.amount_subtotal!==setupTotal || !monthlyAutopay || authorized))throw new Error("Full setup payment mismatch");
   const receipt=(branded || meta.authorization_version==="checkout-v1") && accepted?{version:meta.authorization_version,offer:sku,
     system_terms:meta.system_terms||null,setup_plan:meta.setup_plan||"40-60",...(meta.discount_code?{discount_code:meta.discount_code,setup_cents:setupTotal,list_setup_cents:Number(meta.list_setup_cents)}:{}),...(monthlyAutopay?{monthly_autopay:true,monthly_price:meta.monthly_price}:{}),admin_balance_charge:authorized,accepted_at:new Date(event.created*1000).toISOString()}:null;
   checked(await db.from("store_orders").upsert({
@@ -127,8 +128,8 @@ async function webhook(event:Stripe.Event) {
     if(!meta.agreement_id)throw new Error("Missing signed agreement");
     checked(await db.from("system_documents").update({order_id:order.id}).eq("id",meta.agreement_id).eq("kind","agreement").or("order_id.is.null,order_id.eq."+order.id).select("id").single());
   }
-  if(isSystem(sku) && splitTerms) await registerProject(order.id,sku,authorized,meta.setup_plan,setupTotal);
-  if(meta.system_terms==="split-v4")await recordInvoice(db,order.id,"Deposit",session.id,session.amount_total!,session.amount_subtotal!,event.created);
+  if(isSystem(sku) && splitTerms) await registerProject(order.id,sku,authorized,meta.setup_plan,setupTotal,new Date(event.created*1000).toISOString());
+  if(meta.system_terms==="split-v4")await recordInvoice(db,order.id,meta.setup_plan==="full"?"Paid in full":"Deposit",session.id,session.amount_total!,session.amount_subtotal!,event.created);
   if(order.contract_ends_at && typeof session.subscription==="string"){
     await new Stripe(env("STOREFRONT_STRIPE_KEY")).subscriptions.update(session.subscription,{
       cancel_at:Math.floor(Date.parse(order.contract_ends_at)/1000)
@@ -223,7 +224,7 @@ Deno.serve(async req=>{
       if(!category)return json({error:"Choose an active category."},400);
     }
     const split=isSystem(sku);
-    if(split && ((body.systemTerms!=="split-v4" || !["40-60","40-30-30"].includes(body.setupPlan)) || (embedded && body.monthlyAutopay!==true))) return json({error:"Please refresh the Systems checkout or contact RE IMAGE."},409);
+    if(split && ((body.systemTerms!=="split-v4" || !["40-60","40-30-30","full"].includes(body.setupPlan)) || (embedded && body.monthlyAutopay!==true))) return json({error:"Please refresh the Systems checkout or contact RE IMAGE."},409);
     if(split){
       if(promoCode){
         metadata.discount_code=promoCode;
@@ -233,7 +234,8 @@ Deno.serve(async req=>{
       const business=typeof body.businessName==="string"?body.businessName.trim():"";
       const buyer=typeof body.customerName==="string"?body.customerName.trim():"";
       if(!business || business.length>160 || !buyer || buyer.length>120)return json({error:"Enter the business name and customer full name."},400);
-      const contract={business,buyer,email:contactEmail,phone:contactPhone,system:offer.title,setup:setupCents!,monthly:offer.monthly!,split:body.setupPlan==="40-30-30",staff:body.approval==="staff",start:new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())};
+      if(body.setupPlan==="full" && body.approval!=="self")return json({error:"No installment authorization is needed for full payment."},400);
+      const contract={business,buyer,email:contactEmail,phone:contactPhone,system:offer.title,setup:setupCents!,monthly:offer.monthly!,full:body.setupPlan==="full",split:body.setupPlan==="40-30-30",staff:body.approval==="staff",start:new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())};
       const html=contractHtml(contract),hash=await digest(html);
       if(!embedded)return json({error:"Use the on-site agreement and payment form."},400);
       if(body.agreementPreview===true)return json({html,digest:hash});

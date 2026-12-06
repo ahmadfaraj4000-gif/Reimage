@@ -1,0 +1,18 @@
+@layer reimage-typography {
+ body.billing-policy #billing-document {box-sizing:border-box;display:grid;grid-template-columns:minmax(160px,230px) minmax(0,720px);gap:clamp(28px,5vw,80px);align-items:start;justify-content:start;width:100%;max-width:none;margin:0;padding:clamp(88px,8vw,126px) clamp(20px,5vw,84px) 64px;background:white;text-align:left}
+ #billing-document aside {position:sticky;top:88px;display:grid;gap:10px;padding:4px 20px 10px 0;border-right:1px solid #dce3eb}
+ #billing-document aside a {font-size:14px!important;color:#264766;text-decoration:none}
+ #billing-document aside a:hover {text-decoration:underline}
+ body.billing-policy #billing-document :is(article,section,h1,h2,p,dl,dt,dd) {max-width:none!important;min-height:0!important;text-align:left!important;transform:none!important;text-transform:none!important;letter-spacing:normal!important}
+ body.billing-policy #billing-document section {display:block!important;position:static!important;margin:0!important;padding:22px 0!important;border:0;border-top:1px solid #dae2ea;background:transparent!important;scroll-margin-top:84px}
+ body.billing-policy #billing-document h1 {font-size:clamp(27px,2.3vw,34px)!important;line-height:1.2!important;margin:0 0 9px!important}
+ body.billing-policy #billing-document h2 {font-size:19px!important;line-height:1.35!important;margin:0 0 7px!important}
+ body.billing-policy #billing-document :is(p,dt,dd) {font-size:16px!important;line-height:1.6!important;margin:0 0 10px!important;color:#283d50!important}
+ body.billing-policy #billing-document article>p {margin-bottom:26px!important}
+ body.billing-policy #billing-document dt {font-weight:650!important;margin:14px 0 2px!important}
+ @media(max-width:740px){body.billing-policy #billing-document{display:block;padding:84px 20px 40px}#billing-document aside{display:none}}
+}
+@layer reimage-typography {
+ body.billing-policy #billing-document {padding:32px clamp(24px,5vw,84px) 64px!important}
+ @media(max-width:740px){body.billing-policy #billing-document{display:block!important;padding:24px 20px 40px!important}}
+}
