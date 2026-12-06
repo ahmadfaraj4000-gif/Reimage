@@ -19,22 +19,21 @@ export async function optimizePublicImages(dist) {
   async function sources(file) {
     if (variants.has(file)) return variants.get(file);
     const stat = await fs.stat(file).catch(() => null);
-    let result = '';
+    const candidates = [];
     if (stat?.size >= 90000 && file !== logo) {
       const { width } = await sharp(file).metadata();
       const relative = path.relative(dist, file);
       const widths = [...new Set([560, 960, 1600].map(size => Math.min(size, width)))];
-      const candidates = [];
       for (const size of widths) {
         const target = path.join(previews, relative + '.' + size + '.webp');
         await fs.mkdir(path.dirname(target), { recursive: true });
         await sharp(file).resize({ width: size }).webp({ quality: 82 }).toFile(target);
-        candidates.push('/assets/' + path.relative(assets, target).split(path.sep).map(encodeURIComponent).join('/') + ' ' + size + 'w');
+        const src = '/assets/' + path.relative(assets, target).split(path.sep).map(encodeURIComponent).join('/');
+        candidates.push({ src, size });
       }
-      result = candidates.join(', ');
     }
-    variants.set(file, result);
-    return result;
+    variants.set(file, candidates);
+    return candidates;
   }
 
   function collect(node, items) {
@@ -54,7 +53,10 @@ export async function optimizePublicImages(dist) {
       const url = new URL(attr.src, new URL(path.relative(dist, filename), 'https://reimagebs.com/'));
       if (url.origin !== 'https://reimagebs.com' || !/^\/(?:assets\/.*|[\w-]+)\.(png|jpe?g)$/i.test(url.pathname)) continue;
       const file = path.join(dist, decodeURIComponent(url.pathname));
-      const srcset = await sources(file);
+      const version = url.searchParams.get('v');
+      const suffix = version ? '?v=' + encodeURIComponent(version) : '';
+      const candidates = await sources(file);
+      const srcset = candidates.map(({ src, size }) => src + suffix + ' ' + size + 'w').join(', ');
       let attributes = srcset ? ' srcset="' + srcset + '" sizes="(max-width: 700px) 94vw, (max-width: 1100px) 80vw, 1100px"' : '';
       const inMain = (() => { for (let p = node.parentNode; p; p = p.parentNode) if (p.tagName === 'main') return true; return false; })();
       if (inMain && !attr.loading && !attr.fetchpriority && ['our-work.html', 'index.html', 'products.html'].includes(path.basename(filename)) &&
