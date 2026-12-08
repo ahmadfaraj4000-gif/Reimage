@@ -96,6 +96,15 @@ const snapshot = {
 
 // Legacy URL corrections use the repository catalog. Publication is controlled by the CMS.
 const repositoryCatalog = JSON.parse(fs.readFileSync(path.join(root, 'marketplace-data.json'), 'utf8'));
+
+// Publish the repository listing until the Lawyer Services category is provisioned in the CMS.
+if (!snapshot.categories.some(category => category.slug === 'lawyer-services')) {
+  snapshot.categories.push(repositoryCatalog.categories.find(category => category.slug === 'lawyer-services'));
+  if (!snapshot.businesses.some(business => business.slug === 'ollennu-associates')) {
+    snapshot.businesses.push(repositoryCatalog.businesses.find(business => business.slug === 'ollennu-associates'));
+  }
+}
+
 // Migrate known previous destinations while preserving future CMS edits.
 const previousDestinations = {
   'bethaney-brenner-dmd': /^https?:\/\/(?:www\.)?theburlingtondentist\.com\/?$/i,

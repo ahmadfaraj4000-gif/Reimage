@@ -970,3 +970,11 @@ body.marketplace-page a.back-link { color: var(--market-blue); }
 @media (max-width:360px) {
   .discover-filters .directory-filters { padding:4px; }
 }
+
+/* Display the gold wordmark on the firm's navy background. */
+.business-logo-stage--ollennu-associates {
+  background: #111f45;
+}
+.discover-directory .business-logo-stage--ollennu-associates {
+  padding-inline: 6%;
+}

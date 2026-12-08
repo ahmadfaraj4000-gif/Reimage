@@ -66,6 +66,7 @@ function faqSection(faqs, title) {
 
 
 const logoAssets = {
+  'ollennu-associates': 'assets/marketplace/logos/ollennu-associates.png',
   'da-candy-shop': 'assets/marketplace/logos/da-candy-shop.webp',
   'munroes-tire-service': 'assets/marketplace/logos/munroes-tire-service.png',
   'vendetta': 'assets/marketplace/logos/vendetta-wordmark-pink.svg',
