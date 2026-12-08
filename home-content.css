@@ -264,8 +264,8 @@ body.home-page #home .btn.home-resource-button:focus-visible {
 
 @media (min-width: 981px) {
   .home-page.new-blue-home #home .funnel-hero {
-    min-height: clamp(270px, 41svh, 420px) !important;
-    padding-block: clamp(24px, 3.5svh, 40px) !important;
+    min-height: clamp(311px, 47.15svh, 483px) !important;
+    padding-block: clamp(47px, calc(4svh + 20px), 66px) !important;
   }
 
   .home-page.new-blue-home #home .funnel-hero h1 {
