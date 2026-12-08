@@ -5504,6 +5504,23 @@ body.public-unified .bundle-summary {
 	align-items: flex-start;
 }
 
+/* System plan names pair the Reimage mark with the plan in title case. */
+.system-plan-name {
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+	margin: 0 0 20px;
+	color: #123757;
+	font-size: 1rem;
+	line-height: 1.25;
+}
+
+.system-plan-name img {
+	width: 24px;
+	height: 24px;
+	object-fit: contain;
+}
+
 body.public-unified .bundle-eyebrow {
 	display: inline-flex;
 	align-items: center;
