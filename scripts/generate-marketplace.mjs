@@ -332,13 +332,12 @@ function generateHub() {
   // Restore the published slots on either side of Anchor's former spot.
   const restoredSlots = ['andaleeb-enterprises', 'bethaney-brenner-dmd', 'comma-vintage'];
 
-  function discoverOrder(businesses, directory) {
+  function discoverOrder(businesses) {
     const slugs = new Set(businesses.map(business => business.slug));
     const reserved = new Set([...lastChoices, ...restoredSlots]);
-    const ordered = [...new Set([...firstChoices, directory ? 'lunch-box' : foodPick, ...slugs])].filter(slug => slugs.has(slug) && !reserved.has(slug));
-    const firstRestoredIndex = directory ? 9 : 7;
-    ordered.splice(firstRestoredIndex, 0, ...restoredSlots.filter(slug => slugs.has(slug)));
-    if (directory) ordered.push(...lastChoices.filter(slug => slugs.has(slug)));
+    const ordered = [...new Set([...firstChoices, 'lunch-box', ...slugs])].filter(slug => slugs.has(slug) && !reserved.has(slug));
+    ordered.splice(9, 0, ...restoredSlots.filter(slug => slugs.has(slug)));
+    ordered.push(...lastChoices.filter(slug => slugs.has(slug)));
     for (const [first, second] of [
       ['fish-n-tingz', 'fusion-health-juice-bar'],
       ['action-audio', 'lories-african-hair-braiding'],
@@ -360,11 +359,11 @@ function generateHub() {
         ordered.splice(ordered.indexOf(nextListing), 0, listing);
       }
     }
-    if (directory && ordered.includes('jam-roc') && ordered.includes('mi-buen-pastor-mexican-fusion')) {
+    if (ordered.includes('jam-roc') && ordered.includes('mi-buen-pastor-mexican-fusion')) {
       ordered.splice(ordered.indexOf('jam-roc'), 1);
       ordered.splice(ordered.indexOf('mi-buen-pastor-mexican-fusion') + 1, 0, 'jam-roc');
     }
-    if (directory && ordered.includes('las-tortas-mx')) {
+    if (ordered.includes('las-tortas-mx')) {
       const neighbors = ['andaleeb-enterprises', 'vendetta'].filter(slug => ordered.includes(slug));
       for (const slug of neighbors) ordered.splice(ordered.indexOf(slug), 1);
       ordered.splice(ordered.indexOf('las-tortas-mx'), 0, ...neighbors);
@@ -372,16 +371,14 @@ function generateHub() {
     return ordered.map(slug => businessMap.get(slug));
   }
 
-  const centralConnecticutBusinesses = discoverOrder(data.businesses.filter(business => business.regionRank < 4), true);
+  const centralConnecticutBusinesses = discoverOrder(data.businesses.filter(business => business.regionRank < 4));
   const beyondBusinesses = data.businesses.filter(business => business.regionRank === 4);
-  const featuredBusinesses = [...new Set([...firstChoices, ...data.categories.map(category => category.featured), ...restoredSlots])]
-    .map(slug => businessMap.get(slug)).filter(business => business && business.regionRank < 4);
-  const leadingPicks = ['car-craft-auto-body-towing', 'rent-me-ct', 'fish-n-tingz', 'the-patio',
-    'dr-frank-aieta', 'bethaney-brenner-dmd', 'ollennu-associates',
-    'munroes-tire-service', 'tuff-cuts', 'da-candy-shop'];
-  const remainingPicks = discoverOrder(featuredBusinesses, false).map(business => business.slug)
-    .filter(slug => slug !== 'vendetta' && !leadingPicks.includes(slug));
-  const featured = [...leadingPicks, ...remainingPicks, 'vendetta'].map(slug => businessMap.get(slug)).filter(Boolean);
+  const pickOrder = [
+    'car-craft-auto-body-towing', 'rent-me-ct', 'fish-n-tingz', 'bethaney-brenner-dmd',
+    'ollennu-associates', 'dr-frank-aieta', 'comma-vintage', 'munroes-tire-service',
+    'da-candy-shop', 'techniq-skin-beauty', 'andaleeb-enterprises', 'tuff-cuts', 'vendetta'
+  ];
+  const featured = pickOrder.map(slug => businessMap.get(slug)).filter(Boolean);
   const filterCategories = [...data.categories].sort((a, b) => Number(b.slug === 'clothing-accessories') - Number(a.slug === 'clothing-accessories'));
   const embedded = escapeJson({ categories: data.categories, businesses: data.businesses.map((business) => ({ slug: business.slug, name: business.name, categories: business.categories, locationKey: business.locationKey, regionRank: business.regionRank, specialties: business.specialties, tags: business.tags, shortBio: business.shortBio })) });
   const picked = new Set(featured.map(business => business.slug));
