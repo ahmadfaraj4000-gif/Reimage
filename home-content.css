@@ -281,7 +281,17 @@ body.home-page #home .btn.home-resource-button:focus-visible {
   }
 
   body.home-page.new-blue-home #home #work {
+    width: min(1180px, calc(100% - 40px));
     padding-top: clamp(24px, 3.5svh, 38px);
+    padding-bottom: clamp(70.4px, 7.2vw, 99.2px);
+  }
+
+  .weekly-content {
+    padding-block: clamp(38.4px, 4.8vw, 67.2px);
+  }
+
+  .home-product {
+    padding-top: clamp(25.6px, 4vw, 51.2px);
   }
 
   .home-page.new-blue-home #work .section-heading {
