@@ -377,6 +377,7 @@ function generateHub() {
   const featuredBusinesses = [...new Set([...firstChoices, ...data.categories.map(category => category.featured), ...restoredSlots])]
     .map(slug => businessMap.get(slug)).filter(business => business && business.regionRank < 4);
   const leadingPicks = ['car-craft-auto-body-towing', 'rent-me-ct', 'fish-n-tingz', 'the-patio',
+    'dr-frank-aieta', 'bethaney-brenner-dmd', 'ollennu-associates',
     'munroes-tire-service', 'tuff-cuts', 'da-candy-shop'];
   const remainingPicks = discoverOrder(featuredBusinesses, false).map(business => business.slug)
     .filter(slug => slug !== 'vendetta' && !leadingPicks.includes(slug));
