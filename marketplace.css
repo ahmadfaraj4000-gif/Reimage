@@ -923,7 +923,6 @@ body.marketplace-page a.back-link { color: var(--market-blue); }
 .marketplace-hub .discover-directory .directory-section { padding: 0 0 36px; }
 .discover-directory .active-filters { margin: 0 0 14px; }
 .discover-directory .business-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; }
-.discover-directory .starts-regular-list { grid-column-start: 1; }
 .discover-directory .business-card { border-radius: 14px; box-shadow: none; }
 .discover-directory .business-card__media { aspect-ratio: 1.95; }
 .discover-directory .business-logo-stage { padding: 34px 20px 6px; }

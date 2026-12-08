@@ -122,14 +122,9 @@
     categoryFilter.value = state.category;
 
     let visible = 0;
-    let sawRegular = false;
     for (const card of businessGrid.querySelectorAll('[data-business-card]')) {
       card.hidden = !cardMatches(card);
-      const regular = !card.classList.contains('business-card--featured');
-      card.classList.toggle('starts-regular-list', !card.hidden && regular && !sawRegular);
-      if (card.hidden) continue;
-      visible++;
-      if (regular) sawRegular = true;
+      if (!card.hidden) visible++;
     }
     if (resultsCount) resultsCount.textContent = `${visible} ${visible === 1 ? 'business' : 'businesses'}`;
     if (emptyState) emptyState.hidden = visible !== 0;
