@@ -718,7 +718,9 @@ function write(relativePath, contents) {
 }
 
 function updateHomepageBanner() {
-  const clients = data.businesses.map(business => ({ name: business.name, url: profileUrl(business.slug) }));
+  const clients = data.businesses
+    .filter(business => business.slug !== 'jam-roc')
+    .map(business => ({ name: business.name, url: profileUrl(business.slug) }));
   function track(duplicate) {
     const items = clients.map(client =>
       `            <li><a href="${escapeHtml(client.url)}"${duplicate ? ' tabindex="-1"' : ''}>${escapeHtml(client.name)}</a></li>`
