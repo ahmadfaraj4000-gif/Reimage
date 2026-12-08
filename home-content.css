@@ -261,3 +261,36 @@ body.home-page #home .btn.home-resource-button:focus-visible {
   outline: 2px solid #0755a6;
   outline-offset: 3px;
 }
+
+@media (min-width: 981px) {
+  .home-page.new-blue-home #home .funnel-hero {
+    min-height: clamp(270px, 41svh, 420px) !important;
+    padding-block: clamp(24px, 3.5svh, 40px) !important;
+  }
+
+  .home-page.new-blue-home #home .funnel-hero h1 {
+    max-width: 42ch !important;
+  }
+
+  .home-page.new-blue-home #home .client-proof {
+    padding-block: clamp(16px, 2.4svh, 24px) 12px;
+  }
+
+  .home-page.new-blue-home #home .client-proof h2 {
+    margin-bottom: 12px !important;
+  }
+
+  body.home-page.new-blue-home #home #work {
+    padding-top: clamp(24px, 3.5svh, 38px);
+  }
+
+  .home-page.new-blue-home #work .section-heading {
+    max-width: 90ch;
+    margin-bottom: 20px;
+  }
+
+  .home-page.new-blue-home #work .section-heading p {
+    max-width: none;
+    margin-top: 10px;
+  }
+}
