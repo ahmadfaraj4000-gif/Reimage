@@ -61,3 +61,11 @@ body #system-guidance .section-head {
 body #system-guidance .section-head > * { text-align: center; }
 body #system-guidance .section-head p { margin: 0 auto; }
 body #system-guidance .btns { justify-content: center; margin: 16px auto 0; }
+
+
+.plan-features strong {
+  display: block;
+  margin-bottom: .2rem;
+  color: #071426;
+  font-weight: 700;
+}
