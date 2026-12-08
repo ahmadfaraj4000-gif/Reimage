@@ -165,14 +165,21 @@
     renderFilters();
   });
 
-  const filters = categoryFilter.closest('.discover-filters');
+  const filters = document.getElementById('discoverFilters');
+  const filterToggle = document.getElementById('filterToggle');
+  function showFilters(open) {
+    filters.hidden = !open;
+    filterToggle.setAttribute('aria-expanded', String(open));
+  }
+
+  filterToggle.addEventListener('click', () => showFilters(filters.hidden));
   document.addEventListener('click', event => {
-    if (filters.open && !filters.contains(event.target)) filters.open = false;
+    if (!filters.hidden && !filters.contains(event.target) && !filterToggle.contains(event.target)) showFilters(false);
   });
-  filters.addEventListener('keydown', event => {
-    if (event.key !== 'Escape') return;
-    filters.open = false;
-    filters.querySelector('summary').focus();
+  filterToggle.closest('.discover-toolbar').addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || filters.hidden) return;
+    showFilters(false);
+    filterToggle.focus();
   });
 
   categoryFilter.addEventListener('change', () => {
@@ -195,5 +202,5 @@
 
   document.getElementById('clearFilters')?.addEventListener('click', clearAll);
   renderFilters();
-  filters.hidden = false;
+  filterToggle.hidden = false;
 })();

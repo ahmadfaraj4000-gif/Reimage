@@ -204,7 +204,7 @@ function head({ pageClass, title, description, canonical, image = `${siteUrl}/as
   <meta name="twitter:image" content="${absoluteImage}">
   <meta name="twitter:image:alt" content="${escapeHtml(imageAlt)}">
   <link rel="stylesheet" href="/public-shell.css?v=20261128-1">
-  <link rel="stylesheet" href="/marketplace.css?v=${pageClass === 'marketplace-hub' ? '20261202-directory-filters' : '20261116-hero-logo'}">
+  <link rel="stylesheet" href="/marketplace.css?v=${pageClass === 'marketplace-hub' ? '20261207-discover-toolbar' : '20261116-hero-logo'}">
   ${schema.map((item) => `<script type="application/ld+json">${escapeJson(item)}</script>`).join('\n  ')}
   <link rel="stylesheet" href="/public-typography.css?v=20260914-1">
   <link rel="stylesheet" href="/agency-faq.css?v=20261128-3">${canonical.includes('/marketplace/businesses/') ? '\n  <link rel="stylesheet" href="/profile-guides.css?v=20261128-3">' : ''}
@@ -290,7 +290,7 @@ function shell({ title, description, canonical, image, imageAlt, schema, body, p
   ${body}
   ${footer()}
   <script src="/public-shell.js?v=20261007-3" defer></script>
-  <script src="/marketplace.js?v=20261105-3" defer></script>
+  <script src="/marketplace.js?v=20261207-toolbar" defer></script>
 </body>
 </html>\n`;
 }
@@ -382,7 +382,14 @@ function generateHub() {
   const filterCategories = [...data.categories].sort((a, b) => Number(b.slug === 'clothing-accessories') - Number(a.slug === 'clothing-accessories'));
   const embedded = escapeJson({ categories: data.categories, businesses: data.businesses.map((business) => ({ slug: business.slug, name: business.name, categories: business.categories, locationKey: business.locationKey, regionRank: business.regionRank, specialties: business.specialties, tags: business.tags, shortBio: business.shortBio })) });
   const picked = new Set(featured.map(business => business.slug));
-  const listings = [...featured, ...centralConnecticutBusinesses.filter(business => !picked.has(business.slug)), ...beyondBusinesses];
+  const regular = centralConnecticutBusinesses.filter(business => !picked.has(business.slug));
+  const firstRegular = ['action-audio', 'botticello-auto-repair', 'lunch-box'];
+  const regularRank = slug => {
+    const index = firstRegular.indexOf(slug);
+    return index < 0 ? firstRegular.length : index;
+  };
+  regular.sort((a, b) => regularRank(a.slug) - regularRank(b.slug));
+  const listings = [...featured, ...regular, ...beyondBusinesses];
   const body = `<main id="main-content" class="discover-directory market-wrap">
     <div class="discover-toolbar">
       <div class="discover-title"><h1>Discover</h1><span>Central Connecticut</span></div>
@@ -391,10 +398,11 @@ function generateHub() {
           <input id="marketSearch" name="q" type="search" autocomplete="off" placeholder="Search businesses…">
           <button type="submit" aria-label="Search businesses"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.35-4.35m1.35-5.65a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg></button>
         </form>
-      <details class="discover-filters" hidden><summary>Filters</summary><div class="directory-filters">
+      <button type="button" id="filterToggle" class="filter-toggle" aria-expanded="false" aria-controls="discoverFilters" hidden>Filters</button>
+      <div id="discoverFilters" class="directory-filters" hidden>
           <label class="filter-select"><span class="visually-hidden">Business category</span><select id="categoryFilter"><option value="all">All categories</option>${filterCategories.map(category => `<option value="${category.slug}"${category.slug === 'restaurants-drinks' ? ` data-featured-pick="${escapeHtml(foodPick)}"` : ''}>${escapeHtml(category.shortName)}</option>`).join('')}</select></label>
           <label class="filter-select"><span class="visually-hidden">Location</span><select id="locationFilter"><option value="all">All locations</option>${locationFilters.map(location => `<option value="${location.slug}">${escapeHtml(location.name)}</option>`).join('')}</select></label>
-      </div></details>
+      </div>
     </div>
     <script defer src="/discover-sponsors.js?v=directory2"></script>
     <section class="directory-section" aria-label="Business listings">
