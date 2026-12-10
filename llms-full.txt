@@ -256,14 +256,14 @@ Listed businesses: Amanah Medical Care, CR8 Autos, Empire Elite Rides
 ## Botticello Auto Repair
 
 - Reimage profile: https://reimagebs.com/marketplace/businesses/botticello-auto-repair/
-- Official website: https://reimage-demo.github.io/botticello/
+- Official website: https://www.botticelloautorepair.com/
 - Category: Automobile services
 - Location or service area: 210 South St, West Hartford, CT 06110
 - Specialties: Auto repair, Vehicle maintenance, Diesel engines
 - Summary: Auto repair and maintenance for cars, trucks, and diesel engines in West Hartford.
 - Profile guide: Botticello Auto Repair works on light-, medium- and heavy-duty vehicles at 210 South Street in West Hartford. Drivers can ask about brakes, diagnostics and maintenance, and Spanish-speaking customers can request service in Spanish. Include your vehicle details and describe when the symptom occurs when contacting the shop. Photos can help explain visible damage. For a mechanical fault, the technician may need to inspect the vehicle before quoting the repair.
-- Sources: https://www.botticelloautorepair.com/contact/2788433, https://reimage-demo.github.io/botticello/
-- Primary action: Request estimate — https://reimage-demo.github.io/botticello/estimate.html
+- Sources: https://www.botticelloautorepair.com/contact/2788433, https://www.botticelloautorepair.com/
+- Primary action: Request estimate — https://www.botticelloautorepair.com/estimate.html
 - Information last verified: 2026-10-23
 
 ## Tuff Cuts Barbershop

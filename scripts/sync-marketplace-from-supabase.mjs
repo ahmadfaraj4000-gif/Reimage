@@ -238,6 +238,13 @@ for (const field of ['website', 'ctaUrl']) {
   }
 }
 
+const botticello = snapshot.businesses.find((business) => business.slug === 'botticello-auto-repair');
+for (const field of ['website', 'ctaUrl']) {
+  if (botticello?.[field]?.startsWith('https://reimage-demo.github.io/botticello/')) {
+    botticello[field] = botticello[field].replace('https://reimage-demo.github.io/botticello/', 'https://www.botticelloautorepair.com/');
+  }
+}
+
 // Fold legacy CMS memberships into the shared public hair services filter.
 if (snapshot.categories.some(category => hairAliases.includes(category.slug))) {
   const hair = repositoryCatalog.categories.find(category => category.slug === 'hair-services');

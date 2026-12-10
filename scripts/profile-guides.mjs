@@ -76,7 +76,7 @@ export const profileGuides = {
     heading: 'A family-run repair shop on South Street',
     story: 'Botticello Auto Repair works on light-, medium- and heavy-duty vehicles at 210 South Street in West Hartford. Drivers can ask about brakes, diagnostics and maintenance, and Spanish-speaking customers can request service in Spanish.',
     tip: 'Include your vehicle details and describe when the symptom occurs when contacting the shop. Photos can help explain visible damage. For a mechanical fault, the technician may need to inspect the vehicle before quoting the repair.',
-    sources: [['Botticello shop contact information', 'https://www.botticelloautorepair.com/contact/2788433'], ['Botticello repair services', 'https://reimage-demo.github.io/botticello/']]
+    sources: [['Botticello shop contact information', 'https://www.botticelloautorepair.com/contact/2788433'], ['Botticello repair services', 'https://www.botticelloautorepair.com/']]
   },
   'tuff-cuts': {
     heading: 'Meet the barbers on Albany Avenue',
