@@ -175,7 +175,7 @@ Deno.serve(async req=>{
       const categories=checked(await db.rpc("store_available_categories"));
       const allCategories=checked(await db.from("marketplace_categories").select("id,name").eq("is_active",true).order("name"));
       const first=checked(await db.from("store_first_pick").select("singleton").gt("expires_at",new Date().toISOString()).limit(1));
-      return json({offers,estimates,categories,allCategories,firstAvailable:first?.length===0});
+      return json({offers:{...offers,'full-scale':{...offers['full-scale'],intakeVersion:1}},estimates,categories,allCategories,firstAvailable:first?.length===0});
     }
     if(req.method!=="POST") return json({error:"Method not allowed"},405);
     const body=await req.json();
