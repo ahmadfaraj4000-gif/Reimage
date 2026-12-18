@@ -279,8 +279,8 @@
 .full-intake .intake-review + fieldset input {
   margin-top: 2px;
 }
-.full-scale-checkout .site-footer {
-  display: none;
+.full-scale-checkout :is(#site-footer, .site-footer) {
+  display: none !important;
 }
 @media (max-width: 899px) {
   .full-scale-checkout .checkout-layout {
