@@ -1,3 +1,4 @@
+import {fullScaleAnswers} from "./full-scale.ts";
 import {recordInvoice} from "./system-invoices.ts";
 import {contractHtml,signatureMark,digest} from "./system-documents.ts";
 import {discountedSetup} from "./discount-price.ts";
@@ -105,6 +106,8 @@ async function webhook(event:Stripe.Event) {
   const sku = meta.source==="reimage-storefront" ? meta.offer : oldLinks[String(session.payment_link)];
   if(!Object.hasOwn(offers,sku)) return;
   if(event.type==="checkout.session.expired" || event.type==="checkout.session.async_payment_failed") {
+    if(sku==="full-scale" && meta.intake_version==="1")
+      checked(await db.from("full_scale_intakes").delete().eq("checkout_id",session.id));
     if(meta.reservation) checked(await db.from(sku==="discover-first"?"store_first_pick":"store_feature_reservations").delete().eq("token",meta.reservation));
     return;
   }
@@ -220,6 +223,14 @@ Deno.serve(async req=>{
       return json({error:"Enter your contact details and payment authorization."},400);
     if(embedded && !publishable.startsWith("pk_live_"))return json({error:"On-site payment is being configured."},503);
     const metadata:Record<string,string>={source:"reimage-storefront",offer:sku,authorization_version:"checkout-v1"};
+    if(sku==="full-scale" && !embedded)return json({error:"Use the Full Scale System checkout."},400);
+    const intake=sku==="full-scale"?fullScaleAnswers(body.intake,contactEmail,contactPhone):null;
+    if(sku==="full-scale" && !intake)return json({error:"Complete your business, filming and marketing details before payment."},400);
+    if(intake){
+      metadata.business=intake.business;
+      metadata.buyer_name=intake.name;
+      metadata.intake_version="1";
+    }
     if (offer.weekly) metadata.marketing_term = "six-month-v1";
     if(sku.startsWith("discover")) {
       if(!/^[\da-f-]{36}$/i.test(body.category||"") || !String(body.business||"").trim() || String(body.business).length>160) return json({error:"Choose a category and enter your business name."},400);
@@ -292,6 +303,7 @@ Deno.serve(async req=>{
       expires_at:Math.floor(Date.now()/1000)+1860,
       success_url:site+"/checkout.html?paid=1",cancel_url:site+"/checkout.html?offer="+encodeURIComponent(sku)
     },{idempotencyKey:metadata.reservation||crypto.randomUUID()});
+    if(intake)checked(await db.from("full_scale_intakes").insert({checkout_id:session.id,answers:intake}));
     if(metadata.reservation) checked(await db.from(sku==="discover-first"?"store_first_pick":"store_feature_reservations").update({expires_at:"infinity"}).eq("token",metadata.reservation));
     return embedded?json({clientSecret:session.client_secret,publishableKey:publishable}):json({url:session.url,systemTerms:metadata.system_terms});
   } catch(e) {console.error("Storefront request failed",e instanceof Error?e.message:"Unknown error");return json({error:"We couldn’t complete this request. Please try again."},503);}
