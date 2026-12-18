@@ -10,6 +10,7 @@ import { offers } from "./catalog.ts";
 import estimates from "./connecticut-estimates.json" with { type: "json" };
 import prices from "./prices.json" with { type: "json" };
 
+const requiresMarketingIntake = (sku:string) => sku==="growth-foundation" || sku==="full-scale";
 const env = (name: string) => Deno.env.get(name) || "";
 const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), {auth:{persistSession:false}});
 const portal = "https://login.reimagebs.com";
@@ -106,7 +107,7 @@ async function webhook(event:Stripe.Event) {
   const sku = meta.source==="reimage-storefront" ? meta.offer : oldLinks[String(session.payment_link)];
   if(!Object.hasOwn(offers,sku)) return;
   if(event.type==="checkout.session.expired" || event.type==="checkout.session.async_payment_failed") {
-    if(sku==="full-scale" && meta.intake_version==="1")
+    if(requiresMarketingIntake(sku) && meta.intake_version==="1")
       checked(await db.from("full_scale_intakes").delete().eq("checkout_id",session.id));
     if(meta.reservation) checked(await db.from(sku==="discover-first"?"store_first_pick":"store_feature_reservations").delete().eq("token",meta.reservation));
     return;
@@ -175,7 +176,7 @@ Deno.serve(async req=>{
       const categories=checked(await db.rpc("store_available_categories"));
       const allCategories=checked(await db.from("marketplace_categories").select("id,name").eq("is_active",true).order("name"));
       const first=checked(await db.from("store_first_pick").select("singleton").gt("expires_at",new Date().toISOString()).limit(1));
-      return json({offers:{...offers,'full-scale':{...offers['full-scale'],intakeVersion:1}},estimates,categories,allCategories,firstAvailable:first?.length===0});
+      return json({offers:{...offers,'growth-foundation':{...offers['growth-foundation'],intakeVersion:1},'full-scale':{...offers['full-scale'],intakeVersion:1}},estimates,categories,allCategories,firstAvailable:first?.length===0});
     }
     if(req.method!=="POST") return json({error:"Method not allowed"},405);
     const body=await req.json();
@@ -223,9 +224,10 @@ Deno.serve(async req=>{
       return json({error:"Enter your contact details and payment authorization."},400);
     if(embedded && !publishable.startsWith("pk_live_"))return json({error:"On-site payment is being configured."},503);
     const metadata:Record<string,string>={source:"reimage-storefront",offer:sku,authorization_version:"checkout-v1"};
-    if(sku==="full-scale" && !embedded)return json({error:"Use the Full Scale System checkout."},400);
-    const intake=sku==="full-scale"?fullScaleAnswers(body.intake,contactEmail,contactPhone):null;
-    if(sku==="full-scale" && !intake)return json({error:"Complete your business, filming and marketing details before payment."},400);
+    const needsIntake=requiresMarketingIntake(sku);
+    if(needsIntake && !embedded)return json({error:"Use the on-site marketing checkout."},400);
+    const intake=needsIntake?fullScaleAnswers(body.intake,contactEmail,contactPhone):null;
+    if(needsIntake && !intake)return json({error:"Complete your business, filming and marketing details before payment."},400);
     if(intake){
       metadata.business=intake.business;
       metadata.buyer_name=intake.name;
