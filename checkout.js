@@ -4,13 +4,6 @@ const sku = params.get('offer');
 const get = id => document.getElementById(id);
 const form = document.querySelector('form');
 let appliedDiscount=null;
-// Only collect intake answers when the deployed storefront can persist them.
-const intakeReady=sku==='full-scale' && !params.has('paid')
-  ? fetch(endpoint+'/catalog',{cache:'no-store',signal:AbortSignal.timeout(5000)})
-    .then(response=>response.ok?response.json():null)
-    .then(data=>data?.offers?.['full-scale']?.intakeVersion===1)
-    .catch(()=>false)
-  : false;
 const payButton = form.querySelector('[type=submit]');
 const money = cents => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(cents/100);
 
@@ -39,7 +32,7 @@ async function loadCheckout() {
   }
   document.querySelector('.checkout-card').classList.add('has-offer');
   const offer = offers[sku];
-  const {showSteps,mountDiscount} = await import('./branded-checkout.js?v=14');
+  const {showSteps,mountDiscount} = await import('./branded-checkout.js?v=15');
   const steps = get('checkout-steps');
   steps.hidden = false;
   showSteps(steps, 0, sku.startsWith('discover'));
@@ -146,11 +139,10 @@ form.onsubmit=async event=>{
   if (button.disabled || button.hidden) return;
   button.disabled=true;
   try {
-    const {mountPurchase,showSteps}=await import('./branded-checkout.js?v=14');
+    const {mountPurchase,showSteps}=await import('./branded-checkout.js?v=15');
     const {offers}=JSON.parse(get('checkout-catalog').textContent);
     const details=Object.fromEntries(new FormData(form));
     let offer=offers[sku];
-    if(await intakeReady) offer={...offer,intakeVersion:1};
     if(appliedDiscount){
       details.promoCode=appliedDiscount.code;details.quotedSetupCents=appliedDiscount.setupCents;
       offer={...offer,once:appliedDiscount.setupCents};
