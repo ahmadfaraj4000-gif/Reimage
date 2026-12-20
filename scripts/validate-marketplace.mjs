@@ -27,7 +27,8 @@ const canonicals = new Map();
 for (const file of pages) {
   const html = fs.readFileSync(file, 'utf8');
   const relative = path.relative(root, file);
-  if (html.includes('krisnova13.gumroad.com')) errors.push(`Outdated Vendetta checkout in ${relative}`);
+  if (html.includes('Buy Latest Track') && !html.includes('href="https://vendetta878.com/checkout.html"')) errors.push(`Missing The One checkout in ${relative}`);
+  if (html.includes('krisnova13.gumroad.com') || html.includes('Purchase His EP')) errors.push(`Outdated Vendetta checkout in ${relative}`);
   const redirect = categoryRedirects.get(relative.match(/^marketplace\/categories\/([^/]+)\/index\.html$/)?.[1]);
   if (redirect) {
     const target = `/marketplace/categories/${redirect}/`;

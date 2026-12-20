@@ -176,8 +176,8 @@
       "regionRank": 3,
       "serviceArea": "Connecticut",
       "website": "https://vendetta878.com/",
-      "ctaLabel": "Purchase His EP",
-      "ctaUrl": "https://vendetta878.com/tryouts.html",
+      "ctaLabel": "Buy Latest Track",
+      "ctaUrl": "https://vendetta878.com/checkout.html",
       "image": "assets/marketplace/logos/vendetta-wordmark-pink.svg",
       "imageAlt": "Pink VENDETTA wordmark with no background",
       "schemaType": "MusicGroup",
@@ -192,16 +192,16 @@
         "TRYOUTS",
         "EP"
       ],
-      "shortBio": "Vendetta is a local Connecticut artist making pop and R&B music. Explore his latest release, TRYOUTS, and purchase his EP.",
-      "longBio": "Connecticut artist Vendetta blends pop melodies with R&B. His release TRYOUTS, produced by Ambient Act, explores heartbreak and relationships through synth-heavy production and deep 808s. Visit his website to listen, watch videos, and support his music by purchasing the EP.",
+      "shortBio": "Vendetta is a local Connecticut artist making pop and R&B music. Buy his latest single, The One, directly from Vendetta.",
+      "longBio": "Connecticut artist Vendetta blends pop melodies with R&B. His release TRYOUTS, produced by Ambient Act, explores heartbreak and relationships through synth-heavy production and deep 808s. Visit his website to watch videos and buy his latest single, The One.",
       "faq": [
         [
           "What kind of music does Vendetta make?",
           "Vendetta is a local Connecticut artist making pop and R&B music."
         ],
         [
-          "Where can I purchase his EP?",
-          "Select Purchase His EP to open the purchase page linked from Vendetta’s official website."
+          "Where can I buy The One?",
+          "Select Buy Latest Track to open the secure checkout for The One on Vendetta’s website."
         ]
       ]
     },

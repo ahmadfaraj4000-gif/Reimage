@@ -105,9 +105,19 @@ if (!snapshot.categories.some(category => category.slug === 'lawyer-services')) 
   }
 }
 
+// Keep the release copy and checkout together when syncing the old EP listing.
+const vendetta = snapshot.businesses.find(b => b.slug === 'vendetta');
+const track = repositoryCatalog.businesses.find(b => b.slug === 'vendetta');
+if (vendetta && track && /^(?:https?:\/\/krisnova13\.gumroad\.com\/l\/cnodjv|https?:\/\/(?:www\.)?vendetta878\.com\/tryouts\.html)(?:[/?#]|$)/i.test(vendetta.ctaUrl)) {
+  vendetta.ctaUrl = track.ctaUrl;
+  vendetta.ctaLabel = track.ctaLabel;
+  if (vendetta.shortBio?.includes('purchase his EP')) vendetta.shortBio = track.shortBio;
+  if (vendetta.longBio?.includes('purchasing the EP')) vendetta.longBio = track.longBio;
+  vendetta.faq = vendetta.faq.map(item => item[0] === 'Where can I purchase his EP?' ? track.faq[1] : item);
+}
+
 // Migrate known previous destinations while preserving future CMS edits.
 const previousDestinations = {
-  'vendetta': /^https?:\/\/krisnova13\.gumroad\.com\/l\/cnodjv(?:[/?#]|$)/i,
   'bethaney-brenner-dmd': /^https?:\/\/(?:www\.)?theburlingtondentist\.com\/?$/i,
   'action-audio': /^https?:\/\/(?:reimage-demo\.github\.io\/action-audio(?:\/|$))/i,
   'tuff-cuts': /^https?:\/\/reimage-demo\.github\.io\/tuff-cuts?(?:\/|$)/i

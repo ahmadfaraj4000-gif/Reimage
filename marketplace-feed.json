@@ -373,10 +373,10 @@
         "R&B",
         "Original music"
       ],
-      "description": "Vendetta is a local Connecticut artist making pop and R&B music. Explore his latest release, TRYOUTS, and purchase his EP.",
+      "description": "Vendetta is a local Connecticut artist making pop and R&B music. Buy his latest single, The One, directly from Vendetta.",
       "primaryAction": {
-        "label": "Purchase His EP",
-        "url": "https://vendetta878.com/tryouts.html"
+        "label": "Buy Latest Track",
+        "url": "https://vendetta878.com/checkout.html"
       },
       "informationLastVerified": "2026-11-16"
     },
