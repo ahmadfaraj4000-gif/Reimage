@@ -121,7 +121,7 @@ try { JSON.parse(fs.readFileSync(path.join(root, 'marketplace-feed.json'), 'utf8
 const transparentLogo = fs.readFileSync(path.join(root, 'assets/marketplace/logos/mi-buen-pastor-mexican-fusion-transparent.png'));
 if (transparentLogo[25] !== 6 && transparentLogo[25] !== 4) errors.push('Mi Buen Pastor logo does not contain an alpha channel');
 
-const publicPageFiles = ['index.html', 'website-development.html', 'ai-receptionists.html', 'ai-automation.html', 'business-funding.html', 'growth-foundation.html', 'full-scale-system.html', 'social-media-management.html', 'products.html', 'our-work.html', 'careers.html', 'market-signals.html', 'start-with-us.html', 'map.html'];
+const publicPageFiles = ['index.html', 'website-development.html', 'ai-receptionists.html', 'ai-automation.html', 'business-funding.html', 'marketing.html', 'social-media-management.html', 'products.html', 'our-work.html', 'careers.html', 'market-signals.html', 'start-with-us.html', 'map.html'];
 for (const file of publicPageFiles) {
   const html = fs.readFileSync(path.join(root, file), 'utf8');
   const navigation = html.match(/<nav\b[\s\S]*?<\/nav>/)?.[0] || '';

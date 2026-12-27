@@ -96,7 +96,7 @@ export function agencyGuide(siteUrl) {
   const pages = Object.entries(agencyPages).filter(([file]) => file !== 'index.html');
   return pages.map(([file, page]) => `- [${page.title.split(' | ')[0]}](${siteUrl}/${file}): ${page.description}`).concat(
     `- [Client portfolio](${siteUrl}/our-work.html): Explore The Patio in Hartford, Fish N Tingz in Manchester, and Action Audio in Hartford and Wethersfield, with screenshots of the websites and examples of filmed content.`,
-    `- [Growth Foundation](${siteUrl}/growth-foundation.html) and [Full Scale](${siteUrl}/full-scale-system.html): Weekly filming and social media plans with six-month contracts.`,
+    `- [Growth Foundation](${siteUrl}/marketing.html#tab-growth-foundation) and [Full Scale](${siteUrl}/marketing.html#tab-full-scale): Weekly filming and social media plans with six-month contracts.`,
     `- [Start a project](${siteUrl}/start-with-us.html): Contact Reimage about a website or marketing project.`
   ).join('\n');
 }

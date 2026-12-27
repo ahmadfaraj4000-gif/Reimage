@@ -34,16 +34,6 @@ const pages = {
     description: 'Funding-readiness guidance for business owners planning working capital, equipment, marketing, stabilization, or expansion.',
     type: 'Service', serviceType: 'Business funding readiness guidance'
   },
-  'growth-foundation.html': {
-    title: 'Small Business Growth Foundation | Reimage',
-    description: 'One weekly filming visit, two scripted videos, three image or flyer posts, and a Business Hub website for $499 per week.',
-    type: 'Service', serviceType: 'Small business growth foundation package'
-  },
-  'full-scale-system.html': {
-    title: 'Full Scale Weekly Marketing Package | Reimage',
-    description: 'Two weekly filming visits, three scripted videos, four picture posts, and an Operations website with a customer portal for $699 per week.',
-    type: 'Service', serviceType: 'Weekly marketing with an Operations website'
-  },
   'social-media-management.html': {
     title: 'Social Media Management | Reimage',
     description: 'Social media planning, content systems, and conversion-focused support for small businesses.',
@@ -133,8 +123,14 @@ for (const [file, config] of Object.entries(pages)) {
       `<details><summary>${escapeAttribute(question)}</summary><p>${escapeAttribute(answer)}</p></details>`
     ).join('\n');
     const faq = `<!-- AGENCY-FAQ:START --><section class="agency-faq" aria-labelledby="agency-faq-title"><h2 id="agency-faq-title">${config.faqTitle}</h2>${questions}</section><!-- AGENCY-FAQ:END -->`;
-    html = html.replace(/<!-- AGENCY-FAQ:START -->[\s\S]*?<!-- AGENCY-FAQ:END -->/, '');
-    html = html.replace('</main>', () => faq + '</main>');
+    if (file === 'marketing.html') {
+      // Keep the questions inside the disclosure between examples and creators.
+      html = html.replace(/<!-- AGENCY-FAQ:START -->[\s\S]*?<!-- AGENCY-FAQ:END -->/, () =>
+        `<!-- AGENCY-FAQ:START -->${questions}<!-- AGENCY-FAQ:END -->`);
+    } else {
+      html = html.replace(/<!-- AGENCY-FAQ:START -->[\s\S]*?<!-- AGENCY-FAQ:END -->/, '');
+      html = html.replace('</main>', () => faq + '</main>');
+    }
   }
   if (file === 'market-signals.html') {
     const snapshot = JSON.parse(fs.readFileSync(path.join(root, 'data/market/latest.json'), 'utf8'));

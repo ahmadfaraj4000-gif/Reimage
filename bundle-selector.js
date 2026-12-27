@@ -15,6 +15,13 @@ if (bundleSelector) {
     });
   }
 
+  function selectLinkedBundle() {
+    const index = bundleTabs.findIndex(tab => tab.id && location.hash === '#' + tab.id);
+    if (index >= 0) selectBundle(index);
+  }
+  selectLinkedBundle();
+  window.addEventListener('hashchange', selectLinkedBundle);
+
   bundleTabs.forEach((tab, index) => {
     tab.addEventListener('click', () => selectBundle(index));
     tab.addEventListener('keydown', (event) => {
