@@ -52,6 +52,4 @@ fs.cpSync(path.join(root, 'data/market'), path.join(dist, 'data/market'), { recu
 addPublicPolicies(dist);
 applyPublicTypeScale(dist);
 await optimizePublicImages(dist);
-// Keep the printed QR destination independent of storefront campaigns and scripts.
-fs.cpSync(path.join(root, "time-station"), path.join(dist, "time-station"), { recursive: true });
 console.log('Built static public website in dist/.');
