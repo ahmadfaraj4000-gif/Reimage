@@ -4,16 +4,18 @@
 <title>Apple Wallet · Reimage Rewards</title>
 <style>
 *{box-sizing:border-box}
+body #privacy-banner{position:static;margin:8px auto 22px;width:min(92%,680px)}
+body:has(#privacy-banner:not([hidden])){padding-bottom:0!important}
 body{margin:0;color:#091c35;background:linear-gradient(160deg,#fff,#edf4fd 72%,#e2eefc);font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
 main{width:min(100%,454px);padding:clamp(24px,6vh,60px) 22px 30px;margin:auto;min-height:100svh;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center}
 #card{width:min(100%,365px);border-radius:17px;overflow:hidden;background:#091c35;color:white;text-align:left;box-shadow:0 16px 34px -14px #0a326e80;margin-bottom:28px}
-#card header,#card footer{display:flex;align-items:center;gap:8px;padding:13px 15px}
+#card header,#card .benefits{display:flex;align-items:center;gap:8px;padding:13px 15px}
 #card header{font-size:clamp(15px,4.3vw,18px);letter-spacing:-.4px;font-weight:650}
 #card header span{margin-left:auto;font-size:15px}
 #card img{display:block}
 #strip{width:100%;height:auto}
-#card footer{justify-content:space-between;font-size:14px;padding:12px 15px;color:#d2e5ff}
-#card footer span+span{text-align:right}
+#card .benefits{justify-content:space-between;font-size:14px;padding:12px 15px;color:#d2e5ff}
+#card .benefits span+span{text-align:right}
 main h1{letter-spacing:-.04em;line-height:1.1;font-size:30px;margin:0 0 10px}
 main p{color:#354d68;margin:0 auto 18px;font-size:17px}
 main form,main button{width:100%}
@@ -25,13 +27,13 @@ main a{margin-top:22px;color:#085fb9;text-decoration:none;font-size:15px}
 main [hidden]{display:none}
 #guide{text-align:left;background:white;border-radius:16px;padding:16px 20px;margin:0 0 16px;border:1px solid #d6e3f2;width:100%}
 #guide ol{margin:0;padding-left:21px}#guide li+li{margin-top:10px}#guide li::marker{font-weight:650;color:#076fd9}
-@media(max-height:740px){main{padding-top:18px}#card{width:min(100%,295px);margin-bottom:20px}#card header,#card footer{padding:9px 13px}main h1{font-size:26px}}
+@media(max-height:740px){main{padding-top:18px}#card{width:min(100%,295px);margin-bottom:20px}#card header,#card .benefits{padding:9px 13px}main h1{font-size:26px}}
 </style></head>
 <body><main>
 <article id="card" aria-label="Pass preview">
 <header><img src="/assets/reimage-logo-2026-transparent.png" alt="" width="34"><strong id="brand">Reimage Rewards</strong><span id="count"></span></header>
 <img id="strip" src="/assets/rewards/0.png" width="375" height="144" alt="Referral milestones">
-<footer><span id="video">3 · Free promo video</span><span id="month">5 · Free month</span></footer>
+<div class="benefits"><span id="video">3 · Free promo video</span><span id="month">5 · Free month</span></div>
 </article>
 <div role="status" aria-live="polite"><h1 id="heading">Reimage Rewards</h1><p id="info">Checking your Wallet link…</p></div>
 <section id="guide" hidden><ol>

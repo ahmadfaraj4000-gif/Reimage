@@ -33,9 +33,9 @@ export function addPublicPolicies(directory) {
     const html = fs.readFileSync(file, 'utf8');
     if (!/<\/body>/i.test(html) || /http-equiv=["']refresh/i.test(html)) continue;
     // Keep checkout, policies and personal contact cards free of promotional dialogs.
-    const campaign = directory.split(path.sep).includes('marketplace') || !/^(checkout|accessibility|privacy|terms|cookie-settings|terminal.*|landing-page-.*)\.html$/.test(entry.name)
+    const campaign = directory.split(path.sep).includes('marketplace') || !/^(checkout|rewards|accessibility|privacy|terms|cookie-settings|terminal.*|landing-page-.*)\.html$/.test(entry.name)
       ? '<link rel="stylesheet" href="/systems-offer.css?v=4"><script defer src="/systems-offer.js?v=4"></script>' : '';
-    const checkout = entry.name === 'checkout.html';
+    const checkout = ['checkout.html','rewards.html'].includes(entry.name);
     const output = integrateFooter(html)
       .replace(/public-shell\.(css|js)(?:\?v=[\w.-]+)?/g, 'public-shell.$1?v=mobile-menu5')
       .replace(/marketplace\.js(?:\?v=[\w.-]+)?/g, 'marketplace.js?v=directory2')
