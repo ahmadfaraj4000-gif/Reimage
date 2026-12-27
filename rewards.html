@@ -25,8 +25,27 @@ main button.retry{color:#065fb9;background:#fff;border:1px solid #aac8ed}
 main small{color:#49627e;font-size:14px;margin-top:14px}
 main a{margin-top:22px;color:#085fb9;text-decoration:none;font-size:15px}
 main [hidden]{display:none}
-#guide{text-align:left;background:white;border-radius:16px;padding:16px 20px;margin:0 0 16px;border:1px solid #d6e3f2;width:100%}
-#guide ol{margin:0;padding-left:21px}#guide li+li{margin-top:10px}#guide li::marker{font-weight:650;color:#076fd9}
+#ready{display:none}
+main.handoff{justify-content:flex-start;padding-top:clamp(26px,6svh,64px);overflow-anchor:none}
+.handoff #message{order:-1;width:100%}
+.handoff #ready{display:grid;justify-items:center;gap:14px;color:#096747;font-size:13px;letter-spacing:.105em;font-weight:700;text-transform:uppercase;margin-bottom:12px}
+#ready svg{width:76px;height:76px;border-radius:50%;box-shadow:0 0 0 8px #e2f8ef,0 12px 25px -10px #049d6659}
+.handoff #heading{--site-type-limit:38px;--title-size:clamp(30px,9vw,38px);font-size:var(--title-size);text-wrap:balance;line-height:1.08;margin:0 auto 12px;max-width:12em}
+.handoff #info{font-size:19px;line-height:1.4;text-wrap:balance;margin-bottom:24px;color:#26415e}
+.handoff #card{width:min(100%,305px);margin-bottom:25px}
+.handoff #card header,.handoff #card .benefits{padding:10px 13px}
+.handoff #card header{font-size:15px}
+.handoff #card .benefits{font-size:13px}
+.handoff form,.handoff #note{max-width:330px}
+.handoff #note{margin-top:10px;color:#3e5673}
+@media(max-height:720px){
+ .handoff #ready{gap:10px;margin-bottom:9px}
+ #ready svg{width:58px;height:58px}
+ .handoff #heading{--title-size:30px}
+ .handoff #info{font-size:17px;margin-bottom:16px}
+ .handoff #card{width:min(100%,270px);margin-bottom:18px}
+ .handoff #card .benefits{display:none}
+}
 @media(max-height:740px){main{padding-top:18px}#card{width:min(100%,295px);margin-bottom:20px}#card header,#card .benefits{padding:9px 13px}main h1{font-size:26px}}
 </style></head>
 <body><main>
@@ -35,12 +54,17 @@ main [hidden]{display:none}
 <img id="strip" src="/assets/rewards/0.png" width="375" height="144" alt="Referral milestones">
 <div class="benefits"><span id="video">3 · Free promo video</span><span id="month">5 · Free month</span></div>
 </article>
-<div role="status" aria-live="polite"><h1 id="heading">Reimage Rewards</h1><p id="info">Checking your Wallet link…</p></div>
-<section id="guide" hidden><ol>
-<li>On the Apple Wallet screen, tap <b>Add</b> in the top right.</li>
-<li>Go to your Home Screen, swipe down and search for <b>Wallet</b>.</li>
-<li>Open Wallet and scroll to <b id="find">Reimage Rewards</b>.</li>
-</ol></section>
+<div id="message" role="status" aria-live="polite" aria-atomic="true">
+<div id="ready">
+<svg aria-hidden="true" viewBox="0 0 80 80">
+<defs><linearGradient id="green" x2="0" y2="1"><stop stop-color="#18bc82"/><stop offset="1" stop-color="#058459"/></linearGradient></defs>
+<circle cx="40" cy="40" r="40" fill="url(#green)"/>
+<path d="M22 41l12 12 24-27" fill="none" stroke="white" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+Pass ready
+</div>
+<h1 id="heading">Reimage Rewards</h1><p id="info">Checking your Wallet link…</p>
+</div>
 <form method="post" action="https://uybcjtigyujoyrunecto.supabase.co/functions/v1/reward-pass">
 <input type="hidden"><button disabled>Add to Apple Wallet</button></form>
 <small id="note">Private link · Do not forward</small>
@@ -50,6 +74,7 @@ main [hidden]{display:none}
 const $=id=>document.getElementById(id);
 const form=document.querySelector('main form'),button=form.querySelector('button'),field=form.querySelector('input');
 const params=new URLSearchParams(location.hash.slice(1));
+history.scrollRestoration='manual';
 window.addEventListener('hashchange',()=>{if(location.hash)location.reload()});
 let test=false,busy=false,mode='check',opened=false;
 let saved=location.hash?null:history.state?.wallet;
@@ -69,21 +94,23 @@ function state(title,info,label,caption,action){
  button.disabled=busy;
  mode=action;
  button.classList.toggle('retry',action==='retry'||action==='check');
- $('guide').hidden=action!=='retry';
+ document.querySelector('main').classList.toggle('handoff',action==='retry');
+ window.scrollTo(0,0);
 }
 function preview(data){
  test=data.test===true;
  const count=data.credits;
- $('brand').textContent=$('find').textContent=test?'Reimage · TEST':'Reimage Rewards';
+ $('brand').textContent=test?'Reimage · TEST':'Reimage Rewards';
  $('count').textContent=count+' of 5';
  $('strip').src='/assets/rewards/'+count+'.png';
  $('strip').alt=count+' of 5 circles filled';
  $('video').textContent=test?'Admin test only':count>=3?'Promo video earned':'3 · Free promo video';
  $('month').textContent=test?'No credit':count===5?'Free month earned':'5 · Free month';
 }
-function returned(){
+function showHandoff(){
  busy=false;
- state('Find your pass in Wallet','If you already tapped Add, your next step is to open the Wallet app.','Show pass again',kind==='receipt'?'Canceled or missed the sheet? Retry here for up to 10 minutes.':'You can reopen this pass if you canceled.','retry');
+ state('Check your Apple Wallet','Open Wallet and look for '+$('brand').textContent+'.','Show pass again',
+   kind==='receipt'?'Canceled or missed the Add screen? You can reopen this pass here for up to 10 minutes.':'If you canceled, reopen the pass and tap Add.','retry');
 }
 async function request(action,key=kind,value=secret,retry){
  const body=new URLSearchParams({action,[key]:value});
@@ -107,13 +134,13 @@ async function check(){
    if(pending){
      try{
        const restored=await request('inspect','receipt',pending);
-       kind='receipt';secret=pending;pending=null;remember();preview(restored);returned();return;
+       kind='receipt';secret=pending;pending=null;remember();preview(restored);showHandoff();return;
      }catch(e){if(e.message!=='expired')throw e}
    }
    const data=await request('inspect');
    preview(data);
    busy=false;
-   if(kind==='receipt'||opened){returned();return}
+   if(kind==='receipt'||opened){showHandoff();return}
    state(test?'Test Apple Wallet':kind==='refresh'?'Update your pass':'Add your rewards card','Open this page in Safari on iPhone. On the next screen, tap Add in the top right.',kind==='refresh'?'Update Apple Wallet pass':'Add to Apple Wallet',test?'Test only · No enrollment or reward credit':'Private link · Do not forward','open');
  }catch(error){problem(error)}
 }
@@ -138,12 +165,17 @@ form.onsubmit=async event=>{
    opened=true;
    // Use a normal top-level response with Apple's pass MIME type. The browser
    // cannot report whether the person chose Add or Cancel on the native sheet.
+   // Set the return screen synchronously, before Safari can suspend the page.
+   // The checkmark means the pass is ready, never that it was installed.
+   showHandoff();
    form.submit();
-   setTimeout(()=>{if(mode==='loading')returned()},1800);
  }catch(error){problem(error)}
 };
-window.addEventListener('pageshow',event=>{if(event.persisted&&opened)returned()});
-document.addEventListener('visibilitychange',()=>{if(opened&&!document.hidden&&mode==='loading')returned()});
+function restorePosition(){
+ if(mode==='retry'&&!document.hidden)window.scrollTo(0,0);
+}
+window.addEventListener('pageshow',restorePosition);
+document.addEventListener('visibilitychange',restorePosition);
 if(params.has('test')){
  preview({test:true,credits:3});
  state('Admin test pass','This QR is for testing. It cannot enroll a customer or earn rewards.',null,'Reimage Business Solutions');
