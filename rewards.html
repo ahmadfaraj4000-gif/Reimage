@@ -3,28 +3,150 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <title>Apple Wallet · Reimage Rewards</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#091c35;background:linear-gradient(145deg,#fff,#e5eefb);font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif;display:grid;place-items:center;min-height:100svh;padding:20px}
-main{max-width:420px;text-align:center}img{width:66px}h1{letter-spacing:-1px;margin:8px 0;font-size:32px}p{color:#43566d}button{border:0;background:#080808;color:white;border-radius:14px;padding:16px;width:100%;font:600 18px -apple-system,BlinkMacSystemFont,Arial,sans-serif;cursor:pointer}button:disabled{background:#63738a}
-a{color:#086dcc}small{display:block;margin:24px auto;color:#51667f}
+*{box-sizing:border-box}
+body{margin:0;color:#091c35;background:linear-gradient(160deg,#fff,#edf4fd 72%,#e2eefc);font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+main{width:min(100%,454px);padding:clamp(24px,6vh,60px) 22px 30px;margin:auto;min-height:100svh;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center}
+#card{width:min(100%,365px);border-radius:17px;overflow:hidden;background:#091c35;color:white;text-align:left;box-shadow:0 16px 34px -14px #0a326e80;margin-bottom:28px}
+#card header,#card footer{display:flex;align-items:center;gap:8px;padding:13px 15px}
+#card header{font-size:clamp(15px,4.3vw,18px);letter-spacing:-.4px;font-weight:650}
+#card header span{margin-left:auto;font-size:15px}
+#card img{display:block}
+#strip{width:100%;height:auto}
+#card footer{justify-content:space-between;font-size:14px;padding:12px 15px;color:#d2e5ff}
+#card footer span+span{text-align:right}
+main h1{letter-spacing:-.04em;line-height:1.1;font-size:30px;margin:0 0 10px}
+main p{color:#354d68;margin:0 auto 18px;font-size:17px}
+main form,main button{width:100%}
+main button{cursor:pointer;font:600 17px -apple-system,BlinkMacSystemFont,Arial,sans-serif;min-height:54px;color:white;border:0;border-radius:14px;background:#080b10;padding:12px}
+main button:disabled{background:#566d89;cursor:wait}
+main button.retry{color:#065fb9;background:#fff;border:1px solid #aac8ed}
+main small{color:#49627e;font-size:14px;margin-top:14px}
+main a{margin-top:22px;color:#085fb9;text-decoration:none;font-size:15px}
+main [hidden]{display:none}
+#guide{text-align:left;background:white;border-radius:16px;padding:16px 20px;margin:0 0 16px;border:1px solid #d6e3f2;width:100%}
+#guide ol{margin:0;padding-left:21px}#guide li+li{margin-top:10px}#guide li::marker{font-weight:650;color:#076fd9}
+@media(max-height:740px){main{padding-top:18px}#card{width:min(100%,295px);margin-bottom:20px}#card header,#card footer{padding:9px 13px}main h1{font-size:26px}}
 </style></head>
-<body><main><img src="assets/reimage-logo-2026-transparent.png" alt="Reimage Business Solutions">
-<h1>Reimage Rewards</h1><p id="info">Earn a free promo video at three confirmed referrals and a free subscription month at five.</p>
+<body><main>
+<article id="card" aria-label="Pass preview">
+<header><img src="/assets/reimage-logo-2026-transparent.png" alt="" width="34"><strong id="brand">Reimage Rewards</strong><span id="count"></span></header>
+<img id="strip" src="/assets/rewards/0.png" width="375" height="144" alt="Referral milestones">
+<footer><span id="video">3 · Free promo video</span><span id="month">5 · Free month</span></footer>
+</article>
+<div role="status" aria-live="polite"><h1 id="heading">Reimage Rewards</h1><p id="info">Checking your Wallet link…</p></div>
+<section id="guide" hidden><ol>
+<li>On the Apple Wallet screen, tap <b>Add</b> in the top right.</li>
+<li>Go to your Home Screen, swipe down and search for <b>Wallet</b>.</li>
+<li>Open Wallet and scroll to <b id="find">Reimage Rewards</b>.</li>
+</ol></section>
 <form method="post" action="https://uybcjtigyujoyrunecto.supabase.co/functions/v1/reward-pass">
 <input type="hidden"><button disabled>Add to Apple Wallet</button></form>
-<p role="status">Checking availability…</p><small>Private invitation · Do not forward</small>
-<a href="/">Reimage Business Solutions</a></main>
+<small id="note">Private link · Do not forward</small>
+<a href="/">Reimage Business Solutions</a>
+</main>
 <script>
-const params=new URLSearchParams(location.hash.slice(1)),form=document.querySelector('form'),button=document.querySelector('button'),field=form.querySelector('input'),note=document.querySelector('[role=status]');
-field.name=params.has('refresh')?'refresh':'invite';
-field.value=params.get(field.name)||'';
-history.replaceState(null,'',location.pathname);
-if(field.name==='refresh')button.textContent='Update Apple Wallet pass';
-if(params.has('test')){note.textContent='Admin test pass only. No account was enrolled and no rewards were earned.';form.hidden=true}
-else if(!field.value){note.textContent='Ask Reimage staff for a private QR in person.';form.hidden=true}
-else fetch(form.action,{cache:'no-store'}).then(r=>r.json()).then(s=>{
- if(s.demo){button.textContent='Preview card · demo only';button.disabled=false;note.textContent='Sample enrollment only. Apple signing is unavailable.'}
- else if(s.ready){button.disabled=false;note.textContent='Open in Safari on iPhone, then tap Add in Wallet.'}
- else note.textContent='Apple Wallet signing is unavailable. Your invitation has not been used.';
-}).catch(()=>note.textContent='Wallet service unavailable. Ask staff to try again.');
-form.onsubmit=()=>{button.disabled=true;note.textContent='Opening your card…';setTimeout(()=>button.disabled=false,3000)};
+const $=id=>document.getElementById(id);
+const form=document.querySelector('main form'),button=form.querySelector('button'),field=form.querySelector('input');
+const params=new URLSearchParams(location.hash.slice(1));
+window.addEventListener('hashchange',()=>{if(location.hash)location.reload()});
+let test=false,busy=false,mode='check',opened=false;
+let saved=location.hash?null:history.state?.wallet;
+let kind=saved?.kind||(params.has('refresh')?'refresh':'invite');
+let secret=saved?.secret||params.get(kind);
+let pending=saved?.pending;
+history.replaceState(saved?{wallet:saved}:null,'',location.pathname);
+function remember(){
+ history.replaceState({wallet:{kind,secret,pending}},'',location.pathname);
+}
+function state(title,info,label,caption,action){
+ $('heading').textContent=title;
+ $('info').textContent=info;
+ $('note').textContent=caption;
+ form.hidden=!label;
+ button.textContent=label||'';
+ button.disabled=busy;
+ mode=action;
+ button.classList.toggle('retry',action==='retry'||action==='check');
+ $('guide').hidden=action!=='retry';
+}
+function preview(data){
+ test=data.test===true;
+ const count=data.credits;
+ $('brand').textContent=$('find').textContent=test?'Reimage · TEST':'Reimage Rewards';
+ $('count').textContent=count+' of 5';
+ $('strip').src='/assets/rewards/'+count+'.png';
+ $('strip').alt=count+' of 5 circles filled';
+ $('video').textContent=test?'Admin test only':count>=3?'Promo video earned':'3 · Free promo video';
+ $('month').textContent=test?'No credit':count===5?'Free month earned':'5 · Free month';
+}
+function returned(){
+ busy=false;
+ state('Find your pass in Wallet','If you already tapped Add, your next step is to open the Wallet app.','Show pass again',kind==='receipt'?'Canceled or missed the sheet? Retry here for up to 10 minutes.':'You can reopen this pass if you canceled.','retry');
+}
+async function request(action,key=kind,value=secret,retry){
+ const body=new URLSearchParams({action,[key]:value});
+ if(retry)body.set('retry',retry);
+ const response=await fetch(form.action,{method:'POST',body,cache:'no-store',signal:AbortSignal.timeout(16000)});
+ if(response.status===410||response.status===400)throw Error('expired');
+ if(!response.ok)throw Error('offline');
+ return response.json();
+}
+function problem(error){
+ busy=false;
+ if(error.message==='expired'){
+   $('card').hidden=true;
+   state(kind==='receipt'?'Retry window ended':'This link is unavailable',kind==='receipt'?'Check the Wallet app first. If your pass is missing, ask staff for a fresh QR.':'The code may have expired, been used or been revoked. Ask Reimage staff to show a fresh QR.',null,'No further action is needed if your pass is already in Wallet.');
+ }else state('Couldn’t reach Wallet','Check your connection and try again in Safari.','Try again','Keep this page open while you retry.','check');
+}
+async function check(){
+ if(busy)return;
+ busy=true;button.disabled=true;
+ try{
+   if(pending){
+     try{
+       const restored=await request('inspect','receipt',pending);
+       kind='receipt';secret=pending;pending=null;remember();preview(restored);returned();return;
+     }catch(e){if(e.message!=='expired')throw e}
+   }
+   const data=await request('inspect');
+   preview(data);
+   busy=false;
+   if(kind==='receipt'||opened){returned();return}
+   state(test?'Test Apple Wallet':kind==='refresh'?'Update your pass':'Add your rewards card','Open this page in Safari on iPhone. On the next screen, tap Add in the top right.',kind==='refresh'?'Update Apple Wallet pass':'Add to Apple Wallet',test?'Test only · No enrollment or reward credit':'Private link · Do not forward','open');
+ }catch(error){problem(error)}
+}
+function randomId(){
+ const bytes=crypto.getRandomValues(new Uint8Array(16));
+ bytes[6]=(bytes[6]&15)|64;bytes[8]=(bytes[8]&63)|128;
+ return Array.from(bytes,(b,i)=>([4,6,8,10].includes(i)?'-':'')+b.toString(16).padStart(2,'0')).join('');
+}
+form.onsubmit=async event=>{
+ event.preventDefault();
+ if(busy)return;
+ if(mode==='check'){check();return}
+ busy=true;
+ state('Opening your pass…','When the Wallet sheet appears, tap Add in the top right.','Preparing pass…','Keep this page open.','loading');
+ try{
+   if(kind==='invite'){
+     pending=randomId();remember();
+     preview(await request('reserve',kind,secret,pending));
+     kind='receipt';secret=pending;pending=null;remember();
+   }else preview(await request('inspect'));
+   field.name=kind;field.value=secret;
+   opened=true;
+   // Use a normal top-level response with Apple's pass MIME type. The browser
+   // cannot report whether the person chose Add or Cancel on the native sheet.
+   form.submit();
+   setTimeout(()=>{if(mode==='loading')returned()},1800);
+ }catch(error){problem(error)}
+};
+window.addEventListener('pageshow',event=>{if(event.persisted&&opened)returned()});
+document.addEventListener('visibilitychange',()=>{if(opened&&!document.hidden&&mode==='loading')returned()});
+if(params.has('test')){
+ preview({test:true,credits:3});
+ state('Admin test pass','This QR is for testing. It cannot enroll a customer or earn rewards.',null,'Reimage Business Solutions');
+}else if(!secret){
+ $('card').hidden=true;
+ state('Reimage Rewards','Ask Reimage staff for a private enrollment QR in person.',null,'For verified Business Hub and Operations buyers.');
+}else check();
 </script></body></html>

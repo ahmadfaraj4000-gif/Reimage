@@ -7,14 +7,23 @@ export async function handle(request,signer,rpc){
  if(!signer)return error('Apple Wallet signing is unavailable. Your invitation was not used.',503);
  try{
    const form=new URLSearchParams(await request.text());
-   const refresh=form.has('refresh');
-   const secret=form.get(refresh?'refresh':'invite');
-   if(!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(secret))return error('Invalid QR.',400);
-   const invalid=()=>error('This link expired or is no longer valid. Ask staff for a fresh QR.',410);
-   const card=await rpc(secret,refresh?'refresh':'prepare');
+   const valid=value=>/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(value);
+   const field=form.has('receipt')?'receipt':form.has('refresh')?'refresh':'invite';
+   const secret=form.get(field);
+   const action=form.get('action')||'download';
+   if(!valid(secret)||!['inspect','reserve','download'].includes(action))return error('Invalid QR.',400);
+   const invalid=()=>error('Link expired or used. Go back and ask staff for a fresh QR.',410);
+   const card=await rpc(secret,field==='receipt'?'pickup':field==='refresh'?'refresh':'prepare');
    if(!card)return invalid();
+   const summary=()=>Response.json({test:card.test===true,credits:card.credits},{headers});
+   if(action==='inspect')return summary();
+   if(action==='reserve'&&(field!=='invite'||!valid(form.get('retry'))))return error('Invalid request.',400);
    const bytes=await signer(card);
-   if(!refresh&&!(await rpc(secret,'consume')))return invalid();
+   if(action==='reserve'){
+     if(!await rpc(secret,'reserve',form.get('retry')))return invalid();
+     return summary();
+   }
+   if(field==='invite'&&!await rpc(secret,'consume'))return invalid();
    return new Response(new Uint8Array(bytes),{headers:{...headers,'Content-Type':'application/vnd.apple.pkpass','Content-Disposition':'attachment; filename="Reimage.pkpass"'}});
  }catch{return error('Wallet could not issue this pass. Ask staff to check the invitation.',503)}
 }

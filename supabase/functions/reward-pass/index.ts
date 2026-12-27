@@ -11,8 +11,10 @@ Deno.serve((request:Request)=>{
     const config=identity(env,forge.pki);
     signer=(card:{serial:string,code:string,key:string,credits:number})=>sign(PKPass,config,card);
   } catch { signer=null; }
-  return handle(request,signer,async(secret:string,operation:string)=>{
-    const {data,error}=await db.rpc('reward_pass',{secret,operation});
+  return handle(request,signer,async(secret:string,operation:string,receipt_id?:string)=>{
+    const {data,error}=operation==='reserve'||operation==='pickup'
+      ? await db.rpc('reward_delivery',{secret,operation,receipt_id:receipt_id||null})
+      : await db.rpc('reward_pass',{secret,operation});
     if(error)throw error;
     return data;
   });
