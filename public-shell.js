@@ -144,6 +144,7 @@
   const currentMenuButton = document.getElementById('menuBtn');
   const navLinks = document.getElementById('navLinks');
   const moreMenu = navLinks?.querySelector('.nav-more');
+  moreMenu?.querySelector('ul')?.insertAdjacentHTML('afterbegin','<li><a href="https://login.reimagebs.com/?view=rewards">Client Rewards</a></li>');
   const moreToggle = moreMenu?.querySelector('summary');
   const closeMore = () => { if (moreMenu) moreMenu.open = false; };
 

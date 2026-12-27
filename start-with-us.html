@@ -88,6 +88,9 @@ window.addEventListener('DOMContentLoaded', function () {
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV5YmNqdGlneXVqb3lydW5lY3RvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY3MTczOTAsImV4cCI6MjA5MjI5MzM5MH0.UTDL7poTPwzVWSjNg28tPJeaHzU_Xbqe6c08Y7tl5Fk';
   const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+  const referral=new URLSearchParams(location.search).get('ref');
+  const referred=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(referral);
+  if(referred) document.querySelector('.hero p').textContent='A Reimage client invited you. Tell us about your business below. We’ll include their referral with your request.';
   const REQUESTS_TABLE = 'start_requests';
   const TIME_SLOTS = ['9:00 AM','10:00 AM','11:00 AM','12:00 PM','1:00 PM','2:00 PM','3:00 PM','4:00 PM','5:00 PM'];
 
@@ -293,6 +296,7 @@ window.addEventListener('DOMContentLoaded', function () {
       consultation_time: timeField.value || null,
       message: document.getElementById('message').value.trim(),
       status: 'new',
+      ...(referred ? {referral_code:referral} : {}),
     };
 
     try {

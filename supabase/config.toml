@@ -28,3 +28,7 @@ verify_jwt = false
 [functions.project-document]
 # Verify the customer's access token in the handler and query with their RLS permissions.
 verify_jwt = false
+
+[functions.reward-pass]
+# POST requires a private staff-issued invitation or an existing pass refresh secret.
+verify_jwt = false

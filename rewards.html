@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Apple Wallet · Reimage Rewards</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#091c35;background:linear-gradient(145deg,#fff,#e5eefb);font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif;display:grid;place-items:center;min-height:100svh;padding:20px}
+main{max-width:420px;text-align:center}img{width:66px}h1{letter-spacing:-1px;margin:8px 0;font-size:32px}p{color:#43566d}button{border:0;background:#080808;color:white;border-radius:14px;padding:16px;width:100%;font:600 18px -apple-system,BlinkMacSystemFont,Arial,sans-serif;cursor:pointer}button:disabled{background:#63738a}
+a{color:#086dcc}small{display:block;margin:24px auto;color:#51667f}
+</style></head>
+<body><main><img src="assets/reimage-logo-2026-transparent.png" alt="Reimage Business Solutions">
+<h1>Reimage Rewards</h1><p id="info">Earn a free promo video at three confirmed referrals and a free subscription month at five.</p>
+<form method="post" action="https://uybcjtigyujoyrunecto.supabase.co/functions/v1/reward-pass">
+<input type="hidden"><button disabled>Add to Apple Wallet</button></form>
+<p role="status">Checking availability…</p><small>Private invitation · Do not forward</small>
+<a href="/">Reimage Business Solutions</a></main>
+<script>
+const params=new URLSearchParams(location.hash.slice(1)),form=document.querySelector('form'),button=document.querySelector('button'),field=form.querySelector('input'),note=document.querySelector('[role=status]');
+field.name=params.has('refresh')?'refresh':'invite';
+field.value=params.get(field.name)||'';
+history.replaceState(null,'',location.pathname);
+if(field.name==='refresh')button.textContent='Update Apple Wallet pass';
+if(params.has('test')){note.textContent='Admin test pass only. No account was enrolled and no rewards were earned.';form.hidden=true}
+else if(!field.value){note.textContent='Ask Reimage staff for a private QR in person.';form.hidden=true}
+else fetch(form.action,{cache:'no-store'}).then(r=>r.json()).then(s=>{
+ if(s.demo){button.textContent='Preview card · demo only';button.disabled=false;note.textContent='Sample enrollment only. Apple signing is unavailable.'}
+ else if(s.ready){button.disabled=false;note.textContent='Open in Safari on iPhone, then tap Add in Wallet.'}
+ else note.textContent='Apple Wallet signing is unavailable. Your invitation has not been used.';
+}).catch(()=>note.textContent='Wallet service unavailable. Ask staff to try again.');
+form.onsubmit=()=>{button.disabled=true;note.textContent='Opening your card…';setTimeout(()=>button.disabled=false,3000)};
+</script></body></html>
