@@ -1,4 +1,4 @@
-import {mountIntake} from './full-scale.js';
+import {mountIntake} from './full-scale.js?v=2';
 import {signAgreement} from './system-signature.js?v=3';
 let loading;
 export async function stripeClient(key){

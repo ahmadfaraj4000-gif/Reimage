@@ -130,15 +130,15 @@
     gap: 20px;
   }
   .full-intake .intake-block:has(.options),
-  .full-intake .intake-block:has(select),
+  .full-intake .intake-block:has(.industry-picker),
   .full-intake .intake-block:has([name='notes']) {
     grid-column: 1/-1;
   }
-  .full-intake .intake-block:has(select),
+  .full-intake .intake-block:has(.industry-picker),
   .full-intake .intake-block:has([name='notes']) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .full-intake .intake-block:has(select) label:last-child {
+  .full-intake .intake-block:has(.industry-picker) > label:last-child {
     grid-column: 1/-1;
   }
   .full-intake .time {
@@ -422,4 +422,64 @@
   .full-intake .intake-block textarea {
     height: 49px;
   }
+}
+
+.full-intake .industry-picker {
+  position: relative;
+  min-width: 0;
+  align-self: start;
+}
+.full-intake .industry-picker input {
+  padding-right: 42px !important;
+}
+.full-intake .industry-picker label::after {
+  content: '';
+  position: absolute;
+  right: 19px;
+  bottom: 24px;
+  width: 8px;
+  height: 8px;
+  border: solid #0969c9;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.full-intake .industry-picker:has([aria-expanded='true']) label::after {
+  transform: translateY(4px) rotate(225deg);
+}
+.full-intake #industry-options {
+  position: absolute;
+  z-index: 5;
+  inset: calc(100% + 6px) 0 auto;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: white;
+  border: 1px solid #dae5ef;
+  border-radius: 16px;
+  padding: 6px;
+  box-shadow: 0 10px 32px #102b4926;
+  color: #10243b;
+  font-size: 15px;
+}
+.full-intake #industry-options.above {
+  inset: auto 0 58px;
+}
+.full-intake #industry-options [role='option'] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 8px 12px;
+  box-sizing: border-box;
+  cursor: pointer;
+  border-radius: 10px;
+}
+.full-intake #industry-options :is([aria-selected='true'], .highlighted, [role='option']:hover) {
+  background: #edf5ff;
+  color: #075cb5;
+}
+.full-intake #industry-options [aria-selected='true']::after {
+  content: '✓';
+  margin-left: 6px;
 }

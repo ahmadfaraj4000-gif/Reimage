@@ -43,6 +43,107 @@ function node(tag, text) {
   if (text) item.textContent = text;
   return item;
 }
+// Keep a regular text field for the same sizing, validation and review flow as Website.
+function industryPicker(label, input, signal) {
+  const field = node('div');
+  field.className = 'industry-picker';
+  const list = node('div');
+  list.id = 'industry-options';
+  list.hidden = true;
+  list.setAttribute('role', 'listbox');
+  list.setAttribute('aria-label', 'Industries');
+  input.setAttribute('role', 'combobox');
+  input.setAttribute('aria-controls', list.id);
+  input.setAttribute('aria-expanded', 'false');
+  input.setAttribute('aria-autocomplete', 'list');
+  input.spellcheck = false;
+  field.append(label, list);
+
+  const options = industries.map((name, index) => {
+    const option = node('div', name);
+    option.id = 'industry-option-' + index;
+    option.setAttribute('role', 'option');
+    option.onclick = () => choose(option);
+    list.append(option);
+    return option;
+  });
+  let active;
+  function highlight(option) {
+    active?.classList.remove('highlighted');
+    active = option;
+    if (!active) return input.removeAttribute('aria-activedescendant');
+    active.classList.add('highlighted');
+    input.setAttribute('aria-activedescendant', active.id);
+    active.scrollIntoView({ block: 'nearest' });
+  }
+  function close() {
+    list.hidden = true;
+    input.setAttribute('aria-expanded', 'false');
+    highlight(null);
+  }
+  function choose(option) {
+    input.value = option.textContent;
+    input.setCustomValidity('');
+    close();
+    input.focus({ preventScroll: true });
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  function position() {
+    if (list.hidden) return;
+    const rect = input.getBoundingClientRect();
+    const viewport = window.visualViewport;
+    const top = viewport?.offsetTop || 0;
+    const above = rect.top - top - 78;
+    const below = top + (viewport?.height || window.innerHeight) - rect.bottom - 16;
+    const up = below < 260 && above > below;
+    list.classList.toggle('above', up);
+    list.style.maxHeight = Math.max(96, Math.min(286, up ? above : below)) + 'px';
+  }
+  function open(filter = '') {
+    for (const option of options) {
+      option.hidden = !option.textContent.toLowerCase().includes(filter);
+      option.setAttribute('aria-selected', String(option.textContent === input.value));
+    }
+    const first = options.find(option => !option.hidden);
+    if (!first) return close();
+    list.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+    position();
+    highlight(options.find(option => option.textContent === input.value) || (filter ? first : null));
+  }
+  // Prevent mouse clicks on the list from blurring the field before selection.
+  list.onmousedown = event => event.preventDefault();
+  input.onclick = () => {
+    if (!list.hidden) return close();
+    input.select();
+    open();
+  };
+  input.oninput = () => open(input.value.trim().toLowerCase());
+  input.onblur = close;
+  input.onkeydown = event => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      if (list.hidden) open();
+      const visible = options.filter(option => !option.hidden);
+      const index = visible.indexOf(active);
+      const down = event.key === 'ArrowDown';
+      const next = index < 0 ? (down ? 0 : visible.length - 1) : index + (down ? 1 : -1);
+      highlight(visible[Math.max(0, Math.min(next, visible.length - 1))]);
+    } else if (event.key === 'Escape' && !list.hidden) {
+      event.preventDefault();
+      close();
+    } else if (event.key === 'Enter' && !list.hidden) {
+      event.preventDefault();
+      if (active) choose(active);
+      else highlight(options[0]);
+    }
+  };
+  window.addEventListener('resize', position, { signal });
+  window.visualViewport?.addEventListener('resize', position, { signal });
+  window.visualViewport?.addEventListener('scroll', position, { signal });
+  return field;
+}
+
 export function mountIntake(form, { phone, emailField, auth, start, progress, defaults = {} }) {
   form.classList.add('full-intake');
   const back = form.querySelector('.purchase-back');
@@ -76,17 +177,12 @@ export function mountIntake(form, { phone, emailField, auth, start, progress, de
   ) {
     const label = node('label', title);
     if (optional) label.append(node('small', ' (optional)'));
-    const control = input || node(type === 'textarea' || type === 'select' ? type : 'input');
+    const control = input || node(type === 'textarea' ? type : 'input');
     if (!input) {
       if (control.tagName === 'INPUT') control.type = type;
       if (type === 'textarea') control.rows = 2;
-      if (type === 'select') {
-        control.add(new Option('Select your industry', ''));
-        for (const option of industries) control.add(new Option(option, option));
-      } else {
-        control.maxLength = max;
-        control.placeholder = hint;
-      }
+      control.maxLength = max;
+      control.placeholder = hint;
       control.autocomplete = auto;
       control.value = defaults[key] || '';
     }
@@ -94,7 +190,7 @@ export function mountIntake(form, { phone, emailField, auth, start, progress, de
     control.name = key;
     controls[key] = control;
     label.append(control);
-    return label;
+    return key === 'industry' ? industryPicker(label, control, controller.signal) : label;
   }
   function choices(key, title, options, single = false) {
     const set = node('fieldset');
@@ -142,7 +238,7 @@ export function mountIntake(form, { phone, emailField, auth, start, progress, de
     field('email', 'Email address', { input: emailField }),
   );
   group('Business profile', business).append(
-    field('industry', 'Industry', { type: 'select' }),
+    field('industry', 'Industry', { hint: 'Select your industry' }),
     field('website', 'Business website', { optional: true, hint: 'example.com', auto: 'url' }),
     field('social', 'Social media handles', {
       optional: true,
@@ -296,6 +392,11 @@ export function mountIntake(form, { phone, emailField, auth, start, progress, de
           c[0].setCustomValidity(c.some((i) => i.checked) ? '' : 'Choose at least one option.');
       } else if (!c.disabled) {
         c.value = c.value.trim();
+        if (key === 'industry') {
+          const match = industries.find(name => name.toLowerCase() === c.value.toLowerCase());
+          if (match) c.value = match;
+          c.setCustomValidity(match ? '' : 'Choose an industry from the list.');
+        }
         if (
           c.type === 'tel' &&
           (!/^[+0-9() .-]{7,30}$/.test(c.value) || !/^\d{7,15}$/.test(c.value.replace(/\D/g, '')))
